@@ -1,0 +1,12 @@
+<div class="flex items-center space-x-2">
+  <app-input
+    [(value)]="query"
+    placeholder="Search..."
+    type="text">
+  </app-input>
+
+  <app-button label="Go" variant="primary" (pressed)="onSearch()">
+  </app-button>
+
+  <app-icon name="search"></app-icon>
+</div>

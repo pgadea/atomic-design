@@ -1,6 +1,146 @@
-<input
-  [type]="type"
-  [placeholder]="placeholder"
-  [value]="value"
-  (input)="onInput($event)"
-  class="input-atom" />
+<div class="input-wrapper">
+  <div [class]="containerClasses">
+    <!-- Left Icon -->
+    <svg 
+      *ngIf="leftIcon" 
+      [class]="leftIconClasses"
+      xmlns="http://www.w3.org/2000/svg" 
+      fill="none" 
+      viewBox="0 0 24 24" 
+      stroke="currentColor">
+      <path 
+        stroke-linecap="round" 
+        stroke-linejoin="round" 
+        stroke-width="2" 
+        [attr.d]="getIconPath(leftIcon)">
+      </path>
+    </svg>
+
+    <!-- Input Field -->
+    <input
+      [type]="inputType"
+      [placeholder]="placeholder"
+      [value]="value"
+      [name]="name"
+      [id]="id"
+      [attr.maxlength]="maxlength"
+      [attr.minlength]="minlength"
+      [pattern]="pattern"
+      [autocomplete]="autocomplete"
+      [required]="required"
+      [disabled]="disabled"
+      [readonly]="readonly"
+      [class]="classes"
+      (input)="onInput($event)"
+      (focus)="onFocus($event)"
+      (blur)="onBlur($event)"
+      (keydown)="onKeydown($event)"
+      [attr.aria-describedby]="getAriaDescribedBy()"
+      [attr.aria-invalid]="!!errorText || state === 'error'"
+      [attr.aria-required]="required">
+
+    <!-- Right Icon - Clear Button -->
+    <button
+      *ngIf="clearable && value"
+      type="button"
+      [class]="rightIconClasses"
+      (click)="clearValue()"
+      aria-label="Clear input">
+      <svg 
+        class="w-full h-full" 
+        fill="none" 
+        viewBox="0 0 24 24" 
+        stroke="currentColor">
+        <path 
+          stroke-linecap="round" 
+          stroke-linejoin="round" 
+          stroke-width="2" 
+          d="M6 18L18 6M6 6l12 12">
+        </path>
+      </svg>
+    </button>
+
+    <!-- Right Icon - Password Toggle -->
+    <button
+      *ngIf="showPasswordToggle && type === 'password'"
+      type="button"
+      [class]="rightIconClasses"
+      (click)="togglePassword()"
+      [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'">
+      <svg 
+        *ngIf="!showPassword" 
+        class="w-full h-full" 
+        fill="none" 
+        viewBox="0 0 24 24" 
+        stroke="currentColor">
+        <path 
+          stroke-linecap="round" 
+          stroke-linejoin="round" 
+          stroke-width="2" 
+          d="M15 12a3 3 0 11-6 0 3 3 0 016 0z M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z">
+        </path>
+      </svg>
+      <svg 
+        *ngIf="showPassword" 
+        class="w-full h-full" 
+        fill="none" 
+        viewBox="0 0 24 24" 
+        stroke="currentColor">
+        <path 
+          stroke-linecap="round" 
+          stroke-linejoin="round" 
+          stroke-width="2" 
+          d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.878 9.878L3 3m6.878 6.878L21 21">
+        </path>
+      </svg>
+    </button>
+
+    <!-- Right Icon - Custom Icon -->
+    <svg 
+      *ngIf="rightIcon && !clearable && !(showPasswordToggle && type === 'password')" 
+      [class]="rightIconClasses"
+      xmlns="http://www.w3.org/2000/svg" 
+      fill="none" 
+      viewBox="0 0 24 24" 
+      stroke="currentColor">
+      <path 
+        stroke-linecap="round" 
+        stroke-linejoin="round" 
+        stroke-width="2" 
+        [attr.d]="getIconPath(rightIcon)">
+      </path>
+    </svg>
+  </div>
+
+  <!-- Helper Text -->
+  <div 
+    *ngIf="helperText && !errorText" 
+    [class]="helperClasses"
+    [id]="getHelperId()"
+    role="note">
+    {{ helperText }}
+  </div>
+
+  <!-- Error Text -->
+  <div 
+    *ngIf="errorText" 
+    [class]="helperClasses"
+    [id]="getErrorId()"
+    role="alert"
+    aria-live="polite">
+    <div class="flex items-center gap-1">
+      <!-- Error icon -->
+      <svg 
+        class="w-4 h-4 flex-shrink-0" 
+        fill="currentColor" 
+        viewBox="0 0 20 20">
+        <path 
+          fill-rule="evenodd" 
+          d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" 
+          clip-rule="evenodd">
+        </path>
+      </svg>
+      {{ errorText }}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,669 @@
+<div class="min-h-screen bg-gray-50 p-8">
+  <div class="max-w-6xl mx-auto">
+    <h1 class="text-4xl font-bold text-gray-900 mb-2">Atomic Lab ⚛️</h1>
+    <p class="text-lg text-gray-600 mb-8">Enhanced Button, Label, Input & Icon Components with Tailwind CSS & Angular Material Design</p>
+
+    <!-- Button Variants Section -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold text-gray-800 mb-6">Button Variants</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Primary</h3>
+          <app-button label="Primary Button" variant="primary" (pressed)="onButtonClick('primary')"></app-button>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Secondary</h3>
+          <app-button label="Secondary Button" variant="secondary" (pressed)="onButtonClick('secondary')"></app-button>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Outline</h3>
+          <app-button label="Outline Button" variant="outline" (pressed)="onButtonClick('outline')"></app-button>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Ghost</h3>
+          <app-button label="Ghost Button" variant="ghost" (pressed)="onButtonClick('ghost')"></app-button>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Danger</h3>
+          <app-button label="Delete" variant="danger" (pressed)="onButtonClick('danger')"></app-button>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Success</h3>
+          <app-button label="Save" variant="success" (pressed)="onButtonClick('success')"></app-button>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Warning</h3>
+          <app-button label="Warning" variant="warning" (pressed)="onButtonClick('warning')"></app-button>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Disabled</h3>
+          <app-button label="Disabled" variant="primary" [disabled]="true" (pressed)="onButtonClick('disabled')"></app-button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Button Sizes Section -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold text-gray-800 mb-6">Button Sizes</h2>
+      <div class="flex flex-wrap items-center gap-4">
+        <app-button label="Small" size="sm" variant="primary" (pressed)="onButtonClick('small')"></app-button>
+        <app-button label="Medium" size="md" variant="primary" (pressed)="onButtonClick('medium')"></app-button>
+        <app-button label="Large" size="lg" variant="primary" (pressed)="onButtonClick('large')"></app-button>
+        <app-button label="Extra Large" size="xl" variant="primary" (pressed)="onButtonClick('xl')"></app-button>
+      </div>
+    </section>
+
+    <!-- Icons Section -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold text-gray-800 mb-6">Buttons with Icons</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <app-button label="Add Item" icon="plus" variant="primary" (pressed)="onButtonClick('add')"></app-button>
+        <app-button label="Download" icon="download" variant="outline" (pressed)="onButtonClick('download')"></app-button>
+        <app-button label="Search" icon="search" variant="secondary" (pressed)="onButtonClick('search')"></app-button>
+        <app-button label="Settings" icon="settings" variant="ghost" (pressed)="onButtonClick('settings')"></app-button>
+        <app-button label="Next" icon="arrow-right" iconPosition="right" variant="primary" (pressed)="onButtonClick('next')"></app-button>
+        <app-button label="Previous" icon="arrow-left" variant="outline" (pressed)="onButtonClick('prev')"></app-button>
+        <app-button label="Delete" icon="trash" variant="danger" (pressed)="onButtonClick('delete')"></app-button>
+        <app-button label="Edit" icon="edit" variant="success" (pressed)="onButtonClick('edit')"></app-button>
+      </div>
+    </section>
+
+    <!-- Loading States Section -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold text-gray-800 mb-6">Loading States</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <app-button 
+          label="Loading..." 
+          [loading]="isLoading" 
+          variant="primary" 
+          (pressed)="onLoadingClick()">
+        </app-button>
+        <app-button 
+          label="Saving..." 
+          [loading]="isSaving" 
+          variant="success" 
+          (pressed)="onSavingClick()">
+        </app-button>
+        <app-button 
+          label="Deleting..." 
+          [loading]="isDeleting" 
+          variant="danger" 
+          (pressed)="onDeleteClick()">
+        </app-button>
+        <app-button 
+          label="Processing..." 
+          [loading]="isProcessing" 
+          variant="warning" 
+          (pressed)="onProcessingClick()">
+        </app-button>
+      </div>
+    </section>
+
+    <!-- Full Width Section -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold text-gray-800 mb-6">Full Width Buttons</h2>
+      <div class="space-y-4">
+        <app-button 
+          label="Full Width Primary Button" 
+          [fullWidth]="true" 
+          variant="primary" 
+          (pressed)="onButtonClick('full-width')">
+        </app-button>
+        <app-button 
+          label="Full Width Secondary Button" 
+          [fullWidth]="true" 
+          variant="secondary" 
+          (pressed)="onButtonClick('full-width-secondary')">
+        </app-button>
+      </div>
+    </section>
+
+    <!-- Label Variants Section -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold text-gray-800 mb-6">Label Variants</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Default</h3>
+          <app-label text="Default Label" variant="default"></app-label>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Primary</h3>
+          <app-label text="Primary Label" variant="primary"></app-label>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Secondary</h3>
+          <app-label text="Secondary Label" variant="secondary"></app-label>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Success</h3>
+          <app-label text="Success Label" variant="success"></app-label>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Warning</h3>
+          <app-label text="Warning Label" variant="warning"></app-label>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Danger</h3>
+          <app-label text="Danger Label" variant="danger"></app-label>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Info</h3>
+          <app-label text="Info Label" variant="info"></app-label>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Disabled</h3>
+          <app-label text="Disabled Label" variant="default" [disabled]="true"></app-label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Label Sizes Section -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold text-gray-800 mb-6">Label Sizes</h2>
+      <div class="space-y-4">
+        <div class="flex items-center gap-4">
+          <app-label text="Extra Small" size="xs" variant="primary"></app-label>
+          <app-label text="Small" size="sm" variant="primary"></app-label>
+          <app-label text="Medium" size="md" variant="primary"></app-label>
+          <app-label text="Large" size="lg" variant="primary"></app-label>
+          <app-label text="Extra Large" size="xl" variant="primary"></app-label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Label Weights Section -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold text-gray-800 mb-6">Label Weights</h2>
+      <div class="space-y-4">
+        <div class="flex items-center gap-4">
+          <app-label text="Normal Weight" weight="normal" variant="default"></app-label>
+          <app-label text="Medium Weight" weight="medium" variant="default"></app-label>
+          <app-label text="Semibold Weight" weight="semibold" variant="default"></app-label>
+          <app-label text="Bold Weight" weight="bold" variant="default"></app-label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Label States Section -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold text-gray-800 mb-6">Label States</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Required Field</h3>
+          <app-label 
+            text="Email Address" 
+            variant="default" 
+            [required]="true"
+            helperText="We'll never share your email with anyone else.">
+          </app-label>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Optional Field</h3>
+          <app-label 
+            text="Phone Number" 
+            variant="secondary" 
+            [optional]="true"
+            helperText="Optional contact information.">
+          </app-label>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Error State</h3>
+          <app-label 
+            text="Password" 
+            variant="danger" 
+            [required]="true"
+            errorText="Password must be at least 8 characters long.">
+          </app-label>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Success State</h3>
+          <app-label 
+            text="Username" 
+            variant="success" 
+            [required]="true"
+            helperText="Username is available!">
+          </app-label>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Warning State</h3>
+          <app-label 
+            text="Age" 
+            variant="warning" 
+            [required]="true"
+            helperText="Must be 18 or older to proceed.">
+          </app-label>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Disabled State</h3>
+          <app-label 
+            text="Account Status" 
+            variant="default" 
+            [disabled]="true"
+            helperText="This field cannot be modified.">
+          </app-label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Variants Section -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold text-gray-800 mb-6">Input Variants</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Default</h3>
+          <app-input 
+            placeholder="Default input" 
+            variant="default"
+            (valueChange)="onInputChange('name', $event)">
+          </app-input>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Outline</h3>
+          <app-input 
+            placeholder="Outline input" 
+            variant="outline"
+            (valueChange)="onInputChange('email', $event)">
+          </app-input>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Filled</h3>
+          <app-input 
+            placeholder="Filled input" 
+            variant="filled"
+            (valueChange)="onInputChange('phone', $event)">
+          </app-input>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Underline</h3>
+          <app-input 
+            placeholder="Underline input" 
+            variant="underline"
+            (valueChange)="onInputChange('search', $event)">
+          </app-input>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Sizes Section -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold text-gray-800 mb-6">Input Sizes</h2>
+      <div class="space-y-4">
+        <div class="flex items-center gap-4">
+          <app-input 
+            placeholder="Small" 
+            size="sm" 
+            variant="default"
+            (valueChange)="onInputChange('name', $event)">
+          </app-input>
+          <app-input 
+            placeholder="Medium" 
+            size="md" 
+            variant="default"
+            (valueChange)="onInputChange('name', $event)">
+          </app-input>
+          <app-input 
+            placeholder="Large" 
+            size="lg" 
+            variant="default"
+            (valueChange)="onInputChange('name', $event)">
+          </app-input>
+          <app-input 
+            placeholder="Extra Large" 
+            size="xl" 
+            variant="default"
+            (valueChange)="onInputChange('name', $event)">
+          </app-input>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input States Section -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold text-gray-800 mb-6">Input States</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Success State</h3>
+          <app-input 
+            placeholder="Valid input" 
+            state="success"
+            helperText="Input is valid!"
+            (valueChange)="onInputChange('name', $event)">
+          </app-input>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Error State</h3>
+          <app-input 
+            placeholder="Invalid input" 
+            state="error"
+            errorText="This field is required."
+            (valueChange)="onInputChange('email', $event)">
+          </app-input>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Warning State</h3>
+          <app-input 
+            placeholder="Warning input" 
+            state="warning"
+            helperText="Please check your input."
+            (valueChange)="onInputChange('phone', $event)">
+          </app-input>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Disabled State</h3>
+          <app-input 
+            placeholder="Disabled input" 
+            [disabled]="true"
+            (valueChange)="onInputChange('name', $event)">
+          </app-input>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Readonly State</h3>
+          <app-input 
+            placeholder="Readonly input" 
+            [readonly]="true"
+            value="Readonly value"
+            (valueChange)="onInputChange('name', $event)">
+          </app-input>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Required State</h3>
+          <app-input 
+            placeholder="Required input" 
+            [required]="true"
+            helperText="This field is required."
+            (valueChange)="onInputChange('name', $event)">
+          </app-input>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input with Icons Section -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold text-gray-800 mb-6">Input with Icons</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Search Input</h3>
+          <app-input 
+            placeholder="Search..." 
+            type="search"
+            leftIcon="search"
+            [clearable]="true"
+            (valueChange)="onInputChange('search', $event)">
+          </app-input>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Email Input</h3>
+          <app-input 
+            placeholder="Enter email" 
+            type="email"
+            leftIcon="mail"
+            (valueChange)="onInputChange('email', $event)">
+          </app-input>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Phone Input</h3>
+          <app-input 
+            placeholder="Enter phone" 
+            type="tel"
+            leftIcon="phone"
+            (valueChange)="onInputChange('phone', $event)">
+          </app-input>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Password Input</h3>
+          <app-input 
+            placeholder="Enter password" 
+            type="password"
+            leftIcon="lock"
+            [showPasswordToggle]="true"
+            (valueChange)="onInputChange('password', $event)">
+          </app-input>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">User Input</h3>
+          <app-input 
+            placeholder="Enter username" 
+            type="text"
+            leftIcon="user"
+            rightIcon="check"
+            (valueChange)="onInputChange('name', $event)">
+          </app-input>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Location Input</h3>
+          <app-input 
+            placeholder="Enter location" 
+            type="text"
+            leftIcon="location"
+            (valueChange)="onInputChange('search', $event)">
+          </app-input>
+        </div>
+      </div>
+    </section>
+
+    <!-- Icon Variants Section -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold text-gray-800 mb-6">Icon Variants</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Default</h3>
+          <app-icon name="home" variant="default"></app-icon>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Primary</h3>
+          <app-icon name="heart" variant="primary"></app-icon>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Secondary</h3>
+          <app-icon name="star" variant="secondary"></app-icon>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Success</h3>
+          <app-icon name="check-circle" variant="success"></app-icon>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Warning</h3>
+          <app-icon name="exclamation-circle" variant="warning"></app-icon>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Danger</h3>
+          <app-icon name="x-circle" variant="danger"></app-icon>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Info</h3>
+          <app-icon name="information-circle" variant="info"></app-icon>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Disabled</h3>
+          <app-icon name="settings" variant="default" [disabled]="true"></app-icon>
+        </div>
+      </div>
+    </section>
+
+    <!-- Icon Sizes Section -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold text-gray-800 mb-6">Icon Sizes</h2>
+      <div class="space-y-4">
+        <div class="flex items-center gap-4">
+          <app-icon name="home" size="xs" variant="primary"></app-icon>
+          <app-icon name="home" size="sm" variant="primary"></app-icon>
+          <app-icon name="home" size="md" variant="primary"></app-icon>
+          <app-icon name="home" size="lg" variant="primary"></app-icon>
+          <app-icon name="home" size="xl" variant="primary"></app-icon>
+          <app-icon name="home" size="2xl" variant="primary"></app-icon>
+          <app-icon name="home" size="3xl" variant="primary"></app-icon>
+        </div>
+      </div>
+    </section>
+
+    <!-- Icon Styles Section -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold text-gray-800 mb-6">Icon Styles</h2>
+      <div class="space-y-4">
+        <div class="flex items-center gap-4">
+          <app-icon name="heart" style="outline" variant="primary"></app-icon>
+          <app-icon name="heart" style="solid" variant="primary"></app-icon>
+          <app-icon name="heart" style="duotone" variant="primary"></app-icon>
+        </div>
+      </div>
+    </section>
+
+    <!-- Icon Animations Section -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold text-gray-800 mb-6">Icon Animations</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Spin</h3>
+          <app-icon name="settings" [spin]="true" variant="primary"></app-icon>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Pulse</h3>
+          <app-icon name="heart" [pulse]="true" variant="danger"></app-icon>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Bounce</h3>
+          <app-icon name="star" [bounce]="true" variant="warning"></app-icon>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Shake</h3>
+          <app-icon name="bell" [shake]="true" variant="info"></app-icon>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Flip</h3>
+          <app-icon name="arrow-right" [flip]="true" variant="primary"></app-icon>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Clickable</h3>
+          <app-icon name="edit" [clickable]="true" variant="success"></app-icon>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Rotated</h3>
+          <app-icon name="arrow-up" [rotate]="45" variant="primary"></app-icon>
+        </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-medium text-gray-700">Multiple</h3>
+          <app-icon name="refresh" [spin]="true" [clickable]="true" variant="info"></app-icon>
+        </div>
+      </div>
+    </section>
+
+    <!-- Form Example Section -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold text-gray-800 mb-6">Complete Form Example</h2>
+      <div class="bg-white p-6 rounded-lg shadow-sm border max-w-2xl">
+        <form class="space-y-6">
+          <div class="space-y-2">
+            <app-label 
+              text="Full Name" 
+              for="fullName"
+              variant="default" 
+              [required]="true"
+              helperText="Enter your full legal name as it appears on official documents.">
+            </app-label>
+            <app-input 
+              id="fullName"
+              placeholder="John Doe"
+              leftIcon="user"
+              [required]="true"
+              (valueChange)="onInputChange('name', $event)">
+            </app-input>
+          </div>
+
+          <div class="space-y-2">
+            <app-label 
+              text="Email Address" 
+              for="email"
+              variant="default" 
+              [required]="true"
+              errorText="Please enter a valid email address.">
+            </app-label>
+            <app-input 
+              id="email"
+              type="email"
+              placeholder="john@example.com"
+              leftIcon="mail"
+              state="error"
+              [required]="true"
+              (valueChange)="onInputChange('email', $event)">
+            </app-input>
+          </div>
+
+          <div class="space-y-2">
+            <app-label 
+              text="Phone Number" 
+              for="phone"
+              variant="secondary" 
+              [optional]="true"
+              helperText="Optional: For account recovery purposes.">
+            </app-label>
+            <app-input 
+              id="phone"
+              type="tel"
+              placeholder="+1 (555) 123-4567"
+              leftIcon="phone"
+              (valueChange)="onInputChange('phone', $event)">
+            </app-input>
+          </div>
+
+          <div class="space-y-2">
+            <app-label 
+              text="Password" 
+              for="password"
+              variant="default" 
+              [required]="true"
+              helperText="Must be at least 8 characters long.">
+            </app-label>
+            <app-input 
+              id="password"
+              type="password"
+              placeholder="Enter password"
+              leftIcon="lock"
+              [showPasswordToggle]="true"
+              [required]="true"
+              (valueChange)="onInputChange('password', $event)">
+            </app-input>
+          </div>
+
+          <div class="flex gap-4">
+            <app-button 
+              label="Submit" 
+              variant="primary" 
+              icon="check"
+              (pressed)="onButtonClick('submit')">
+            </app-button>
+            <app-button 
+              label="Cancel" 
+              variant="outline" 
+              (pressed)="onButtonClick('cancel')">
+            </app-button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Interactive Demo Section -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-semibold text-gray-800 mb-6">Interactive Demo</h2>
+      <div class="bg-white p-6 rounded-lg shadow-sm border">
+        <div class="flex flex-wrap gap-4 mb-4">
+          <app-button 
+            label="Toggle Loading" 
+            [loading]="demoLoading" 
+            variant="primary" 
+            (pressed)="toggleDemoLoading()">
+          </app-button>
+          <app-button 
+            label="Reset" 
+            variant="outline" 
+            (pressed)="resetDemo()">
+          </app-button>
+        </div>
+        <div class="text-sm text-gray-600">
+          <p>Click count: {{ clickCount }}</p>
+          <p>Last clicked: {{ lastClicked }}</p>
+          <p>Form data: {{ formData | json }}</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

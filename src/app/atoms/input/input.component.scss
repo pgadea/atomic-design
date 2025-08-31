@@ -1,6 +1,200 @@
-.input-atom {
-    padding: 0.6rem;
-    border: 1px solid #ccc;
-    border-radius: 0.4rem;
-    width: 100%;
+// Enhanced input wrapper styling
+.input-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+// Input container styling
+.input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+// Enhanced focus states for better accessibility
+input:focus-visible {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+// Custom animations for state transitions
+input {
+  transition: all 0.2s ease-in-out;
+}
+
+// Enhanced hover effects for interactive inputs
+input:hover:not(:disabled):not(:read-only) {
+  transform: translateY(-1px);
+}
+
+// Error state animations
+.error-input {
+  animation: errorShake 0.5s ease-in-out;
+}
+
+@keyframes errorShake {
+  0%, 100% {
+    transform: translateX(0);
   }
+  25% {
+    transform: translateX(-2px);
+  }
+  75% {
+    transform: translateX(2px);
+  }
+}
+
+// Icon button styling
+.icon-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 0.25rem;
+  transition: all 0.2s ease-in-out;
+  color: #6b7280;
+}
+
+.icon-button:hover:not(:disabled) {
+  background-color: rgba(0, 0, 0, 0.05);
+  color: #374151;
+}
+
+.icon-button:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+// Left icon positioning
+.left-icon {
+  left: 0.75rem;
+}
+
+// Right icon positioning
+.right-icon {
+  right: 0.75rem;
+}
+
+// Helper text styling with enhanced readability
+.helper-text {
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+// Error text styling
+.error-text {
+  animation: errorFadeIn 0.3s ease-in-out;
+}
+
+@keyframes errorFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Error icon styling
+.error-icon {
+  flex-shrink: 0;
+  animation: errorPulse 2s infinite;
+}
+
+@keyframes errorPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+// Disabled state styling
+input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+// Readonly state styling
+input:read-only {
+  background-color: #f9fafb;
+  cursor: default;
+}
+
+// Placeholder styling
+input::placeholder {
+  color: #9ca3af;
+  transition: color 0.2s ease-in-out;
+}
+
+input:focus::placeholder {
+  color: #d1d5db;
+}
+
+// Responsive input sizing
+@media (max-width: 640px) {
+  .input-wrapper {
+    gap: 0.125rem;
+  }
+  
+  .helper-text {
+    font-size: 0.75rem;
+  }
+}
+
+// High contrast mode support
+@media (prefers-contrast: high) {
+  input {
+    border-width: 2px;
+  }
+  
+  input:focus-visible {
+    border-color: currentColor;
+  }
+}
+
+// Reduced motion support
+@media (prefers-reduced-motion: reduce) {
+  input,
+  .error-input,
+  .error-text,
+  .error-icon,
+  .icon-button {
+    animation: none;
+    transition: none;
+  }
+}
+
+// Dark mode support (if needed)
+@media (prefers-color-scheme: dark) {
+  input {
+    background-color: #1f2937;
+    border-color: #4b5563;
+    color: #f9fafb;
+  }
+  
+  input::placeholder {
+    color: #6b7280;
+  }
+  
+  input:focus::placeholder {
+    color: #9ca3af;
+  }
+  
+  .icon-button {
+    color: #9ca3af;
+  }
+  
+  .icon-button:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #f3f4f6;
+  }
+}

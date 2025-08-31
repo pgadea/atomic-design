@@ -1,0 +1,21 @@
+<svg 
+  [class]="classes"
+  [style.transform]="rotate ? 'rotate(' + rotate + 'deg)' : ''"
+  xmlns="http://www.w3.org/2000/svg" 
+  fill="none" 
+  viewBox="0 0 24 24" 
+  stroke="currentColor"
+  [attr.stroke-width]="strokeWidth"
+  [attr.fill-rule]="fillRule"
+  [attr.clip-rule]="fillRule"
+  [attr.aria-label]="name"
+  [attr.role]="clickable ? 'button' : 'img'"
+  [attr.tabindex]="clickable ? '0' : undefined"
+  [attr.aria-hidden]="!clickable">
+  
+  <path 
+    stroke-linecap="round" 
+    stroke-linejoin="round" 
+    [attr.d]="iconPath">
+  </path>
+</svg>
