@@ -1,7 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { InputComponent, InputVariant } from '../../atoms/input/input.component';
 import { ButtonComponent, ButtonSize } from '../../atoms/button/button.component';
-import { IconComponent, IconSize } from '../../atoms/icon/icon.component';
 import { CommonModule } from '@angular/common';
 
 export type SearchBoxVariant = 'default' | 'outline' | 'filled' | 'minimal';
@@ -10,7 +9,7 @@ export type SearchBoxSize = 'sm' | 'md' | 'lg' | 'xl';
 @Component({
   selector: 'app-search-box',
   standalone: true,
-  imports: [InputComponent, ButtonComponent, IconComponent, CommonModule],
+  imports: [InputComponent, ButtonComponent, CommonModule],
   templateUrl: './search-box.component.html',
   styleUrls: ['./search-box.component.scss']
 })
@@ -50,8 +49,12 @@ export class SearchBoxComponent {
   }
 
   onSearch() {
+    console.log('Search button clicked!', { query: this.query, disabled: this.disabled });
     if (this.query.trim()) {
       this.search.emit(this.query.trim());
+    } else {
+      // Even if query is empty, emit the search event
+      this.search.emit('');
     }
   }
 
@@ -92,21 +95,11 @@ export class SearchBoxComponent {
     return sizeMap[this.size];
   }
 
-  get iconSize(): IconSize {
-    const sizeMap: Record<SearchBoxSize, IconSize> = {
-      sm: 'sm',
-      md: 'md',
-      lg: 'lg',
-      xl: 'xl'
-    };
-    return sizeMap[this.size];
-  }
-
   get shouldShowLeftIcon(): boolean {
-    return this.showIcon && !this.showButton;
+    return this.showIcon;
   }
 
   get shouldShowRightIcon(): boolean {
-    return this.showIcon && this.showButton && this.variant !== 'minimal';
+    return false; // No longer needed since icon is always on the left
   }
 }

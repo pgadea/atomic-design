@@ -5,8 +5,8 @@
   gap: 0.25rem;
 }
 
-// Input container styling
-.input-container {
+// Input container styling - targeting the actual class used in template
+.input-wrapper > div {
   position: relative;
   display: flex;
   align-items: center;
@@ -26,6 +26,14 @@ input {
 // Enhanced hover effects for interactive inputs
 input:hover:not(:disabled):not(:read-only) {
   transform: translateY(-1px);
+}
+
+// Ensure icons remain visible during hover
+.input-wrapper > div:hover {
+  .left-icon,
+  .right-icon {
+    z-index: 10;
+  }
 }
 
 // Error state animations
@@ -57,11 +65,13 @@ input:hover:not(:disabled):not(:read-only) {
   border-radius: 0.25rem;
   transition: all 0.2s ease-in-out;
   color: #6b7280;
+  z-index: 5;
 }
 
 .icon-button:hover:not(:disabled) {
   background-color: rgba(0, 0, 0, 0.05);
   color: #374151;
+  z-index: 15;
 }
 
 .icon-button:focus-visible {
@@ -72,11 +82,15 @@ input:hover:not(:disabled):not(:read-only) {
 // Left icon positioning
 .left-icon {
   left: 0.75rem;
+  z-index: 5;
+  pointer-events: none; // Prevent icon from interfering with input
 }
 
 // Right icon positioning
 .right-icon {
   right: 0.75rem;
+  z-index: 5;
+  pointer-events: none; // Prevent icon from interfering with input
 }
 
 // Helper text styling with enhanced readability

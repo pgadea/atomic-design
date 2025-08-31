@@ -17,20 +17,9 @@
       label="Search" 
       [variant]="variant === 'minimal' ? 'ghost' : 'primary'"
       [size]="buttonSize"
-      [disabled]="disabled || !query.trim()"
+      [disabled]="disabled"
       [loading]="loading"
       (pressed)="onSearch()">
     </app-button>
-  </div>
-
-  <!-- Additional search icon for visual enhancement when button is shown -->
-  <div class="search-icon" *ngIf="shouldShowRightIcon">
-    <app-icon 
-      name="search" 
-      [size]="iconSize" 
-      variant="secondary"
-      [clickable]="true"
-      (click)="onIconClick()">
-    </app-icon>
   </div>
 </div>

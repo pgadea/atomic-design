@@ -100,7 +100,7 @@ export class InputComponent implements ControlValueAccessor {
       lg: 'w-5 h-5',
       xl: 'w-6 h-6'
     };
-    return `absolute left-3 text-gray-400 ${sizeMap[this.size]}`;
+    return `absolute left-icon text-gray-400 ${sizeMap[this.size]}`;
   }
 
   get rightIconClasses() {
@@ -110,7 +110,7 @@ export class InputComponent implements ControlValueAccessor {
       lg: 'w-5 h-5',
       xl: 'w-6 h-6'
     };
-    return `absolute right-3 text-gray-400 ${sizeMap[this.size]}`;
+    return `absolute right-icon text-gray-400 ${sizeMap[this.size]}`;
   }
 
   get helperClasses() {
