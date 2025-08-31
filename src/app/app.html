@@ -1,0 +1,23 @@
+<h1>Atomic Lab ⚛️</h1>
+
+<div class="p-6 text-3xl text-blue-600">Tailwind v4 is working 🎉</div>
+
+
+<app-button
+  label="Buy"
+  variant="primary"
+  (pressed)="onBuy()">
+</app-button>
+
+<app-button
+  label="Cancel"
+  variant="secondary"
+  (pressed)="onCancel()">
+</app-button>
+
+<app-button
+  label="Delete"
+  variant="danger"
+  [disabled]="isDeleting"
+  (pressed)="onDelete()">
+</app-button>
