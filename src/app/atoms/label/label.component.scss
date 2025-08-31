@@ -1,0 +1,121 @@
+// Enhanced label container styling
+.label-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+// Label text styling with enhanced focus states
+.label-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+// Enhanced focus states for better accessibility
+label:focus-within {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+// Custom animations for state transitions
+label {
+  transition: all 0.2s ease-in-out;
+}
+
+// Enhanced hover effects for interactive labels
+label:hover:not(.disabled) {
+  transform: translateY(-1px);
+}
+
+// Error state animations
+.error-text {
+  animation: errorShake 0.5s ease-in-out;
+}
+
+@keyframes errorShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-2px);
+  }
+  75% {
+    transform: translateX(2px);
+  }
+}
+
+// Helper text styling with enhanced readability
+.helper-text {
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+// Error icon styling
+.error-icon {
+  flex-shrink: 0;
+  animation: errorPulse 2s infinite;
+}
+
+@keyframes errorPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+// Required asterisk styling
+.required-asterisk {
+  color: #ef4444;
+  margin-left: 0.25rem;
+  font-weight: bold;
+}
+
+// Optional indicator styling
+.optional-indicator {
+  color: #6b7280;
+  margin-left: 0.25rem;
+  font-weight: normal;
+  font-style: italic;
+}
+
+// Disabled state styling
+label.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+// Responsive text sizing
+@media (max-width: 640px) {
+  .label-text {
+    font-size: 0.875rem;
+  }
+  
+  .helper-text {
+    font-size: 0.75rem;
+  }
+}
+
+// High contrast mode support
+@media (prefers-contrast: high) {
+  label {
+    border: 1px solid transparent;
+  }
+  
+  label:focus-within {
+    border-color: currentColor;
+  }
+}
+
+// Reduced motion support
+@media (prefers-reduced-motion: reduce) {
+  label,
+  .error-text,
+  .error-icon {
+    animation: none;
+    transition: none;
+  }
+}
