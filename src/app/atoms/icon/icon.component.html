@@ -11,7 +11,9 @@
   [attr.aria-label]="name"
   [attr.role]="clickable ? 'button' : 'img'"
   [attr.tabindex]="clickable ? '0' : undefined"
-  [attr.aria-hidden]="!clickable">
+  [attr.aria-hidden]="!clickable"
+  (click)="onIconClick($event)"
+  (keydown)="onKeyDown($event)">
   
   <path 
     stroke-linecap="round" 

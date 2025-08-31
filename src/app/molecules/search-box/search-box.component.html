@@ -1,12 +1,36 @@
-<div class="flex items-center space-x-2">
-  <app-input
-    [(value)]="query"
-    placeholder="Search..."
-    type="text">
-  </app-input>
+<div class="search-box-container" [class]="'search-box-' + variant + ' search-box-' + size">
+  <div class="search-input-wrapper">
+    <app-input
+      [placeholder]="placeholder"
+      [variant]="inputVariant"
+      [size]="size"
+      [disabled]="disabled"
+      [clearable]="clearable && query.length > 0"
+      [leftIcon]="shouldShowLeftIcon ? 'search' : undefined"
+      (valueChange)="onInputChange($event)"
+      (keydown)="onKeyPress($event)">
+    </app-input>
+  </div>
 
-  <app-button label="Go" variant="primary" (pressed)="onSearch()">
-  </app-button>
+  <div class="search-actions" *ngIf="showButton">
+    <app-button 
+      label="Search" 
+      [variant]="variant === 'minimal' ? 'ghost' : 'primary'"
+      [size]="buttonSize"
+      [disabled]="disabled || !query.trim()"
+      [loading]="loading"
+      (pressed)="onSearch()">
+    </app-button>
+  </div>
 
-  <app-icon name="search"></app-icon>
+  <!-- Additional search icon for visual enhancement when button is shown -->
+  <div class="search-icon" *ngIf="shouldShowRightIcon">
+    <app-icon 
+      name="search" 
+      [size]="iconSize" 
+      variant="secondary"
+      [clickable]="true"
+      (click)="onIconClick()">
+    </app-icon>
+  </div>
 </div>

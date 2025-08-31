@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 export type IconVariant = 
@@ -35,6 +35,22 @@ export class IconComponent {
   @Input() shake = false;
   @Input() flip = false;
   @Input() rotate?: number;
+
+  @Output() click = new EventEmitter<void>();
+
+  onIconClick(event: Event) {
+    if (this.clickable && !this.disabled) {
+      event.stopPropagation();
+      this.click.emit();
+    }
+  }
+
+  onKeyDown(event: KeyboardEvent) {
+    if (this.clickable && !this.disabled && (event.key === 'Enter' || event.key === ' ')) {
+      event.preventDefault();
+      this.click.emit();
+    }
+  }
 
   get classes() {
     const baseClasses = [

@@ -1,3 +1,233 @@
-:host {
-  @apply flex items-center space-x-2 w-full max-w-md;
+// Search Box Container
+.search-box-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  transition: all 0.2s ease-in-out;
+
+  // Size variations
+  &.search-box-sm {
+    gap: 0.5rem;
+    
+    .search-input-wrapper {
+      flex: 1;
+    }
+  }
+
+  &.search-box-md {
+    gap: 0.75rem;
+    
+    .search-input-wrapper {
+      flex: 1;
+    }
+  }
+
+  &.search-box-lg {
+    gap: 1rem;
+    
+    .search-input-wrapper {
+      flex: 1;
+    }
+  }
+
+  &.search-box-xl {
+    gap: 1.25rem;
+    
+    .search-input-wrapper {
+      flex: 1;
+    }
+  }
+
+  // Variant styles
+  &.search-box-default {
+    .search-input-wrapper {
+      flex: 1;
+    }
+  }
+
+  &.search-box-outline {
+    .search-input-wrapper {
+      flex: 1;
+    }
+  }
+
+  &.search-box-filled {
+    .search-input-wrapper {
+      flex: 1;
+    }
+  }
+
+  &.search-box-minimal {
+    .search-input-wrapper {
+      flex: 1;
+    }
+    
+    .search-actions {
+      opacity: 0.3;
+      transition: opacity 0.2s ease-in-out;
+    }
+    
+    &:hover .search-actions,
+    &:focus-within .search-actions {
+      opacity: 1;
+    }
+  }
+}
+
+// Search Input Wrapper
+.search-input-wrapper {
+  flex: 1;
+  min-width: 0;
+  transition: all 0.2s ease-in-out;
+}
+
+// Search Actions
+.search-actions {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  transition: all 0.2s ease-in-out;
+}
+
+// Search Icon - Enhanced styling
+.search-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  border: 1px solid #e2e8f0;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  
+  &:hover {
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    border-color: #3b82f6;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    
+    app-icon {
+      color: white !important;
+    }
+  }
+  
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(59, 130, 246, 0.2);
+  }
+  
+  &:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+  }
+  
+  app-icon {
+    color: #64748b;
+    transition: all 0.3s ease-in-out;
+  }
+}
+
+// Responsive Design
+@media (max-width: 640px) {
+  .search-box-container {
+    flex-direction: column;
+    gap: 0.5rem;
+    
+    .search-input-wrapper {
+      width: 100%;
+    }
+    
+    .search-actions {
+      width: 100%;
+      
+      app-button {
+        width: 100%;
+      }
+    }
+    
+    .search-icon {
+      align-self: center;
+      margin-top: 0.5rem;
+    }
+  }
+}
+
+// Hover and Focus states
+.search-box-container {
+  &:hover {
+    .search-input-wrapper {
+      // Subtle hover effect without breaking layout
+      filter: brightness(1.02);
+    }
+  }
+  
+  &:focus-within {
+    .search-input-wrapper {
+      // Remove problematic transform that was breaking layout
+      filter: brightness(1.05);
+    }
+  }
+}
+
+// Loading state
+.search-box-container.search-loading {
+  .search-input-wrapper {
+    opacity: 0.7;
+  }
+}
+
+// Disabled state
+.search-box-container.search-disabled {
+  opacity: 0.5;
+  pointer-events: none;
+  
+  .search-icon {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// Animation for minimal variant
+@keyframes fadeIn {
+  from {
+    opacity: 0.3;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.search-box-minimal .search-actions {
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+// High contrast mode support
+@media (prefers-contrast: high) {
+  .search-box-container {
+    border: 2px solid currentColor;
+    border-radius: 0.375rem;
+    padding: 0.25rem;
+  }
+  
+  .search-icon {
+    border: 2px solid currentColor;
+  }
+}
+
+// Reduced motion support
+@media (prefers-reduced-motion: reduce) {
+  .search-box-container,
+  .search-input-wrapper,
+  .search-actions,
+  .search-icon {
+    transition: none;
+    animation: none;
+    transform: none;
+  }
 }
