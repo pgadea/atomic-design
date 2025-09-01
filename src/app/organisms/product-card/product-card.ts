@@ -150,16 +150,22 @@ export class ProductCard {
     if (this.variant.layout === 'horizontal') {
       baseClasses.push('w-24', 'h-24', 'flex-shrink-0');
     } else {
-      switch (this.variant.size) {
-        case 'sm':
-          baseClasses.push('h-32');
-          break;
-        case 'md':
-          baseClasses.push('h-48');
-          break;
-        case 'lg':
-          baseClasses.push('h-64');
-          break;
+      // Apply compact style adjustments first
+      if (this.variant.style === 'compact') {
+        baseClasses.push('h-32'); // Compact style uses smaller height
+      } else {
+        // Regular size-based heights
+        switch (this.variant.size) {
+          case 'sm':
+            baseClasses.push('h-32');
+            break;
+          case 'md':
+            baseClasses.push('h-48');
+            break;
+          case 'lg':
+            baseClasses.push('h-64');
+            break;
+        }
       }
     }
 
@@ -167,10 +173,17 @@ export class ProductCard {
   }
 
   get contentClasses(): string {
-    const baseClasses = ['product-content', 'flex', 'flex-col', 'p-4'];
+    const baseClasses = ['product-content', 'flex', 'flex-col'];
 
     if (this.variant.layout === 'horizontal') {
-      baseClasses.push('flex-1', 'pl-4');
+      baseClasses.push('flex-1', 'pl-4', 'p-4');
+    } else {
+      // Apply compact style adjustments
+      if (this.variant.style === 'compact') {
+        baseClasses.push('p-3'); // Smaller padding for compact style
+      } else {
+        baseClasses.push('p-4'); // Regular padding
+      }
     }
 
     return baseClasses.join(' ');

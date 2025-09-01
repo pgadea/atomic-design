@@ -122,28 +122,28 @@ import { ProductListingTemplateComponent } from '../../templates/product-listing
             <div class="showcase-item">
               <h4>Variants</h4>
               <div class="showcase-flex">
-                <app-button label="Primary" variant="primary"></app-button>
-                <app-button label="Secondary" variant="secondary"></app-button>
-                <app-button label="Outline" variant="outline"></app-button>
-                <app-button label="Ghost" variant="ghost"></app-button>
-                <app-button label="Danger" variant="danger"></app-button>
-                <app-button label="Success" variant="success"></app-button>
-                <app-button label="Warning" variant="warning"></app-button>
+                <app-button label="Primary" variant="primary" (pressed)="onButtonClick('Primary')"></app-button>
+                <app-button label="Secondary" variant="secondary" (pressed)="onButtonClick('Secondary')"></app-button>
+                <app-button label="Outline" variant="outline" (pressed)="onButtonClick('Outline')"></app-button>
+                <app-button label="Ghost" variant="ghost" (pressed)="onButtonClick('Ghost')"></app-button>
+                <app-button label="Danger" variant="danger" (pressed)="onButtonClick('Danger')"></app-button>
+                <app-button label="Success" variant="success" (pressed)="onButtonClick('Success')"></app-button>
+                <app-button label="Warning" variant="warning" (pressed)="onButtonClick('Warning')"></app-button>
               </div>
             </div>
             <div class="showcase-item">
               <h4>Sizes</h4>
               <div class="showcase-flex">
-                <app-button label="Small" size="sm"></app-button>
-                <app-button label="Medium" size="md"></app-button>
-                <app-button label="Large" size="lg"></app-button>
-                <app-button label="Extra Large" size="xl"></app-button>
+                <app-button label="Small" size="sm" (pressed)="onButtonClick('Small')"></app-button>
+                <app-button label="Medium" size="md" (pressed)="onButtonClick('Medium')"></app-button>
+                <app-button label="Large" size="lg" (pressed)="onButtonClick('Large')"></app-button>
+                <app-button label="Extra Large" size="xl" (pressed)="onButtonClick('Extra Large')"></app-button>
               </div>
             </div>
             <div class="showcase-item">
               <h4>States</h4>
               <div class="showcase-flex">
-                <app-button label="Normal"></app-button>
+                <app-button label="Normal" (pressed)="onButtonClick('Normal')"></app-button>
                 <app-button label="Disabled" [disabled]="true"></app-button>
                 <app-button label="Loading" [loading]="true"></app-button>
               </div>
@@ -250,7 +250,7 @@ import { ProductListingTemplateComponent } from '../../templates/product-listing
               <h4>Radio</h4>
               <div class="showcase-flex" style="flex-direction: column; gap: 1rem;">
                 <app-radio name="demo" label="Option 1" value="1"></app-radio>
-                                 <app-radio name="demo" label="Option 2" value="2" [(ngModel)]="radioValue"></app-radio>
+                <app-radio name="demo" label="Option 2" value="2" [(ngModel)]="radioValue"></app-radio>
                 <app-radio name="demo" label="Option 3" value="3" [disabled]="true"></app-radio>
               </div>
             </div>
@@ -412,7 +412,7 @@ import { ProductListingTemplateComponent } from '../../templates/product-listing
             <div class="showcase-item">
               <h4>Form Field with Error</h4>
               <app-form-field label="Password" [required]="true" errorMessage="Password is required">
-                                 <app-input placeholder="Enter password" type="password" state="error" errorText="Password is required"></app-input>
+                <app-input placeholder="Enter password" type="password" state="error" errorText="Password is required"></app-input>
               </app-form-field>
             </div>
           </div>
@@ -424,7 +424,7 @@ import { ProductListingTemplateComponent } from '../../templates/product-listing
             <div class="showcase-item">
               <h4>Card Title Examples</h4>
               <app-card-title title="Product Name" subtitle="Product description goes here"></app-card-title>
-              <app-card-title title="User Profile" subtitle="Manage your account settings" [showIcon]="true" icon="user"></app-card-title>
+              <app-card-title title="User Profile" subtitle="Manage your account settings" icon="user"></app-card-title>
             </div>
           </div>
         </div>
@@ -458,13 +458,11 @@ import { ProductListingTemplateComponent } from '../../templates/product-listing
                 <app-toast 
                   message="Success message" 
                   type="success" 
-                  [visible]="true"
                   (close)="onToastClose()"
                 ></app-toast>
                 <app-toast 
                   message="Error message" 
                   type="error" 
-                  [visible]="true"
                   (close)="onToastClose()"
                 ></app-toast>
               </div>
@@ -479,7 +477,7 @@ import { ProductListingTemplateComponent } from '../../templates/product-listing
               <h4>Modal Trigger</h4>
               <app-button label="Open Modal" (pressed)="openModal()"></app-button>
               <app-modal 
-                [visible]="modalVisible" 
+                [isOpen]="modalVisible" 
                 title="Sample Modal"
                 (close)="closeModal()"
               >
@@ -540,8 +538,8 @@ import { ProductListingTemplateComponent } from '../../templates/product-listing
           <h3>Header Navbar</h3>
           <div class="showcase-item">
             <app-header-navbar 
-              [logo]="'Atomic Design'"
-              [menuItems]="navbarItems"
+              [brand]="'Atomic Design'"
+              [menu]="navbarItems"
               (menuClick)="onNavbarClick($event)"
             ></app-header-navbar>
           </div>
@@ -551,8 +549,8 @@ import { ProductListingTemplateComponent } from '../../templates/product-listing
           <h3>User Profile</h3>
           <div class="showcase-item">
             <app-user-profile 
-              [user]="sampleUser"
-              (profileAction)="onProfileAction($event)"
+              [userData]="sampleUser"
+              (save)="onProfileAction($event)"
             ></app-user-profile>
           </div>
         </div>
@@ -590,8 +588,8 @@ import { ProductListingTemplateComponent } from '../../templates/product-listing
               (sidebarToggle)="onSidebarToggle($event)"
             >
               <div header-actions>
-                <app-button label="New Item" variant="primary"></app-button>
-                <app-button label="Export" variant="secondary"></app-button>
+                <app-button label="New Item" variant="primary" (pressed)="onButtonClick('New Item')"></app-button>
+                <app-button label="Export" variant="secondary" (pressed)="onButtonClick('Export')"></app-button>
               </div>
               
               <div class="dashboard-content-demo">
@@ -622,7 +620,6 @@ import { ProductListingTemplateComponent } from '../../templates/product-listing
           <div class="showcase-item">
             <app-product-listing-template 
               [products]="sampleProducts"
-              [filters]="productFilters"
               (filterChange)="onFilterChange($event)"
               (sortChange)="onSortChange($event)"
             ></app-product-listing-template>
@@ -692,6 +689,7 @@ import { ProductListingTemplateComponent } from '../../templates/product-listing
       border: 1px solid #e5e7eb;
       border-radius: 0.5rem;
       box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+      overflow: hidden;
     }
 
     .showcase-item h4 {
@@ -706,6 +704,7 @@ import { ProductListingTemplateComponent } from '../../templates/product-listing
       display: flex;
       gap: 1rem;
       align-items: center;
+      flex-wrap: wrap;
     }
 
     .dashboard-content-demo {
@@ -753,6 +752,14 @@ import { ProductListingTemplateComponent } from '../../templates/product-listing
       .showcase-grid {
         grid-template-columns: 1fr;
       }
+
+      .showcase-flex {
+        gap: 0.5rem;
+      }
+
+      .showcase-item {
+        padding: 1rem;
+      }
     }
   `]
 })
@@ -793,8 +800,8 @@ export class ComponentShowcasePageComponent {
   sampleUser = {
     name: 'John Doe',
     email: 'john@example.com',
-    avatar: 'https://via.placeholder.com/100',
-    role: 'Administrator'
+    role: 'Administrator',
+    department: 'Engineering'
   };
 
   // Breadcrumb data
@@ -879,20 +886,17 @@ export class ComponentShowcasePageComponent {
 
   // Navbar data
   navbarItems = [
-    { label: 'Home', url: '/' },
-    { label: 'Products', url: '/products' },
-    { label: 'About', url: '/about' },
-    { label: 'Contact', url: '/contact' }
-  ];
-
-  // Product filters
-  productFilters = [
-    { label: 'Category', options: ['Electronics', 'Clothing', 'Books'] },
-    { label: 'Price', options: ['Under $50', '$50-$100', 'Over $100'] },
-    { label: 'Rating', options: ['4+ Stars', '3+ Stars', '2+ Stars'] }
+    { label: 'Home', route: '/' },
+    { label: 'Products', route: '/products' },
+    { label: 'About', route: '/about' },
+    { label: 'Contact', route: '/contact' }
   ];
 
   // Event handlers
+  onButtonClick(label: string): void {
+    console.log('Button clicked:', label);
+  }
+
   onAlertDismiss(): void {
     console.log('Alert dismissed');
   }

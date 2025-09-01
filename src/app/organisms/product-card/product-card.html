@@ -71,7 +71,7 @@
           *ngIf="showQuickView"
           (click)="onQuickView($event)"
           class="p-2 bg-white rounded-full shadow-lg hover:bg-gray-50 transition-colors">
-          <app-icon name="visibility" size="sm"></app-icon>
+          <app-icon name="search" size="sm"></app-icon>
         </button>
         
         <!-- Wishlist Button -->
@@ -81,7 +81,7 @@
           [class]="'p-2 rounded-full shadow-lg transition-colors ' + 
                    (product.isWishlisted ? 'bg-red-500 text-white hover:bg-red-600' : 'bg-white hover:bg-gray-50')">
           <app-icon 
-            [name]="product.isWishlisted ? 'favorite' : 'favorite-border'" 
+            [name]="product.isWishlisted ? 'heart' : 'heart'" 
             size="sm">
           </app-icon>
         </button>
@@ -124,13 +124,13 @@
           </app-icon>
           <app-icon 
             *ngIf="star === 0.5" 
-            name="star_half" 
+            name="star" 
             variant="warning" 
             size="xs">
           </app-icon>
           <app-icon 
             *ngIf="star === 0" 
-            name="star_border" 
+            name="star" 
             variant="secondary" 
             size="xs">
           </app-icon>
@@ -185,7 +185,7 @@
         class="flex-1"
         (click)="onAddToCart($event)">
         <app-icon 
-          [name]="product.inStock ? 'shopping_cart' : 'remove_shopping_cart'" 
+          [name]="product.inStock ? 'plus' : 'x-circle'" 
           class="mr-1">
         </app-icon>
         {{ product.inStock ? 'Add to Cart' : 'Out of Stock' }}
@@ -197,7 +197,7 @@
         variant="outline"
         size="sm"
         (click)="onQuickView($event)">
-        <app-icon name="visibility" size="sm"></app-icon>
+        <app-icon name="search" size="sm"></app-icon>
       </app-button>
     </div>
   </div>
