@@ -1,60 +1,263 @@
-<!-- Top: Header -->
+<!-- Header Navigation -->
 <app-header-navbar
   [brand]="brand"
-  (navigate)="/* handled later in Page */ null"
-  (search)="/* handled later in Page */ null">
+  [brandIcon]="'shopping_bag'"
+  [menu]="headerMenu"
+  [user]="headerUser"
+  [notifications]="headerNotifications"
+  [showSearch]="config.showSearch"
+  [showNotifications]="true"
+  [showUserMenu]="true"
+  [variant]="'default'"
+  [sticky]="true"
+  [shadow]="true"
+  (navigate)="onHeaderNavigate($event)"
+  (search)="onSearchChange($event)"
+  (notificationClick)="onHeaderNotificationClick($event)"
+  (userAction)="onHeaderUserAction($event)"
+  (menuClick)="onHeaderMenuClick($event)">
 </app-header-navbar>
 
-<!-- Body: Sidebar + Content -->
-<div class="mx-auto max-w-6xl px-4 py-6 grid gap-6 md:grid-cols-12">
-
-  <!-- Sidebar (optional) -->
-  <aside *ngIf="showSidebar" class="md:col-span-3 space-y-4">
-    <section class="rounded-xl border bg-white p-4">
-      <h2 class="text-lg font-semibold mb-3">Filters</h2>
-      <div class="space-y-2">
-        <label class="flex items-center gap-2" *ngFor="let cat of categories">
-          <input type="radio" name="cat" />
-          <span>{{ cat }}</span>
-        </label>
-      </div>
-    </section>
-
-    <section class="rounded-xl border bg-white p-4">
-      <h2 class="text-lg font-semibold mb-3">Price</h2>
-      <input type="range" class="w-full" />
-    </section>
-  </aside>
-
-  <!-- Content: Grid placeholder (no real data here) -->
-  <main [class.md\:col-span-9]="showSidebar" [class.md\:col-span-12]="!showSidebar" class="space-y-4">
-    <div class="flex items-center justify-between">
-      <h1 class="text-2xl font-bold">Products</h1>
-      <select class="border rounded-md px-2 py-1">
-        <option>Sort: Popular</option>
-        <option>Sort: Price Low → High</option>
-        <option>Sort: Price High → Low</option>
-      </select>
-    </div>
-
-    <!-- Placeholder grid (to be filled by Page with real ProductCard organisms) -->
-    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      <!-- Skeleton cards as placeholders -->
-      <article class="rounded-xl border bg-white shadow-sm overflow-hidden animate-pulse" *ngFor="let _ of [1,2,3,4,5,6]">
-        <div class="aspect-[4/3] bg-gray-200"></div>
-        <div class="p-4 space-y-3">
-          <div class="h-5 w-2/3 bg-gray-200 rounded"></div>
-          <div class="h-4 w-1/3 bg-gray-200 rounded"></div>
-          <div class="h-10 w-full bg-gray-200 rounded"></div>
+<!-- Main Content -->
+<div class="main-container">
+  <div class="content-wrapper">
+    
+    <!-- Page Header -->
+    <div class="page-header">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 class="page-title">Products</h1>
+          <p class="page-subtitle">
+            Showing {{ totalProducts }} products
+            <span *ngIf="activeFiltersCount > 0" class="filter-indicator">
+              {{ activeFiltersCount }} filter{{ activeFiltersCount > 1 ? 's' : '' }} applied
+            </span>
+          </p>
         </div>
-      </article>
+        
+        <!-- Search Bar (if enabled) -->
+        <div *ngIf="config.showSearch" class="search-container w-full sm:w-80">
+          <app-search-box
+            placeholder="Search products..."
+            variant="outline"
+            size="md"
+            (search)="onSearchChange($event)"
+            (inputChange)="onSearchChange($event)">
+          </app-search-box>
+        </div>
+      </div>
     </div>
-  </main>
+
+    <!-- Main Layout -->
+    <div class="layout-grid">
+      
+      <!-- Sidebar Filters -->
+      <aside *ngIf="config.showSidebar && config.showFilters" class="sidebar">
+        
+        <!-- Active Filters Summary -->
+        <div *ngIf="activeFiltersCount > 0" class="active-filters">
+          <div class="active-filters-header">
+            <h3 class="active-filters-title">Active Filters</h3>
+            <button
+              class="clear-all-btn"
+              (click)="clearAllFilters()">
+              Clear All
+            </button>
+          </div>
+          <div class="filter-badges">
+            <div *ngIf="selectedCategory !== 'all'" class="filter-badge">
+              Category: {{ selectedCategory }}
+              <span (click)="onCategoryChange('all')" class="cursor-pointer">×</span>
+            </div>
+            <div *ngFor="let filter of selectedFilters" class="filter-badge secondary">
+              {{ filter }}
+              <span (click)="onFilterToggle(filter)" class="cursor-pointer">×</span>
+            </div>
+            <div *ngIf="priceFilter < priceRange.max" class="filter-badge warning">
+              Max: ${{ priceFilter }}
+              <span (click)="onPriceChange(priceRange.max)" class="cursor-pointer">×</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Categories Filter -->
+        <section class="sidebar-section">
+          <h3 class="section-title">Categories</h3>
+          <div class="categories-list">
+            <div 
+              *ngFor="let category of categories" 
+              class="category-item"
+              [class.selected]="selectedCategory === category.value"
+              (click)="onCategoryChange(category.value)">
+              <span>{{ category.label }}</span>
+              <span *ngIf="category.count !== undefined" class="category-count">
+                {{ category.count }}
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Price Range Filter -->
+        <section class="sidebar-section">
+          <h3 class="section-title">Price Range</h3>
+          <div class="price-range">
+            <div class="price-display">
+              <span class="price-min">${{ priceRange.min }}</span>
+              <span class="price-current">${{ priceFilter }}</span>
+              <span class="price-max">${{ priceRange.max }}</span>
+            </div>
+            <input
+              type="range"
+              [min]="priceRange.min"
+              [max]="priceRange.max"
+              [value]="priceFilter"
+              (input)="onPriceChange(+($any($event.target).value))"
+              class="slider">
+          </div>
+        </section>
+
+        <!-- Additional Filters -->
+        <section class="sidebar-section">
+          <h3 class="section-title">Filters</h3>
+          <div class="checkbox-filters">
+            <div class="checkbox-item" (click)="onFilterToggle('in-stock')">
+              <app-checkbox (change)="onFilterToggle('in-stock')"></app-checkbox>
+              <span class="ml-3">In Stock Only</span>
+            </div>
+            <div class="checkbox-item" (click)="onFilterToggle('on-sale')">
+              <app-checkbox (change)="onFilterToggle('on-sale')"></app-checkbox>
+              <span class="ml-3">On Sale</span>
+            </div>
+            <div class="checkbox-item" (click)="onFilterToggle('new')">
+              <app-checkbox (change)="onFilterToggle('new')"></app-checkbox>
+              <span class="ml-3">New Arrivals</span>
+            </div>
+            <div class="checkbox-item" (click)="onFilterToggle('featured')">
+              <app-checkbox (change)="onFilterToggle('featured')"></app-checkbox>
+              <span class="ml-3">Featured Products</span>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Main Content Area -->
+      <main class="main-content">
+        
+        <!-- Toolbar -->
+        <div class="toolbar">
+          <div class="results-info">
+            <span class="product-count">{{ totalProducts }} product{{ totalProducts !== 1 ? 's' : '' }}</span>
+            <span *ngIf="totalPages > 1" class="page-info">
+              Page {{ currentPage }} of {{ totalPages }}
+            </span>
+          </div>
+
+          <!-- Sort Options -->
+          <div *ngIf="config.showSorting" class="sort-container">
+            <span class="sort-label">Sort by:</span>
+            <select
+              [value]="selectedSort"
+              (change)="onSortChange($any($event.target).value)"
+              class="sort-select">
+              <option *ngFor="let option of sortOptions" [value]="option.value">
+                {{ option.label }}
+              </option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Products Container -->
+        <div class="products-container">
+          
+          <!-- Loading State -->
+          <div *ngIf="loading" class="loading-grid">
+            <div *ngFor="let _ of [1,2,3,4,5,6]" class="skeleton-card">
+              <div class="skeleton-image"></div>
+              <div class="skeleton-title"></div>
+              <div class="skeleton-price"></div>
+              <div class="skeleton-button"></div>
+            </div>
+          </div>
+
+          <!-- Products Grid -->
+          <div *ngIf="!loading" class="products-container">
+            <!-- No Results -->
+            <div *ngIf="totalProducts === 0" class="no-results">
+              <div class="no-results-icon">🔍</div>
+              <h3 class="no-results-title">No products found</h3>
+              <p class="no-results-message">Try adjusting your filters or search terms</p>
+              <app-button
+                variant="primary"
+                size="md"
+                (pressed)="clearAllFilters()">
+                Clear All Filters
+              </app-button>
+            </div>
+
+            <!-- Products Grid -->
+            <div *ngIf="totalProducts > 0" class="products-grid">
+              <app-product-card
+                *ngFor="let product of paginatedProducts"
+                [product]="product"
+                [variant]="{ size: 'md', layout: 'vertical', style: 'default' }"
+                [showActions]="true"
+                [showRating]="true"
+                [showStock]="true"
+                [showTags]="true"
+                [showDiscount]="true"
+                [showWishlist]="true"
+                [showQuickView]="true"
+                [showAddToCart]="true"
+                (click)="onProductClick($event)"
+                (addToCart)="onAddToCart($event)"
+                (addToWishlist)="onAddToWishlist($event)"
+                (removeFromWishlist)="onRemoveFromWishlist($event)"
+                (quickView)="onQuickView($event)">
+              </app-product-card>
+            </div>
+
+            <!-- Pagination -->
+            <div *ngIf="config.showPagination && totalPages > 1" class="pagination">
+              <!-- Previous Button -->
+              <button
+                class="pagination-button outline"
+                [disabled]="currentPage === 1"
+                (click)="onPageChange(currentPage - 1)">
+                <app-icon name="chevron-left" size="sm"></app-icon>
+                Previous
+              </button>
+
+              <!-- Page Numbers -->
+              <div class="flex items-center gap-1">
+                <button
+                  *ngFor="let page of pageNumbers"
+                  [class]="currentPage === page ? 'pagination-button primary' : 'pagination-button outline'"
+                  (click)="onPageChange(page)">
+                  {{ page }}
+                </button>
+              </div>
+
+              <!-- Next Button -->
+              <button
+                class="pagination-button outline"
+                [disabled]="currentPage === totalPages"
+                (click)="onPageChange(currentPage + 1)">
+                Next
+                <app-icon name="chevron-right" size="sm"></app-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
 </div>
 
-<!-- Footer placeholder -->
-<footer class="border-t">
-  <div class="mx-auto max-w-6xl px-4 py-6 text-sm text-gray-600">
-    (c) {{ new Date().getFullYear() }} {{ brand }}. All rights reserved.
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-text">
+      © {{ getCurrentYear() }} {{ brand }}. All rights reserved.
+    </div>
   </div>
 </footer>

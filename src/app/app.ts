@@ -17,6 +17,7 @@ import { ToastComponent, ToastVariant, ToastPosition } from './molecules/toast/t
 import { UserProfileComponent, UserProfileData } from './organisms/user-profile/user-profile.component';
 import { HeaderNavbarComponent, MenuItem, UserProfile, Notification } from './organisms/header-navbar/header-navbar';
 import { ProductCard, ProductData, ProductCardVariant } from './organisms/product-card/product-card';
+import { ProductListingTemplateComponent, FilterOption, SortOption, PriceRange, ProductListingConfig } from './templates/product-listing/product-listing';
 
 @Component({
   selector: 'app-root',
@@ -39,7 +40,8 @@ import { ProductCard, ProductData, ProductCardVariant } from './organisms/produc
     ToastComponent,
     UserProfileComponent,
     HeaderNavbarComponent,
-    ProductCard
+    ProductCard,
+    ProductListingTemplateComponent
   ],
   templateUrl: './app.html',
   styleUrls: ['./app.css']
@@ -69,7 +71,7 @@ export class App {
   isSearching = false;
 
   // Tab state
-  activeTab = 'organisms';
+  activeTab = 'templates';
 
   // Card Title demo data
   cardTitleActions = [
@@ -573,6 +575,153 @@ export class App {
   onProductCardVariantChange(variant: ProductCardVariant) {
     this.selectedProductCardVariant = variant;
     console.log('Product card variant changed:', variant);
+  }
+
+  // Product Listing Template demo data
+  productListingConfig: ProductListingConfig = {
+    showSidebar: true,
+    showSearch: true,
+    showFilters: true,
+    showSorting: true,
+    showPagination: true,
+    gridColumns: 3,
+    itemsPerPage: 6
+  };
+
+  productListingCategories: FilterOption[] = [
+    { id: 'all', label: 'All Products', value: 'all', count: 0 },
+    { id: 'electronics', label: 'Electronics', value: 'Electronics', count: 0 },
+    { id: 'clothing', label: 'Clothing', value: 'Clothing', count: 0 },
+    { id: 'home', label: 'Home & Garden', value: 'Home & Garden', count: 0 },
+    { id: 'wearables', label: 'Wearables', value: 'Wearables', count: 0 }
+  ];
+
+  productListingPriceRange: PriceRange = {
+    min: 0,
+    max: 1000,
+    current: 500
+  };
+
+  productListingSortOptions: SortOption[] = [
+    { id: 'popular', label: 'Most Popular', value: 'popular' },
+    { id: 'newest', label: 'Newest First', value: 'newest' },
+    { id: 'price-low', label: 'Price: Low to High', value: 'price-asc' },
+    { id: 'price-high', label: 'Price: High to Low', value: 'price-desc' },
+    { id: 'rating', label: 'Highest Rated', value: 'rating' }
+  ];
+
+  // Product Listing Template handlers
+  onProductListingCategoryChange(category: string) {
+    console.log('Product listing category changed:', category);
+    this.toastData = {
+      title: 'Category Changed',
+      message: `Filtered by: ${category}`,
+      variant: 'info'
+    };
+    this.showToast();
+  }
+
+  onProductListingSortChange(sort: string) {
+    console.log('Product listing sort changed:', sort);
+    this.toastData = {
+      title: 'Sort Changed',
+      message: `Sorted by: ${sort}`,
+      variant: 'info'
+    };
+    this.showToast();
+  }
+
+  onProductListingSearchChange(query: string) {
+    console.log('Product listing search:', query);
+    this.toastData = {
+      title: 'Search',
+      message: `Searching for: ${query}`,
+      variant: 'info'
+    };
+    this.showToast();
+  }
+
+  onProductListingFilterChange(filters: string[]) {
+    console.log('Product listing filters changed:', filters);
+    this.toastData = {
+      title: 'Filters Changed',
+      message: `Applied filters: ${filters.join(', ')}`,
+      variant: 'info'
+    };
+    this.showToast();
+  }
+
+  onProductListingPriceChange(price: number) {
+    console.log('Product listing price changed:', price);
+    this.toastData = {
+      title: 'Price Filter',
+      message: `Max price: $${price}`,
+      variant: 'info'
+    };
+    this.showToast();
+  }
+
+  onProductListingPageChange(page: number) {
+    console.log('Product listing page changed:', page);
+    this.toastData = {
+      title: 'Page Changed',
+      message: `Navigated to page: ${page}`,
+      variant: 'info'
+    };
+    this.showToast();
+  }
+
+  onProductListingProductClick(product: ProductData) {
+    console.log('Product listing product clicked:', product.name);
+    this.toastData = {
+      title: 'Product Clicked',
+      message: `You clicked on: ${product.name}`,
+      variant: 'info'
+    };
+    this.showToast();
+  }
+
+  onProductListingAddToCart(product: ProductData) {
+    console.log('Product listing add to cart:', product.name);
+    product.isInCart = true;
+    this.toastData = {
+      title: 'Added to Cart',
+      message: `${product.name} has been added to your cart`,
+      variant: 'success'
+    };
+    this.showToast();
+  }
+
+  onProductListingAddToWishlist(product: ProductData) {
+    console.log('Product listing add to wishlist:', product.name);
+    product.isWishlisted = true;
+    this.toastData = {
+      title: 'Added to Wishlist',
+      message: `${product.name} has been added to your wishlist`,
+      variant: 'success'
+    };
+    this.showToast();
+  }
+
+  onProductListingRemoveFromWishlist(product: ProductData) {
+    console.log('Product listing remove from wishlist:', product.name);
+    product.isWishlisted = false;
+    this.toastData = {
+      title: 'Removed from Wishlist',
+      message: `${product.name} has been removed from your wishlist`,
+      variant: 'info'
+    };
+    this.showToast();
+  }
+
+  onProductListingQuickView(product: ProductData) {
+    console.log('Product listing quick view:', product.name);
+    this.toastData = {
+      title: 'Quick View',
+      message: `Opening quick view for: ${product.name}`,
+      variant: 'info'
+    };
+    this.showToast();
   }
 
 }

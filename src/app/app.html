@@ -28,6 +28,13 @@
       <div class="border-b border-gray-200">
         <nav class="-mb-px flex space-x-8">
           <button
+            (click)="setActiveTab('templates')"
+            [class]="activeTab === 'templates' 
+              ? 'border-blue-500 text-blue-600 whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm' 
+              : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm'">
+            Templates
+          </button>
+          <button
             (click)="setActiveTab('organisms')"
             [class]="activeTab === 'organisms' 
               ? 'border-blue-500 text-blue-600 whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm' 
@@ -2237,6 +2244,145 @@
               helperText="This checkbox is in an indeterminate state"
               (change)="onCheckboxChange('selectAll', $event)">
             </app-checkbox>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Templates Tab Content -->
+    <div *ngIf="activeTab === 'templates'" class="space-y-12">
+      <!-- Product Listing Template Demo Section -->
+      <section class="mb-12">
+        <h2 class="text-2xl font-semibold text-gray-800 mb-6">Product Listing Template Demo</h2>
+        <p class="text-gray-600 mb-8">Templates are page-level components that combine organisms to create complete page layouts. They provide the structure and layout for entire pages.</p>
+        
+        <!-- Product Listing Template -->
+        <div class="mb-8">
+          <h3 class="text-lg font-medium text-gray-700 mb-4">Product Listing Template</h3>
+          <div class="border rounded-lg overflow-hidden">
+            <app-product-listing-template
+              [brand]="'Atomic Store'"
+              [products]="productCards"
+              [loading]="false"
+              [config]="productListingConfig"
+              [categories]="productListingCategories"
+              [priceRange]="productListingPriceRange"
+              [sortOptions]="productListingSortOptions"
+              (categoryChange)="onProductListingCategoryChange($event)"
+              (sortChange)="onProductListingSortChange($event)"
+              (searchChange)="onProductListingSearchChange($event)"
+              (filterChange)="onProductListingFilterChange($event)"
+              (priceChange)="onProductListingPriceChange($event)"
+              (pageChange)="onProductListingPageChange($event)"
+              (productClick)="onProductListingProductClick($event)"
+              (addToCart)="onProductListingAddToCart($event)"
+              (addToWishlist)="onProductListingAddToWishlist($event)"
+              (removeFromWishlist)="onProductListingRemoveFromWishlist($event)"
+              (quickView)="onProductListingQuickView($event)">
+            </app-product-listing-template>
+          </div>
+        </div>
+
+        <!-- Template Configuration -->
+        <div class="mb-8">
+          <h3 class="text-lg font-medium text-gray-700 mb-4">Template Configuration</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <div class="flex items-center mb-2">
+                <app-icon name="view_sidebar" variant="primary" class="mr-2"></app-icon>
+                <h4 class="text-sm font-medium text-gray-700">Sidebar</h4>
+              </div>
+              <p class="text-xs text-gray-600">{{ productListingConfig.showSidebar ? 'Enabled' : 'Disabled' }}</p>
+            </div>
+            
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <div class="flex items-center mb-2">
+                <app-icon name="search" variant="success" class="mr-2"></app-icon>
+                <h4 class="text-sm font-medium text-gray-700">Search</h4>
+              </div>
+              <p class="text-xs text-gray-600">{{ productListingConfig.showSearch ? 'Enabled' : 'Disabled' }}</p>
+            </div>
+            
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <div class="flex items-center mb-2">
+                <app-icon name="filter_list" variant="warning" class="mr-2"></app-icon>
+                <h4 class="text-sm font-medium text-gray-700">Filters</h4>
+              </div>
+              <p class="text-xs text-gray-600">{{ productListingConfig.showFilters ? 'Enabled' : 'Disabled' }}</p>
+            </div>
+            
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <div class="flex items-center mb-2">
+                <app-icon name="sort" variant="info" class="mr-2"></app-icon>
+                <h4 class="text-sm font-medium text-gray-700">Sorting</h4>
+              </div>
+              <p class="text-xs text-gray-600">{{ productListingConfig.showSorting ? 'Enabled' : 'Disabled' }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Template Features -->
+        <div class="mb-8">
+          <h3 class="text-lg font-medium text-gray-700 mb-4">Template Features</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <div class="flex items-center mb-3">
+                <app-icon name="dashboard" variant="primary" class="mr-2"></app-icon>
+                <h4 class="text-sm font-medium text-gray-700">Page Layout</h4>
+              </div>
+              <p class="text-sm text-gray-600">Complete page structure with header, sidebar, main content, and footer sections.</p>
+            </div>
+            
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <div class="flex items-center mb-3">
+                <app-icon name="settings" variant="success" class="mr-2"></app-icon>
+                <h4 class="text-sm font-medium text-gray-700">Configurable</h4>
+              </div>
+              <p class="text-sm text-gray-600">Highly configurable with options to show/hide features and customize layout.</p>
+            </div>
+            
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <div class="flex items-center mb-3">
+                <app-icon name="integration_instructions" variant="warning" class="mr-2"></app-icon>
+                <h4 class="text-sm font-medium text-gray-700">Organism Integration</h4>
+              </div>
+              <p class="text-sm text-gray-600">Seamlessly integrates multiple organisms to create functional page experiences.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Demo Controls -->
+        <div class="mb-8">
+          <h3 class="text-lg font-medium text-gray-700 mb-4">Interactive Demo Controls</h3>
+          <div class="flex flex-wrap gap-4">
+            <app-button 
+              variant="primary" 
+              size="md"
+              (pressed)="onProductListingCategoryChange('Electronics')">
+              <app-icon name="category" class="mr-2"></app-icon>
+              Filter Electronics
+            </app-button>
+            <app-button 
+              variant="outline" 
+              size="md"
+              (pressed)="onProductListingSortChange('price-asc')">
+              <app-icon name="sort" class="mr-2"></app-icon>
+              Sort by Price
+            </app-button>
+            <app-button 
+              variant="outline" 
+              size="md"
+              (pressed)="onProductListingSearchChange('wireless')">
+              <app-icon name="search" class="mr-2"></app-icon>
+              Search "Wireless"
+            </app-button>
+            <app-button 
+              variant="outline" 
+              size="md"
+              (pressed)="onProductListingPageChange(2)">
+              <app-icon name="navigate_next" class="mr-2"></app-icon>
+              Go to Page 2
+            </app-button>
           </div>
         </div>
       </section>
