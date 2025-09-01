@@ -1,0 +1,204 @@
+<!-- Loading State -->
+<div *ngIf="loading" [class]="cardClasses">
+  <div class="animate-pulse">
+    <div class="bg-gray-200 h-48"></div>
+    <div class="p-4 space-y-3">
+      <div class="h-4 bg-gray-200 rounded w-3/4"></div>
+      <div class="h-4 bg-gray-200 rounded w-1/2"></div>
+      <div class="h-6 bg-gray-200 rounded w-1/4"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Product Card Content -->
+<div *ngIf="!loading" [class]="cardClasses" (click)="onCardClick()">
+  
+  <!-- Product Image Container -->
+  <div [class]="imageClasses">
+    <img 
+      [src]="product.image" 
+      [alt]="product.name"
+      class="w-full h-full object-cover transition-transform duration-300 hover:scale-105">
+    
+    <!-- Overlay Badges -->
+    <div class="absolute top-2 left-2 flex flex-col gap-1">
+      <!-- New Badge -->
+      <app-badge 
+        *ngIf="product.isNew" 
+        label="NEW" 
+        variant="primary" 
+        size="sm">
+      </app-badge>
+      
+      <!-- Featured Badge -->
+      <app-badge 
+        *ngIf="product.isFeatured" 
+        label="FEATURED" 
+        variant="success" 
+        size="sm">
+      </app-badge>
+      
+      <!-- Discount Badge -->
+      <app-badge 
+        *ngIf="showDiscount && isDiscounted" 
+        [label]="'-' + discountPercentage + '%'" 
+        variant="danger" 
+        size="sm">
+      </app-badge>
+    </div>
+
+    <!-- Stock Status Badge -->
+    <div class="absolute top-2 right-2">
+      <app-badge 
+        *ngIf="showStock && stockStatus === 'out-of-stock'" 
+        label="OUT OF STOCK" 
+        variant="secondary" 
+        size="sm">
+      </app-badge>
+      <app-badge 
+        *ngIf="showStock && stockStatus === 'low-stock'" 
+        label="LOW STOCK" 
+        variant="warning" 
+        size="sm">
+      </app-badge>
+    </div>
+
+    <!-- Action Buttons Overlay -->
+    <div *ngIf="showActions" class="absolute inset-0 bg-black bg-opacity-0 hover:bg-opacity-10 transition-all duration-300 flex items-center justify-center opacity-0 hover:opacity-100">
+      <div class="flex gap-2">
+        <!-- Quick View Button -->
+        <button 
+          *ngIf="showQuickView"
+          (click)="onQuickView($event)"
+          class="p-2 bg-white rounded-full shadow-lg hover:bg-gray-50 transition-colors">
+          <app-icon name="visibility" size="sm"></app-icon>
+        </button>
+        
+        <!-- Wishlist Button -->
+        <button 
+          *ngIf="showWishlist"
+          (click)="onToggleWishlist($event)"
+          [class]="'p-2 rounded-full shadow-lg transition-colors ' + 
+                   (product.isWishlisted ? 'bg-red-500 text-white hover:bg-red-600' : 'bg-white hover:bg-gray-50')">
+          <app-icon 
+            [name]="product.isWishlisted ? 'favorite' : 'favorite-border'" 
+            size="sm">
+          </app-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Content -->
+  <div [class]="contentClasses">
+    
+    <!-- Category -->
+    <div class="mb-2">
+      <app-label 
+        [text]="product.category" 
+        variant="secondary" 
+        size="xs" 
+        class="uppercase tracking-wide">
+      </app-label>
+    </div>
+
+    <!-- Product Name -->
+    <h3 class="font-semibold text-gray-900 mb-2 line-clamp-2">
+      {{ product.name }}
+    </h3>
+
+    <!-- Description (only for larger cards) -->
+    <p *ngIf="variant.size === 'lg'" class="text-sm text-gray-600 mb-3 line-clamp-2">
+      {{ product.description }}
+    </p>
+
+    <!-- Rating -->
+    <div *ngIf="showRating" class="flex items-center gap-2 mb-3">
+      <div class="flex items-center">
+        <div *ngFor="let star of getRatingStars(product.rating)" class="flex">
+          <app-icon 
+            *ngIf="star === 1" 
+            name="star" 
+            variant="warning" 
+            size="xs">
+          </app-icon>
+          <app-icon 
+            *ngIf="star === 0.5" 
+            name="star_half" 
+            variant="warning" 
+            size="xs">
+          </app-icon>
+          <app-icon 
+            *ngIf="star === 0" 
+            name="star_border" 
+            variant="secondary" 
+            size="xs">
+          </app-icon>
+        </div>
+      </div>
+      <span class="text-xs text-gray-500">({{ product.reviewCount }})</span>
+    </div>
+
+    <!-- Tags -->
+    <div *ngIf="showTags && product.tags.length > 0" class="flex flex-wrap gap-1 mb-3">
+      <app-badge 
+        *ngFor="let tag of product.tags.slice(0, 2)" 
+        [label]="tag" 
+        variant="secondary" 
+        size="sm">
+      </app-badge>
+      <app-badge 
+        *ngIf="product.tags.length > 2" 
+        [label]="'+' + (product.tags.length - 2)" 
+        variant="secondary" 
+        size="sm">
+      </app-badge>
+    </div>
+
+    <!-- Pricing -->
+    <div class="flex items-center gap-2 mb-3">
+      <span class="text-lg font-bold text-gray-900">
+        {{ formatPrice(product.price) }}
+      </span>
+      <span *ngIf="isDiscounted" class="text-sm text-gray-500 line-through">
+        {{ formatPrice(product.originalPrice!) }}
+      </span>
+    </div>
+
+    <!-- Stock Status -->
+    <div *ngIf="showStock" class="mb-3">
+      <app-label 
+        [text]="stockText" 
+        [variant]="stockStatus === 'in-stock' ? 'success' : stockStatus === 'low-stock' ? 'warning' : 'secondary'" 
+        size="xs">
+      </app-label>
+    </div>
+
+    <!-- Action Buttons -->
+    <div *ngIf="showActions" class="flex gap-2">
+      <!-- Add to Cart Button -->
+      <app-button 
+        *ngIf="showAddToCart"
+        [variant]="product.inStock ? 'primary' : 'secondary'"
+        [disabled]="!product.inStock || disabled"
+        size="sm"
+        class="flex-1"
+        (click)="onAddToCart($event)">
+        <app-icon 
+          [name]="product.inStock ? 'shopping_cart' : 'remove_shopping_cart'" 
+          class="mr-1">
+        </app-icon>
+        {{ product.inStock ? 'Add to Cart' : 'Out of Stock' }}
+      </app-button>
+
+      <!-- Quick View Button (for smaller cards) -->
+      <app-button 
+        *ngIf="showQuickView && variant.size !== 'lg'"
+        variant="outline"
+        size="sm"
+        (click)="onQuickView($event)">
+        <app-icon name="visibility" size="sm"></app-icon>
+      </app-button>
+    </div>
+  </div>
+</div>

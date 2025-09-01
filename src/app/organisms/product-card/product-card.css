@@ -1,0 +1,250 @@
+/* Product Card Organism Styles */
+
+.product-card {
+  position: relative;
+  background: white;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.product-card:focus-within {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Image Container */
+.product-image {
+  position: relative;
+  overflow: hidden;
+  background: #f8fafc;
+}
+
+.product-image img {
+  transition: transform 0.3s ease-in-out;
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.05);
+}
+
+/* Overlay Effects */
+.product-image::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease-in-out;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.product-card:hover .product-image::before {
+  transform: translateX(100%);
+}
+
+/* Badge Positioning */
+.product-image .absolute {
+  z-index: 2;
+}
+
+/* Action Buttons Overlay */
+.product-image .absolute.inset-0 {
+  z-index: 3;
+}
+
+/* Content Area */
+.product-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+}
+
+/* Product Name */
+.product-content h3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.4;
+}
+
+/* Description */
+.product-content p {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.5;
+}
+
+/* Rating Stars */
+.product-content .flex.items-center .flex {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Price Styling */
+.product-content .text-lg {
+  font-weight: 700;
+  color: #111827;
+}
+
+.product-content .line-through {
+  text-decoration: line-through;
+  color: #6b7280;
+}
+
+/* Stock Status */
+.product-content .app-label {
+  font-weight: 500;
+}
+
+/* Action Buttons */
+.product-content .flex.gap-2 {
+  margin-top: auto;
+}
+
+.product-content app-button {
+  transition: all 0.2s ease-in-out;
+}
+
+.product-content app-button:hover {
+  transform: translateY(-1px);
+}
+
+/* Loading State */
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+  .product-card {
+    max-width: 100%;
+  }
+  
+  .product-image {
+    height: 200px;
+  }
+  
+  .product-content {
+    padding: 1rem;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .product-card {
+    max-width: 100%;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .product-card {
+    background: #1f2937;
+    border-color: #374151;
+  }
+  
+  .product-card:hover {
+    background: #111827;
+  }
+  
+  .product-image {
+    background: #374151;
+  }
+  
+  .product-content h3 {
+    color: #f9fafb;
+  }
+  
+  .product-content p {
+    color: #d1d5db;
+  }
+  
+  .product-content .text-lg {
+    color: #f9fafb;
+  }
+  
+  .product-content .line-through {
+    color: #9ca3af;
+  }
+}
+
+/* Accessibility Improvements */
+@media (prefers-reduced-motion: reduce) {
+  .product-card,
+  .product-image img,
+  .product-image::before,
+  .product-content app-button {
+    transition: none;
+  }
+  
+  .product-card:hover {
+    transform: none;
+  }
+  
+  .product-card:hover .product-image img {
+    transform: none;
+  }
+  
+  .product-card:hover .product-image::before {
+    transform: none;
+  }
+  
+  .product-content app-button:hover {
+    transform: none;
+  }
+}
+
+/* Focus Visible Styles */
+.product-card:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .product-card {
+    border: 2px solid #000000;
+  }
+  
+  .product-card:hover {
+    border-color: #3b82f6;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .product-card {
+    break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #000000;
+  }
+  
+  .product-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  
+  .product-image .absolute {
+    display: none;
+  }
+}

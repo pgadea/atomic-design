@@ -285,6 +285,234 @@
           </div>
         </div>
       </section>
+
+      <!-- Product Card Organism Demo Section -->
+      <section class="mb-12">
+        <h2 class="text-2xl font-semibold text-gray-800 mb-6">Product Card Organism Demo</h2>
+        <p class="text-gray-600 mb-8">A comprehensive product display component that showcases products with images, pricing, ratings, and interactive actions.</p>
+        
+        <!-- Product Card Variants -->
+        <div class="mb-8">
+          <h3 class="text-lg font-medium text-gray-700 mb-4">Product Card Variants</h3>
+          <div class="space-y-12">
+            
+            <!-- Default Variant -->
+            <div class="space-y-4">
+              <h4 class="text-sm font-medium text-gray-600">Default Style</h4>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <app-product-card 
+                  *ngFor="let product of productCards"
+                  [product]="product"
+                  [variant]="{ size: 'md', layout: 'vertical', style: 'default' }"
+                  [showActions]="true"
+                  [showRating]="true"
+                  [showStock]="true"
+                  [showTags]="true"
+                  [showDiscount]="true"
+                  [showWishlist]="true"
+                  [showQuickView]="true"
+                  [showAddToCart]="true"
+                  (click)="onProductCardClick($event)"
+                  (addToCart)="onProductAddToCart($event)"
+                  (addToWishlist)="onProductAddToWishlist($event)"
+                  (removeFromWishlist)="onProductRemoveFromWishlist($event)"
+                  (quickView)="onProductQuickView($event)">
+                </app-product-card>
+              </div>
+            </div>
+
+            <!-- Minimal Variant -->
+            <div class="space-y-4">
+              <h4 class="text-sm font-medium text-gray-600">Minimal Style</h4>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <app-product-card 
+                  *ngFor="let product of productCards"
+                  [product]="product"
+                  [variant]="{ size: 'md', layout: 'vertical', style: 'minimal' }"
+                  [showActions]="true"
+                  [showRating]="true"
+                  [showStock]="false"
+                  [showTags]="false"
+                  [showDiscount]="true"
+                  [showWishlist]="true"
+                  [showQuickView]="false"
+                  [showAddToCart]="true"
+                  (click)="onProductCardClick($event)"
+                  (addToCart)="onProductAddToCart($event)"
+                  (addToWishlist)="onProductAddToWishlist($event)"
+                  (removeFromWishlist)="onProductRemoveFromWishlist($event)"
+                  (quickView)="onProductQuickView($event)">
+                </app-product-card>
+              </div>
+            </div>
+
+            <!-- Elegant Variant -->
+            <div class="space-y-4">
+              <h4 class="text-sm font-medium text-gray-600">Elegant Style</h4>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <app-product-card 
+                  *ngFor="let product of productCards"
+                  [product]="product"
+                  [variant]="{ size: 'md', layout: 'vertical', style: 'elegant' }"
+                  [showActions]="true"
+                  [showRating]="true"
+                  [showStock]="true"
+                  [showTags]="true"
+                  [showDiscount]="true"
+                  [showWishlist]="true"
+                  [showQuickView]="true"
+                  [showAddToCart]="true"
+                  (click)="onProductCardClick($event)"
+                  (addToCart)="onProductAddToCart($event)"
+                  (addToWishlist)="onProductAddToWishlist($event)"
+                  (removeFromWishlist)="onProductRemoveFromWishlist($event)"
+                  (quickView)="onProductQuickView($event)">
+                </app-product-card>
+              </div>
+            </div>
+
+            <!-- Compact Variant -->
+            <div class="space-y-4">
+              <h4 class="text-sm font-medium text-gray-600">Compact Style</h4>
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <app-product-card 
+                  *ngFor="let product of productCards"
+                  [product]="product"
+                  [variant]="{ size: 'sm', layout: 'vertical', style: 'compact' }"
+                  [showActions]="true"
+                  [showRating]="false"
+                  [showStock]="false"
+                  [showTags]="false"
+                  [showDiscount]="true"
+                  [showWishlist]="true"
+                  [showQuickView]="false"
+                  [showAddToCart]="true"
+                  (click)="onProductCardClick($event)"
+                  (addToCart)="onProductAddToCart($event)"
+                  (addToWishlist)="onProductAddToWishlist($event)"
+                  (removeFromWishlist)="onProductRemoveFromWishlist($event)"
+                  (quickView)="onProductQuickView($event)">
+                </app-product-card>
+              </div>
+            </div>
+
+            <!-- Horizontal Layout -->
+            <div class="space-y-4">
+              <h4 class="text-sm font-medium text-gray-600">Horizontal Layout</h4>
+              <div class="grid grid-cols-1 gap-4">
+                <app-product-card 
+                  *ngFor="let product of productCards.slice(0, 2)"
+                  [product]="product"
+                  [variant]="{ size: 'md', layout: 'horizontal', style: 'default' }"
+                  [showActions]="true"
+                  [showRating]="true"
+                  [showStock]="true"
+                  [showTags]="false"
+                  [showDiscount]="true"
+                  [showWishlist]="true"
+                  [showQuickView]="false"
+                  [showAddToCart]="true"
+                  (click)="onProductCardClick($event)"
+                  (addToCart)="onProductAddToCart($event)"
+                  (addToWishlist)="onProductAddToWishlist($event)"
+                  (removeFromWishlist)="onProductRemoveFromWishlist($event)"
+                  (quickView)="onProductQuickView($event)">
+                </app-product-card>
+              </div>
+            </div>
+
+            <!-- Large Size -->
+            <div class="space-y-4">
+              <h4 class="text-sm font-medium text-gray-600">Large Size</h4>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <app-product-card 
+                  *ngFor="let product of productCards.slice(0, 2)"
+                  [product]="product"
+                  [variant]="{ size: 'lg', layout: 'vertical', style: 'elegant' }"
+                  [showActions]="true"
+                  [showRating]="true"
+                  [showStock]="true"
+                  [showTags]="true"
+                  [showDiscount]="true"
+                  [showWishlist]="true"
+                  [showQuickView]="true"
+                  [showAddToCart]="true"
+                  (click)="onProductCardClick($event)"
+                  (addToCart)="onProductAddToCart($event)"
+                  (addToWishlist)="onProductAddToWishlist($event)"
+                  (removeFromWishlist)="onProductRemoveFromWishlist($event)"
+                  (quickView)="onProductQuickView($event)">
+                </app-product-card>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Card Features -->
+        <div class="mb-8">
+          <h3 class="text-lg font-medium text-gray-700 mb-4">Product Card Features</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <div class="flex items-center mb-3">
+                <app-icon name="image" variant="primary" class="mr-2"></app-icon>
+                <h4 class="text-sm font-medium text-gray-700">Product Images</h4>
+              </div>
+              <p class="text-sm text-gray-600">High-quality product images with hover effects, zoom animations, and overlay action buttons.</p>
+            </div>
+            
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <div class="flex items-center mb-3">
+                <app-icon name="star" variant="warning" class="mr-2"></app-icon>
+                <h4 class="text-sm font-medium text-gray-700">Rating System</h4>
+              </div>
+              <p class="text-sm text-gray-600">Interactive star ratings with review counts, supporting half-star ratings and visual feedback.</p>
+            </div>
+            
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <div class="flex items-center mb-3">
+                <app-icon name="shopping_cart" variant="success" class="mr-2"></app-icon>
+                <h4 class="text-sm font-medium text-gray-700">Shopping Actions</h4>
+              </div>
+              <p class="text-sm text-gray-600">Add to cart, wishlist, and quick view functionality with real-time state management.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Demo Controls -->
+        <div class="mb-8">
+          <h3 class="text-lg font-medium text-gray-700 mb-4">Interactive Demo Controls</h3>
+          <div class="flex flex-wrap gap-4">
+            <app-button 
+              variant="primary" 
+              size="md"
+              (pressed)="onProductCardClick(productCards[0])">
+              <app-icon name="visibility" class="mr-2"></app-icon>
+              Test Product Click
+            </app-button>
+            <app-button 
+              variant="outline" 
+              size="md"
+              (pressed)="onProductAddToCart(productCards[0])">
+              <app-icon name="shopping_cart" class="mr-2"></app-icon>
+              Test Add to Cart
+            </app-button>
+            <app-button 
+              variant="outline" 
+              size="md"
+              (pressed)="onProductAddToWishlist(productCards[0])">
+              <app-icon name="favorite" class="mr-2"></app-icon>
+              Test Add to Wishlist
+            </app-button>
+            <app-button 
+              variant="outline" 
+              size="md"
+              (pressed)="onProductQuickView(productCards[0])">
+              <app-icon name="visibility" class="mr-2"></app-icon>
+              Test Quick View
+            </app-button>
+          </div>
+        </div>
+      </section>
     </div>
 
     <!-- Molecules Tab Content -->

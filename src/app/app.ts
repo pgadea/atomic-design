@@ -16,6 +16,7 @@ import { ModalComponent, ModalSize, ModalVariant } from './molecules/modal/modal
 import { ToastComponent, ToastVariant, ToastPosition } from './molecules/toast/toast';
 import { UserProfileComponent, UserProfileData } from './organisms/user-profile/user-profile.component';
 import { HeaderNavbarComponent, MenuItem, UserProfile, Notification } from './organisms/header-navbar/header-navbar';
+import { ProductCard, ProductData, ProductCardVariant } from './organisms/product-card/product-card';
 
 @Component({
   selector: 'app-root',
@@ -37,7 +38,8 @@ import { HeaderNavbarComponent, MenuItem, UserProfile, Notification } from './or
     ModalComponent,
     ToastComponent,
     UserProfileComponent,
-    HeaderNavbarComponent
+    HeaderNavbarComponent,
+    ProductCard
   ],
   templateUrl: './app.html',
   styleUrls: ['./app.css']
@@ -432,5 +434,145 @@ export class App {
     this.showToast();
   }
 
+  // Product Card demo data
+  productCards: ProductData[] = [
+    {
+      id: '1',
+      name: 'Wireless Bluetooth Headphones',
+      description: 'Premium noise-canceling wireless headphones with 30-hour battery life and crystal-clear sound quality.',
+      price: 199.99,
+      originalPrice: 249.99,
+      currency: 'USD',
+      image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop',
+      rating: 4.5,
+      reviewCount: 128,
+      category: 'Electronics',
+      tags: ['Wireless', 'Noise-Canceling', 'Bluetooth'],
+      inStock: true,
+      stockCount: 15,
+      discount: 20,
+      isNew: true,
+      isFeatured: false,
+      isWishlisted: false,
+      isInCart: false
+    },
+    {
+      id: '2',
+      name: 'Smart Fitness Watch',
+      description: 'Advanced fitness tracking with heart rate monitoring, GPS, and 7-day battery life.',
+      price: 299.99,
+      currency: 'USD',
+      image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=300&fit=crop',
+      rating: 4.8,
+      reviewCount: 89,
+      category: 'Wearables',
+      tags: ['Fitness', 'GPS', 'Heart Rate'],
+      inStock: true,
+      stockCount: 3,
+      isNew: false,
+      isFeatured: true,
+      isWishlisted: true,
+      isInCart: false
+    },
+    {
+      id: '3',
+      name: 'Organic Cotton T-Shirt',
+      description: 'Comfortable and sustainable organic cotton t-shirt available in multiple colors.',
+      price: 29.99,
+      originalPrice: 39.99,
+      currency: 'USD',
+      image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=300&fit=crop',
+      rating: 4.2,
+      reviewCount: 256,
+      category: 'Clothing',
+      tags: ['Organic', 'Sustainable', 'Cotton'],
+      inStock: false,
+      stockCount: 0,
+      discount: 25,
+      isNew: false,
+      isFeatured: false,
+      isWishlisted: false,
+      isInCart: false
+    },
+    {
+      id: '4',
+      name: 'Stainless Steel Water Bottle',
+      description: 'Insulated water bottle that keeps drinks cold for 24 hours or hot for 12 hours.',
+      price: 24.99,
+      currency: 'USD',
+      image: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=400&h=300&fit=crop',
+      rating: 4.7,
+      reviewCount: 342,
+      category: 'Home & Garden',
+      tags: ['Insulated', 'Stainless Steel', 'Eco-friendly'],
+      inStock: true,
+      stockCount: 45,
+      isNew: false,
+      isFeatured: false,
+      isWishlisted: false,
+      isInCart: true
+    }
+  ];
+
+  selectedProductCardVariant: ProductCardVariant = { size: 'md', layout: 'vertical', style: 'default' };
+
+  // Product Card handlers
+  onProductCardClick(product: ProductData) {
+    console.log('Product card clicked:', product.name);
+    this.toastData = {
+      title: 'Product Clicked',
+      message: `You clicked on: ${product.name}`,
+      variant: 'info'
+    };
+    this.showToast();
+  }
+
+  onProductAddToCart(product: ProductData) {
+    console.log('Product added to cart:', product.name);
+    product.isInCart = true;
+    this.toastData = {
+      title: 'Added to Cart',
+      message: `${product.name} has been added to your cart`,
+      variant: 'success'
+    };
+    this.showToast();
+  }
+
+  onProductAddToWishlist(product: ProductData) {
+    console.log('Product added to wishlist:', product.name);
+    product.isWishlisted = true;
+    this.toastData = {
+      title: 'Added to Wishlist',
+      message: `${product.name} has been added to your wishlist`,
+      variant: 'success'
+    };
+    this.showToast();
+  }
+
+  onProductRemoveFromWishlist(product: ProductData) {
+    console.log('Product removed from wishlist:', product.name);
+    product.isWishlisted = false;
+    this.toastData = {
+      title: 'Removed from Wishlist',
+      message: `${product.name} has been removed from your wishlist`,
+      variant: 'info'
+    };
+    this.showToast();
+  }
+
+  onProductQuickView(product: ProductData) {
+    console.log('Product quick view:', product.name);
+    this.toastData = {
+      title: 'Quick View',
+      message: `Opening quick view for: ${product.name}`,
+      variant: 'info'
+    };
+    this.showToast();
+  }
+
+  onProductCardVariantChange(variant: ProductCardVariant) {
+    this.selectedProductCardVariant = variant;
+    console.log('Product card variant changed:', variant);
+  }
 
 }
