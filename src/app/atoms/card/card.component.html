@@ -1,0 +1,75 @@
+<div 
+  [class]="classes"
+  [attr.role]="clickable ? 'button' : undefined"
+  [attr.tabindex]="clickable ? '0' : undefined"
+  (click)="onClick($event)"
+  (keydown)="onKeyDown($event)">
+  
+  <!-- Card Image -->
+  <img 
+    *ngIf="image"
+    [src]="image"
+    [alt]="imageAlt"
+    [class]="imageClasses"
+    loading="lazy">
+  
+  <!-- Card Header -->
+  <div 
+    *ngIf="showHeader && (title || subtitle)"
+    [class]="headerClasses">
+    
+    <h3 
+      *ngIf="title"
+      class="card-title text-lg font-semibold text-gray-900 mb-1">
+      {{ title }}
+    </h3>
+    
+    <p 
+      *ngIf="subtitle"
+      class="card-subtitle text-sm text-gray-600">
+      {{ subtitle }}
+    </p>
+  </div>
+  
+  <!-- Card Body -->
+  <div [class]="bodyClasses">
+    <ng-content></ng-content>
+  </div>
+  
+  <!-- Card Footer -->
+  <div 
+    *ngIf="showFooter"
+    [class]="footerClasses">
+    
+    <div class="card-footer-content text-sm text-gray-600">
+      {{ footerContent }}
+    </div>
+  </div>
+  
+  <!-- Loading Overlay -->
+  <div 
+    *ngIf="loading"
+    class="card-loading-overlay absolute inset-0 bg-white bg-opacity-75 flex items-center justify-center">
+    
+    <div class="card-loading-spinner">
+      <svg 
+        class="animate-spin h-8 w-8 text-blue-600"
+        fill="none"
+        viewBox="0 0 24 24">
+        <circle 
+          class="opacity-25" 
+          cx="12" 
+          cy="12" 
+          r="10" 
+          stroke="currentColor" 
+          stroke-width="4">
+        </circle>
+        <path 
+          class="opacity-75" 
+          fill="currentColor" 
+          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+        </path>
+      </svg>
+    </div>
+  </div>
+</div>

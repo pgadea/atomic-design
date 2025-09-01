@@ -1,0 +1,62 @@
+<span 
+  [class]="classes"
+  [attr.role]="clickable ? 'button' : undefined"
+  [attr.tabindex]="clickable ? '0' : undefined"
+  [attr.aria-label]="label"
+  (click)="onClick($event)"
+  (keydown)="onKeyDown($event)">
+  
+  <!-- Left icon -->
+  <svg 
+    *ngIf="icon && iconPosition === 'left'"
+    [class]="iconClasses"
+    fill="none"
+    viewBox="0 0 24 24"
+    stroke="currentColor">
+    <path 
+      stroke-linecap="round" 
+      stroke-linejoin="round" 
+      stroke-width="2" 
+      [attr.d]="getIconPath(icon)">
+    </path>
+  </svg>
+  
+  <!-- Badge label -->
+  <span class="badge-label">{{ label }}</span>
+  
+  <!-- Right icon -->
+  <svg 
+    *ngIf="icon && iconPosition === 'right'"
+    [class]="iconClasses"
+    fill="none"
+    viewBox="0 0 24 24"
+    stroke="currentColor">
+    <path 
+      stroke-linecap="round" 
+      stroke-linejoin="round" 
+      stroke-width="2" 
+      [attr.d]="getIconPath(icon)">
+    </path>
+  </svg>
+  
+  <!-- Remove button -->
+  <button
+    *ngIf="removable"
+    type="button"
+    class="badge-remove-btn"
+    [attr.aria-label]="'Remove ' + label"
+    (click)="onRemove($event)">
+    <svg 
+      class="badge-remove-icon"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor">
+      <path 
+        stroke-linecap="round" 
+        stroke-linejoin="round" 
+        stroke-width="2" 
+        d="M6 18L18 6M6 6l12 12">
+      </path>
+    </svg>
+  </button>
+</span>

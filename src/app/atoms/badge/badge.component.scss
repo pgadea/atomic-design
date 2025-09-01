@@ -1,0 +1,247 @@
+// Enhanced badge styling with modern effects
+app-badge {
+  display: inline-block;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+// Enhanced badge base styling
+app-badge span {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transform: translateY(-1px);
+  }
+  
+  &:active {
+    transform: translateY(0);
+    transition: all 0.1s ease-in-out;
+  }
+  
+  &:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+  }
+}
+
+// Enhanced badge label styling
+.badge-label {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+// Enhanced icon styling
+app-badge svg {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+  
+  &:hover {
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+  }
+}
+
+// Enhanced remove button styling
+.badge-remove-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.125rem;
+  border-radius: 50%;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-left: 0.25rem;
+  
+  &:hover {
+    background: rgba(0, 0, 0, 0.1);
+    transform: scale(1.1);
+  }
+  
+  &:active {
+    transform: scale(0.95);
+    transition: all 0.1s ease-in-out;
+  }
+  
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+}
+
+// Enhanced remove icon styling
+.badge-remove-icon {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+  
+  &:hover {
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+  }
+}
+
+// Enhanced clickable badge styling
+app-badge span[role="button"] {
+  cursor: pointer;
+  
+  &:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  }
+  
+  &:active {
+    transform: translateY(0) scale(0.98);
+  }
+}
+
+// Enhanced disabled state styling
+app-badge span[class*="opacity-50"] {
+  opacity: 0.6;
+  cursor: not-allowed;
+  filter: grayscale(0.5);
+  
+  &:hover {
+    transform: none;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+  
+  .badge-remove-btn {
+    cursor: not-allowed;
+    
+    &:hover {
+      background: none;
+      transform: none;
+    }
+  }
+}
+
+// Enhanced variant-specific hover effects
+app-badge span.bg-blue-600:hover {
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+app-badge span.bg-green-600:hover {
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+app-badge span.bg-yellow-600:hover {
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+
+app-badge span.bg-red-600:hover {
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+app-badge span.bg-cyan-600:hover {
+  box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+}
+
+// Enhanced outline variant styling
+app-badge span[class*="border-"] {
+  border-width: 2px;
+  
+  &:hover {
+    border-width: 3px;
+  }
+}
+
+// Enhanced soft variant styling
+app-badge span[class*="bg-gray-50"],
+app-badge span[class*="bg-blue-50"],
+app-badge span[class*="bg-green-50"],
+app-badge span[class*="bg-yellow-50"],
+app-badge span[class*="bg-red-50"],
+app-badge span[class*="bg-cyan-50"] {
+  background: linear-gradient(135deg, currentColor 0%, rgba(255, 255, 255, 0.1) 100%);
+  
+  &:hover {
+    background: linear-gradient(135deg, currentColor 0%, rgba(255, 255, 255, 0.2) 100%);
+  }
+}
+
+// Enhanced responsive design
+@media (max-width: 640px) {
+  app-badge span {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+  }
+  
+  .badge-remove-btn {
+    padding: 0.125rem;
+  }
+}
+
+// Enhanced high contrast mode support
+@media (prefers-contrast: high) {
+  app-badge span {
+    border: 1px solid currentColor;
+  }
+  
+  app-badge span:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 2px;
+  }
+  
+  .badge-remove-btn:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 2px;
+  }
+}
+
+// Enhanced reduced motion support
+@media (prefers-reduced-motion: reduce) {
+  app-badge span,
+  app-badge svg,
+  .badge-remove-btn,
+  .badge-remove-icon {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+  
+  app-badge span:hover {
+    transform: none;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+  
+  .badge-remove-btn:hover {
+    transform: none;
+    background: none;
+  }
+}
+
+// Enhanced dark mode support
+@media (prefers-color-scheme: dark) {
+  app-badge span {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  }
+  
+  app-badge span:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+  
+  .badge-remove-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  
+  app-badge span[class*="bg-gray-50"],
+  app-badge span[class*="bg-blue-50"],
+  app-badge span[class*="bg-green-50"],
+  app-badge span[class*="bg-yellow-50"],
+  app-badge span[class*="bg-red-50"],
+  app-badge span[class*="bg-cyan-50"] {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+    
+    &:hover {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.1) 100%);
+    }
+  }
+}

@@ -1,0 +1,29 @@
+<div *ngIf="isVisible" [class]="toastClasses">
+  <div class="toast-content">
+    <!-- Icon -->
+    <div *ngIf="showIcon" class="toast-icon">
+      <app-icon [name]="iconName" [variant]="iconVariant" size="md"></app-icon>
+    </div>
+
+    <!-- Content -->
+    <div class="toast-body">
+      <div *ngIf="title" class="toast-title">{{ title }}</div>
+      <div *ngIf="message" class="toast-message">{{ message }}</div>
+    </div>
+
+    <!-- Close Button -->
+    <button 
+      *ngIf="showCloseButton"
+      type="button"
+      class="toast-close-button"
+      (click)="closeToast()"
+      aria-label="Close toast">
+      <app-icon name="x" size="sm"></app-icon>
+    </button>
+  </div>
+
+  <!-- Progress Bar -->
+  <div *ngIf="autoClose && duration > 0" class="toast-progress">
+    <div class="toast-progress-bar"></div>
+  </div>
+</div>

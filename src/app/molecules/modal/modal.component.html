@@ -1,0 +1,39 @@
+<div *ngIf="isOpen" [class]="backdropClasses" (click)="onBackdropClick($event)">
+  <div [class]="modalClasses">
+    <!-- Header -->
+    <div *ngIf="title || showCloseButton" class="modal-header">
+      <div class="modal-title-section">
+        <h2 *ngIf="title" class="modal-title">{{ title }}</h2>
+        <p *ngIf="subtitle" class="modal-subtitle">{{ subtitle }}</p>
+      </div>
+      <button 
+        *ngIf="showCloseButton"
+        type="button"
+        class="modal-close-button"
+        (click)="closeModal()"
+        aria-label="Close modal">
+        <app-icon name="x" size="sm"></app-icon>
+      </button>
+    </div>
+
+    <!-- Body -->
+    <div class="modal-body">
+      <ng-content></ng-content>
+    </div>
+
+    <!-- Footer -->
+    <div *ngIf="showFooter && footerActions && footerActions.length > 0" class="modal-footer">
+      <div class="modal-actions">
+        <app-button 
+          *ngFor="let action of footerActions; let i = index"
+          [label]="action.label"
+          [variant]="action.variant || 'secondary'"
+          [size]="action.size || 'md'"
+          [disabled]="action.disabled || false"
+          [loading]="action.loading || false"
+          (pressed)="onActionClick(action, i)">
+        </app-button>
+      </div>
+    </div>
+  </div>
+</div>

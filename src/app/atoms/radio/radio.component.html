@@ -1,0 +1,66 @@
+<div class="radio-wrapper">
+  <label 
+    [class]="classes"
+    [attr.aria-describedby]="getAriaDescribedBy()"
+    [attr.aria-invalid]="!!errorText"
+    [attr.aria-required]="required">
+    
+    <div 
+      [class]="radioClasses"
+      [attr.aria-checked]="checked"
+      [attr.aria-required]="required"
+      [attr.aria-disabled]="disabled"
+      [attr.tabindex]="disabled ? undefined : '0'"
+      (click)="onSelect()"
+      (focus)="onFocus()"
+      (blur)="onBlur()"
+      (keydown)="onKeyDown($event)"
+      role="radio">
+      
+      <!-- Radio dot -->
+      <div 
+        *ngIf="checked"
+        class="absolute inset-0 flex items-center justify-center">
+        <div class="w-1/2 h-1/2 bg-blue-600 rounded-full transition-all duration-200 ease-in-out"></div>
+      </div>
+    </div>
+    
+    <!-- Label text -->
+    <span [class]="labelClasses">
+      {{ label }}
+      <span *ngIf="required" class="text-red-500 ml-1">*</span>
+    </span>
+  </label>
+  
+  <!-- Helper text -->
+  <div 
+    *ngIf="helperText && !errorText" 
+    [class]="helperClasses"
+    [id]="getHelperId()"
+    role="note">
+    {{ helperText }}
+  </div>
+  
+  <!-- Error text -->
+  <div 
+    *ngIf="errorText" 
+    [class]="helperClasses"
+    [id]="getErrorId()"
+    role="alert"
+    aria-live="polite">
+    <div class="flex items-center gap-1">
+      <!-- Error icon -->
+      <svg 
+        class="w-4 h-4 flex-shrink-0" 
+        fill="currentColor" 
+        viewBox="0 0 20 20">
+        <path 
+          fill-rule="evenodd" 
+          d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" 
+          clip-rule="evenodd">
+        </path>
+      </svg>
+      {{ errorText }}
+    </div>
+  </div>
+</div>

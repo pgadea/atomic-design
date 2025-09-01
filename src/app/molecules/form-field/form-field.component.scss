@@ -1,0 +1,153 @@
+.form-field-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 0.5rem;
+}
+
+.form-field-text {
+  margin-top: 0.25rem;
+  
+  .error-text {
+    color: #dc2626; // red-600
+    font-size: 0.875rem; // text-sm
+    line-height: 1.25rem; // leading-5
+    font-weight: 500;
+    animation: errorShake 0.5s ease-in-out;
+  }
+  
+  .helper-text {
+    color: #6b7280; // gray-500
+    font-size: 0.875rem; // text-sm
+    line-height: 1.25rem; // leading-5
+    transition: color 0.2s ease-in-out;
+  }
+}
+
+// Size variations
+.form-field-container {
+  &.size-sm {
+    gap: 0.375rem;
+    
+    .form-field-text {
+      margin-top: 0.125rem;
+      
+      .error-text,
+      .helper-text {
+        font-size: 0.75rem; // text-xs
+        line-height: 1rem; // leading-4
+      }
+    }
+  }
+  
+  &.size-lg {
+    gap: 0.625rem;
+    
+    .form-field-text {
+      margin-top: 0.375rem;
+      
+      .error-text,
+      .helper-text {
+        font-size: 1rem; // text-base
+        line-height: 1.5rem; // leading-6
+      }
+    }
+  }
+  
+  &.size-xl {
+    gap: 0.75rem;
+    
+    .form-field-text {
+      margin-top: 0.5rem;
+      
+      .error-text,
+      .helper-text {
+        font-size: 1.125rem; // text-lg
+        line-height: 1.75rem; // leading-7
+      }
+    }
+  }
+}
+
+// Variant-specific helper text colors
+.form-field-container {
+  &.variant-primary .helper-text {
+    color: #3b82f6; // blue-500
+  }
+  
+  &.variant-success .helper-text {
+    color: #10b981; // green-500
+  }
+  
+  &.variant-warning .helper-text {
+    color: #f59e0b; // yellow-500
+  }
+  
+  &.variant-info .helper-text {
+    color: #60a5fa; // blue-400
+  }
+}
+
+// Animations
+@keyframes errorShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+// Focus states
+.form-field-container:focus-within {
+  .helper-text {
+    color: #3b82f6; // blue-500
+  }
+}
+
+// Disabled state
+.form-field-container.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+// Responsive design
+@media (max-width: 640px) {
+  .form-field-container {
+    gap: 0.375rem;
+    
+    .form-field-text {
+      margin-top: 0.125rem;
+    }
+  }
+}
+
+// High contrast mode support
+@media (prefers-contrast: high) {
+  .form-field-text {
+    .error-text {
+      color: #dc2626; // red-600
+      font-weight: 600;
+    }
+    
+    .helper-text {
+      color: #374151; // gray-700
+      font-weight: 500;
+    }
+  }
+}
+
+// Reduced motion support
+@media (prefers-reduced-motion: reduce) {
+  .form-field-text .error-text {
+    animation: none;
+  }
+  
+  .form-field-container,
+  .form-field-text .helper-text {
+    transition: none;
+  }
+}

@@ -37,33 +37,33 @@
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="space-y-3">
               <h4 class="text-sm font-medium text-gray-600">Default</h4>
-              <app-search-box 
-                placeholder="Search with default style..."
-                variant="default"
-                (search)="onSearch($event)"
-                (clear)="onSearchClear()"
-                (inputChange)="onSearchInputChange($event)">
-              </app-search-box>
+                              <app-search-box 
+                  placeholder="Search with default style..."
+                  variant="default"
+                  (search)="onSearch($event)"
+                  (clear)="onSearchClear()"
+                  (inputChange)="onSearchInputChange($event)">
+                </app-search-box>
             </div>
             <div class="space-y-3">
               <h4 class="text-sm font-medium text-gray-600">Outline</h4>
-              <app-search-box 
-                placeholder="Search with outline style..."
-                variant="outline"
-                (search)="onSearch($event)"
-                (clear)="onSearchClear()"
-                (inputChange)="onSearchInputChange($event)">
-              </app-search-box>
+                             <app-search-box 
+                 placeholder="Search with outline style..."
+                 variant="outline"
+                 (search)="onSearch($event)"
+                 (clear)="onSearchClear()"
+                 (inputChange)="onSearchInputChange($event)">
+               </app-search-box>
             </div>
             <div class="space-y-3">
               <h4 class="text-sm font-medium text-gray-600">Filled</h4>
-              <app-search-box 
-                placeholder="Search with filled style..."
-                variant="filled"
-                (search)="onSearch($event)"
-                (clear)="onSearchClear()"
-                (inputChange)="onSearchInputChange($event)">
-              </app-search-box>
+                             <app-search-box 
+                 placeholder="Search with filled style..."
+                 variant="filled"
+                 (search)="onSearch($event)"
+                 (clear)="onSearchClear()"
+                 (inputChange)="onSearchInputChange($event)">
+               </app-search-box>
             </div>
             <div class="space-y-3">
               <h4 class="text-sm font-medium text-gray-600">Minimal</h4>
@@ -208,6 +208,385 @@
           </div>
         </div>
       </section>
+
+      <!-- Card Title Molecule Demo -->
+      <section class="mb-12">
+        <h2 class="text-2xl font-semibold text-gray-800 mb-6">Card Title Molecule Demo</h2>
+        
+        <!-- Card Title Variants -->
+        <div class="mb-8">
+          <h3 class="text-lg font-medium text-gray-700 mb-4">Card Title Variants</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <h4 class="text-sm font-medium text-gray-600 mb-3">Default</h4>
+              <app-card-title 
+                title="Default Card Title"
+                subtitle="This is a default card title with subtitle">
+              </app-card-title>
+            </div>
+            
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <h4 class="text-sm font-medium text-gray-600 mb-3">Primary</h4>
+              <app-card-title 
+                title="Primary Card Title"
+                subtitle="This is a primary card title"
+                variant="primary">
+              </app-card-title>
+            </div>
+            
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <h4 class="text-sm font-medium text-gray-600 mb-3">Success</h4>
+              <app-card-title 
+                title="Success Card Title"
+                subtitle="This is a success card title"
+                variant="success">
+              </app-card-title>
+            </div>
+            
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <h4 class="text-sm font-medium text-gray-600 mb-3">Warning</h4>
+              <app-card-title 
+                title="Warning Card Title"
+                subtitle="This is a warning card title"
+                variant="warning">
+              </app-card-title>
+            </div>
+            
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <h4 class="text-sm font-medium text-gray-600 mb-3">Danger</h4>
+              <app-card-title 
+                title="Danger Card Title"
+                subtitle="This is a danger card title"
+                variant="danger">
+              </app-card-title>
+            </div>
+            
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <h4 class="text-sm font-medium text-gray-600 mb-3">Info</h4>
+              <app-card-title 
+                title="Info Card Title"
+                subtitle="This is an info card title"
+                variant="info">
+              </app-card-title>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Title Sizes -->
+        <div class="mb-8">
+          <h3 class="text-lg font-medium text-gray-700 mb-4">Card Title Sizes</h3>
+          <div class="space-y-4">
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <h4 class="text-sm font-medium text-gray-600 mb-3">Small</h4>
+              <app-card-title 
+                title="Small Card Title"
+                subtitle="This is a small card title"
+                size="sm">
+              </app-card-title>
+            </div>
+            
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <h4 class="text-sm font-medium text-gray-600 mb-3">Medium (Default)</h4>
+              <app-card-title 
+                title="Medium Card Title"
+                subtitle="This is a medium card title"
+                size="md">
+              </app-card-title>
+            </div>
+            
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <h4 class="text-sm font-medium text-gray-600 mb-3">Large</h4>
+              <app-card-title 
+                title="Large Card Title"
+                subtitle="This is a large card title"
+                size="lg">
+              </app-card-title>
+            </div>
+            
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <h4 class="text-sm font-medium text-gray-600 mb-3">Extra Large</h4>
+              <app-card-title 
+                title="Extra Large Card Title"
+                subtitle="This is an extra large card title"
+                size="xl">
+              </app-card-title>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Title with Icons -->
+        <div class="mb-8">
+          <h3 class="text-lg font-medium text-gray-700 mb-4">Card Title with Icons</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <h4 class="text-sm font-medium text-gray-600 mb-3">Left Icon</h4>
+              <app-card-title 
+                title="Card with Left Icon"
+                subtitle="Icon positioned on the left"
+                icon="star"
+                iconPosition="left"
+                variant="primary">
+              </app-card-title>
+            </div>
+            
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <h4 class="text-sm font-medium text-gray-600 mb-3">Right Icon</h4>
+              <app-card-title 
+                title="Card with Right Icon"
+                subtitle="Icon positioned on the right"
+                icon="arrow-right"
+                iconPosition="right"
+                variant="success">
+              </app-card-title>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Title with Actions -->
+        <div class="mb-8">
+          <h3 class="text-lg font-medium text-gray-700 mb-4">Card Title with Actions</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <h4 class="text-sm font-medium text-gray-600 mb-3">With Action Buttons</h4>
+              <app-card-title 
+                title="Card with Actions"
+                subtitle="This card title has action buttons"
+                [actions]="cardTitleActions"
+                (actionClick)="onCardTitleActionClick($event)">
+              </app-card-title>
+            </div>
+            
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <h4 class="text-sm font-medium text-gray-600 mb-3">With Different Actions</h4>
+              <app-card-title 
+                title="Card with View Actions"
+                subtitle="This card title has view and share actions"
+                [actions]="cardTitleActions2"
+                (actionClick)="onCardTitleActionClick($event)">
+              </app-card-title>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Title States -->
+        <div class="mb-8">
+          <h3 class="text-lg font-medium text-gray-700 mb-4">Card Title States</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <h4 class="text-sm font-medium text-gray-600 mb-3">Clickable</h4>
+              <app-card-title 
+                title="Clickable Card Title"
+                subtitle="Click me to see the action"
+                [clickable]="true"
+                (titleClick)="onCardTitleClick()">
+              </app-card-title>
+            </div>
+            
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <h4 class="text-sm font-medium text-gray-600 mb-3">Loading</h4>
+              <app-card-title 
+                title="Loading Card Title"
+                subtitle="This title is in loading state"
+                [loading]="true">
+              </app-card-title>
+            </div>
+            
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <h4 class="text-sm font-medium text-gray-600 mb-3">Disabled</h4>
+              <app-card-title 
+                title="Disabled Card Title"
+                subtitle="This title is disabled"
+                [disabled]="true">
+              </app-card-title>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Title with Divider -->
+        <div class="mb-8">
+          <h3 class="text-lg font-medium text-gray-700 mb-4">Card Title with Divider</h3>
+          <div class="bg-white p-4 rounded-lg shadow-sm border">
+            <app-card-title 
+              title="Card Title with Divider"
+              subtitle="This card title has a divider below it"
+              [showDivider]="true">
+            </app-card-title>
+            <div class="mt-4 p-3 bg-gray-50 rounded-md">
+              <p class="text-sm text-gray-600">This is the card content that appears below the divider.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Form Field Molecule Demo -->
+      <section class="mb-12">
+        <h2 class="text-2xl font-semibold text-gray-800 mb-6">Form Field Molecule Demo</h2>
+        
+        <!-- Form Field Variants -->
+        <div class="mb-8">
+          <h3 class="text-lg font-medium text-gray-700 mb-4">Form Field Variants</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <h4 class="text-sm font-medium text-gray-600 mb-3">Default</h4>
+              <app-form-field 
+                label="Email Address"
+                placeholder="Enter your email"
+                type="email"
+                helperText="We'll never share your email with anyone else.">
+              </app-form-field>
+            </div>
+            
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <h4 class="text-sm font-medium text-gray-600 mb-3">With Error</h4>
+              <app-form-field 
+                label="Password"
+                placeholder="Enter your password"
+                type="password"
+                errorText="Password must be at least 8 characters long."
+                [required]="true">
+              </app-form-field>
+            </div>
+            
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <h4 class="text-sm font-medium text-gray-600 mb-3">With Icons</h4>
+              <app-form-field 
+                label="Search"
+                placeholder="Search for something..."
+                type="search"
+                leftIcon="search"
+                [clearable]="true">
+              </app-form-field>
+            </div>
+            
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <h4 class="text-sm font-medium text-gray-600 mb-3">Password with Toggle</h4>
+              <app-form-field 
+                label="Confirm Password"
+                placeholder="Confirm your password"
+                type="password"
+                leftIcon="lock"
+                [showPasswordToggle]="true"
+                [required]="true">
+              </app-form-field>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Field Sizes -->
+        <div class="mb-8">
+          <h3 class="text-lg font-medium text-gray-700 mb-4">Form Field Sizes</h3>
+          <div class="space-y-4">
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <h4 class="text-sm font-medium text-gray-600 mb-3">Small</h4>
+              <app-form-field 
+                label="Small Field"
+                placeholder="Small input"
+                size="sm">
+              </app-form-field>
+            </div>
+            
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <h4 class="text-sm font-medium text-gray-600 mb-3">Medium (Default)</h4>
+              <app-form-field 
+                label="Medium Field"
+                placeholder="Medium input"
+                size="md">
+              </app-form-field>
+            </div>
+            
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <h4 class="text-sm font-medium text-gray-600 mb-3">Large</h4>
+              <app-form-field 
+                label="Large Field"
+                placeholder="Large input"
+                size="lg">
+              </app-form-field>
+            </div>
+            
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <h4 class="text-sm font-medium text-gray-600 mb-3">Extra Large</h4>
+              <app-form-field 
+                label="Extra Large Field"
+                placeholder="Extra large input"
+                size="xl">
+              </app-form-field>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Modal Molecule Demo -->
+      <section class="mb-12">
+        <h2 class="text-2xl font-semibold text-gray-800 mb-6">Modal Molecule Demo</h2>
+        
+        <div class="bg-white p-6 rounded-lg shadow-sm border">
+          <div class="mb-4">
+            <h3 class="text-lg font-medium text-gray-700 mb-4">Modal Controls</h3>
+            <div class="flex flex-wrap gap-4">
+              <app-button 
+                label="Open Modal" 
+                variant="primary" 
+                (pressed)="openModal()">
+              </app-button>
+              <app-button 
+                label="Show Toast" 
+                variant="secondary" 
+                (pressed)="showToast()">
+              </app-button>
+            </div>
+          </div>
+          
+          <div class="text-sm text-gray-600">
+            <p>Click "Open Modal" to see the modal in action. The modal includes:</p>
+            <ul class="list-disc list-inside mt-2 space-y-1">
+              <li>Backdrop click to close</li>
+              <li>Escape key to close</li>
+              <li>Close button</li>
+              <li>Footer actions</li>
+              <li>Smooth animations</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Toast Molecule Demo -->
+      <section class="mb-12">
+        <h2 class="text-2xl font-semibold text-gray-800 mb-6">Toast Molecule Demo</h2>
+        
+        <div class="bg-white p-6 rounded-lg shadow-sm border">
+          <div class="mb-4">
+            <h3 class="text-lg font-medium text-gray-700 mb-4">Toast Controls</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <app-button 
+                label="Success Toast" 
+                variant="success" 
+                (pressed)="showToast()">
+              </app-button>
+              <app-button 
+                label="Error Toast" 
+                variant="danger" 
+                (pressed)="showErrorToast()">
+              </app-button>
+              <app-button 
+                label="Warning Toast" 
+                variant="warning" 
+                (pressed)="showWarningToast()">
+              </app-button>
+            </div>
+          </div>
+          
+          <div class="text-sm text-gray-600">
+            <p>Toasts include:</p>
+            <ul class="list-disc list-inside mt-2 space-y-1">
+              <li>Auto-close with progress bar</li>
+              <li>Manual close button</li>
+              <li>Different variants (success, error, warning, info)</li>
+              <li>Smooth slide-in animations</li>
+              <li>Position customization</li>
+            </ul>
+          </div>
+        </div>
+      </section>
     </div>
 
     <!-- Atoms Tab Content -->
@@ -285,7 +664,7 @@
             label="Loading..." 
             [loading]="isLoading" 
             variant="primary" 
-            (pressed)="onLoadingClick()">
+            (pressed)="onLoadingClick('loading')">
           </app-button>
           <app-button 
             label="Saving..." 
@@ -882,4 +1261,37 @@
       </section>
     </div>
   </div>
+
+  <!-- Modal -->
+  <app-modal 
+    [isOpen]="isModalOpen"
+    title="Confirm Action"
+    subtitle="Are you sure you want to proceed with this action?"
+    [showFooter]="true"
+    [footerActions]="modalActions"
+    (close)="closeModal()"
+    (actionClick)="onModalActionClick($event)">
+    <div class="p-4">
+      <p class="text-gray-700 mb-4">
+        This action cannot be undone. Please confirm that you want to proceed.
+      </p>
+      <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
+        <p class="text-sm text-blue-800">
+          <strong>Note:</strong> This is a demo modal. In a real application, this would contain important information about the action being performed.
+        </p>
+      </div>
+    </div>
+  </app-modal>
+
+  <!-- Toast -->
+  <app-toast 
+    [isVisible]="isToastVisible"
+    [title]="toastData.title"
+    [message]="toastData.message"
+    [variant]="toastData.variant"
+    position="top-right"
+    [autoClose]="true"
+    [duration]="5000"
+    (close)="onToastClose()">
+  </app-toast>
 </div>

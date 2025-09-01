@@ -1,0 +1,48 @@
+<div class="form-field-container">
+  <!-- Label -->
+  <app-label 
+    *ngIf="label"
+    [text]="label"
+    [for]="id || name"
+    [variant]="labelVariant"
+    [size]="size"
+    [required]="required">
+  </app-label>
+
+  <!-- Input -->
+  <app-input 
+    [id]="id || name"
+    [name]="name"
+    [type]="type"
+    [placeholder]="placeholder"
+    [variant]="inputVariant"
+    [state]="inputState"
+    [size]="size"
+    [disabled]="disabled"
+    [readonly]="readonly"
+    [required]="required"
+    [leftIcon]="leftIcon"
+    [rightIcon]="rightIcon"
+    [clearable]="clearable"
+    [showPasswordToggle]="showPasswordToggle"
+    [maxlength]="maxlength"
+    [minlength]="minlength"
+    [pattern]="pattern"
+    [autocomplete]="autocomplete"
+    [value]="value"
+    (valueChange)="onInputChange($event)"
+    (focus)="onFocus($event)"
+    (blur)="onBlur($event)"
+    (clear)="onClear()">
+  </app-input>
+
+  <!-- Helper Text or Error Text -->
+  <div *ngIf="helperText || errorText" class="form-field-text">
+    <div *ngIf="errorText" class="error-text">
+      {{ errorText }}
+    </div>
+    <div *ngIf="helperText && !errorText" class="helper-text">
+      {{ helperText }}
+    </div>
+  </div>
+</div>

@@ -1,31 +1,45 @@
-// Enhanced input wrapper styling
+// Enhanced input wrapper styling with modern layout
 .input-wrapper {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
+  position: relative;
 }
 
-// Input container styling - targeting the actual class used in template
+// Input container styling with enhanced positioning
 .input-wrapper > div {
   position: relative;
   display: flex;
   align-items: center;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+  border-radius: 0.75rem;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-// Enhanced focus states for better accessibility
+// Enhanced focus states with modern effects
 input:focus-visible {
   outline: 2px solid transparent;
   outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
 }
 
 // Custom animations for state transitions
 input {
-  transition: all 0.2s ease-in-out;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: transparent;
 }
 
-// Enhanced hover effects for interactive inputs
+// Enhanced hover effects with subtle animations
 input:hover:not(:disabled):not(:read-only) {
   transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+// Focus state enhancements
+input:focus {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.15);
 }
 
 // Ensure icons remain visible during hover
@@ -33,127 +47,150 @@ input:hover:not(:disabled):not(:read-only) {
   .left-icon,
   .right-icon {
     z-index: 10;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
   }
 }
 
-// Error state animations
+// Enhanced error state animations
 .error-input {
-  animation: errorShake 0.5s ease-in-out;
+  animation: errorShake 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
 }
 
 @keyframes errorShake {
   0%, 100% {
     transform: translateX(0);
   }
-  25% {
-    transform: translateX(-2px);
+  10%, 30%, 50%, 70%, 90% {
+    transform: translateX(-4px);
   }
-  75% {
-    transform: translateX(2px);
+  20%, 40%, 60%, 80% {
+    transform: translateX(4px);
   }
 }
 
-// Icon button styling
+// Enhanced icon button styling
 .icon-button {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background: none;
-  border: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   cursor: pointer;
-  padding: 0.25rem;
-  border-radius: 0.25rem;
-  transition: all 0.2s ease-in-out;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   color: #6b7280;
   z-index: 5;
+  backdrop-filter: blur(10px);
 }
 
 .icon-button:hover:not(:disabled) {
-  background-color: rgba(0, 0, 0, 0.05);
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(29, 78, 216, 0.1) 100%);
   color: #374151;
   z-index: 15;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
 }
 
 .icon-button:focus-visible {
   outline: 2px solid #3b82f6;
   outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
 }
 
-// Left icon positioning
+// Enhanced left icon positioning
 .left-icon {
   left: 0.75rem;
   z-index: 5;
-  pointer-events: none; // Prevent icon from interfering with input
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-// Right icon positioning
+// Enhanced right icon positioning
 .right-icon {
   right: 0.75rem;
   z-index: 5;
-  pointer-events: none; // Prevent icon from interfering with input
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-// Helper text styling with enhanced readability
+// Enhanced helper text styling
 .helper-text {
-  line-height: 1.4;
+  line-height: 1.5;
   word-break: break-word;
+  font-weight: 500;
+  transition: all 0.3s ease-in-out;
 }
 
-// Error text styling
+// Enhanced error text styling
 .error-text {
-  animation: errorFadeIn 0.3s ease-in-out;
+  animation: errorFadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(220, 38, 38, 0.1) 100%);
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  border-left: 3px solid #ef4444;
 }
 
 @keyframes errorFadeIn {
   from {
     opacity: 0;
-    transform: translateY(-5px);
+    transform: translateY(-10px) scale(0.95);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
-// Error icon styling
+// Enhanced error icon styling
 .error-icon {
   flex-shrink: 0;
   animation: errorPulse 2s infinite;
+  filter: drop-shadow(0 0 4px rgba(239, 68, 68, 0.3));
 }
 
 @keyframes errorPulse {
   0%, 100% {
     opacity: 1;
+    transform: scale(1);
   }
   50% {
-    opacity: 0.7;
+    opacity: 0.8;
+    transform: scale(1.1);
   }
 }
 
-// Disabled state styling
+// Enhanced disabled state styling
 input:disabled {
   opacity: 0.6;
   cursor: not-allowed;
   transform: none !important;
+  filter: grayscale(0.5);
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.02) 100%);
 }
 
-// Readonly state styling
+// Enhanced readonly state styling
 input:read-only {
-  background-color: #f9fafb;
+  background: linear-gradient(135deg, rgba(249, 250, 251, 0.8) 0%, rgba(243, 244, 246, 0.8) 100%);
   cursor: default;
+  border-color: rgba(156, 163, 175, 0.3);
 }
 
-// Placeholder styling
+// Enhanced placeholder styling
 input::placeholder {
   color: #9ca3af;
-  transition: color 0.2s ease-in-out;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 400;
 }
 
 input:focus::placeholder {
   color: #d1d5db;
+  transform: translateX(4px);
 }
 
-// Responsive input sizing
+// Responsive input sizing with enhanced breakpoints
 @media (max-width: 640px) {
   .input-wrapper {
     gap: 0.125rem;
@@ -162,16 +199,27 @@ input:focus::placeholder {
   .helper-text {
     font-size: 0.75rem;
   }
+  
+  .input-wrapper > div {
+    border-radius: 0.5rem;
+  }
 }
 
 // High contrast mode support
 @media (prefers-contrast: high) {
   input {
     border-width: 2px;
+    background: transparent;
   }
   
   input:focus-visible {
     border-color: currentColor;
+    box-shadow: 0 0 0 3px currentColor;
+  }
+  
+  .icon-button {
+    border-width: 2px;
+    background: transparent;
   }
 }
 
@@ -181,17 +229,20 @@ input:focus::placeholder {
   .error-input,
   .error-text,
   .error-icon,
-  .icon-button {
+  .icon-button,
+  .left-icon,
+  .right-icon {
     animation: none;
     transition: none;
+    transform: none;
   }
 }
 
-// Dark mode support (if needed)
+// Enhanced dark mode support
 @media (prefers-color-scheme: dark) {
   input {
-    background-color: #1f2937;
-    border-color: #4b5563;
+    background: linear-gradient(135deg, rgba(31, 41, 55, 0.8) 0%, rgba(55, 65, 81, 0.8) 100%);
+    border-color: rgba(75, 85, 99, 0.5);
     color: #f9fafb;
   }
   
@@ -204,11 +255,17 @@ input:focus::placeholder {
   }
   
   .icon-button {
+    background: linear-gradient(135deg, rgba(75, 85, 99, 0.2) 0%, rgba(107, 114, 128, 0.2) 100%);
     color: #9ca3af;
+    border-color: rgba(75, 85, 99, 0.3);
   }
   
   .icon-button:hover:not(:disabled) {
-    background-color: rgba(255, 255, 255, 0.1);
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(29, 78, 216, 0.2) 100%);
     color: #f3f4f6;
+  }
+  
+  input:read-only {
+    background: linear-gradient(135deg, rgba(55, 65, 81, 0.8) 0%, rgba(75, 85, 99, 0.8) 100%);
   }
 }

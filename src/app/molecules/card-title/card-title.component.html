@@ -1,0 +1,44 @@
+<div [class]="containerClasses" (click)="onTitleClick()">
+  <!-- Left Icon -->
+  <app-icon 
+    *ngIf="icon && iconPosition === 'left'" 
+    [name]="icon" 
+    [size]="size === 'sm' ? 'sm' : size === 'lg' ? 'lg' : 'md'"
+    [variant]="variant">
+  </app-icon>
+
+  <!-- Title and Subtitle Container -->
+  <div class="flex-1 min-w-0">
+    <div [class]="titleClasses">{{ title }}</div>
+    <div *ngIf="subtitle" [class]="subtitleClasses">{{ subtitle }}</div>
+  </div>
+
+  <!-- Right Icon -->
+  <app-icon 
+    *ngIf="icon && iconPosition === 'right'" 
+    [name]="icon" 
+    [size]="size === 'sm' ? 'sm' : size === 'lg' ? 'lg' : 'md'"
+    [variant]="variant">
+  </app-icon>
+
+  <!-- Actions -->
+  <div *ngIf="actions && actions.length > 0" class="flex items-center gap-2 ml-4">
+    <app-button 
+      *ngFor="let action of actions; let i = index"
+      [label]="action.label"
+      [icon]="action.icon"
+      [variant]="action.variant || 'ghost'"
+      [size]="action.size || 'sm'"
+      [disabled]="action.disabled || disabled || loading"
+      (pressed)="onActionClick(action, i)">
+    </app-button>
+  </div>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="loading" class="ml-2">
+    <app-icon name="refresh" [spin]="true" size="sm" variant="secondary"></app-icon>
+  </div>
+</div>
+
+<!-- Divider -->
+<div *ngIf="showDivider" class="border-t border-gray-200 mt-3"></div>

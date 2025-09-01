@@ -1,35 +1,51 @@
-import { Component, signal } from '@angular/core';
-import { ButtonComponent } from './atoms/button/button.component';
-import { LabelComponent } from './atoms/label/label.component';
-import { InputComponent } from './atoms/input/input.component';
-import { IconComponent } from './atoms/icon/icon.component';
-import { JsonPipe, CommonModule } from '@angular/common';
-import { SearchBoxComponent } from './molecules/search-box/search-box';
+import { Component } from '@angular/core';
+import { CommonModule, JsonPipe } from '@angular/common';
+import { ButtonComponent, ButtonVariant, ButtonSize } from './atoms/button/button.component';
+import { LabelComponent, LabelVariant, LabelSize, LabelWeight } from './atoms/label/label.component';
+import { InputComponent, InputVariant, InputSize, InputState } from './atoms/input/input.component';
+import { IconComponent, IconVariant, IconSize, IconStyle } from './atoms/icon/icon.component';
+
+import { SearchBoxComponent, SearchBoxVariant, SearchBoxSize } from './molecules/search-box/search-box';
+import { CardTitleComponent, CardTitleVariant, CardTitleSize } from './molecules/card-title/card-title';
+import { FormFieldComponent, FormFieldVariant, FormFieldSize } from './molecules/form-field/form-field';
+import { ModalComponent, ModalSize, ModalVariant } from './molecules/modal/modal';
+import { ToastComponent, ToastVariant, ToastPosition } from './molecules/toast/toast';
 
 @Component({
   selector: 'app-root',
-  imports: [ButtonComponent, LabelComponent, InputComponent, IconComponent, JsonPipe, CommonModule, SearchBoxComponent],
+  standalone: true,
+  imports: [
+    CommonModule,
+    JsonPipe,
+    ButtonComponent,
+    LabelComponent,
+    InputComponent,
+    IconComponent,
+    SearchBoxComponent,
+    CardTitleComponent,
+    FormFieldComponent,
+    ModalComponent,
+    ToastComponent
+  ],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrls: ['./app.css']
 })
 export class App {
-  // Loading states
+  // Button demo data
   isLoading = false;
   isSaving = false;
   isDeleting = false;
   isProcessing = false;
   demoLoading = false;
-
-  // Demo tracking
   clickCount = 0;
-  lastClicked = 'None';
+  lastClicked = '';
 
-  // Form data
+  // Input demo data
   formData = {
     name: '',
     email: '',
-    phone: '',
     password: '',
+    message: '',
     search: ''
   };
 
@@ -41,87 +57,94 @@ export class App {
   // Tab state
   activeTab = 'molecules';
 
-  onButtonClick(variant: string) {
+  // Card Title demo data
+  cardTitleActions = [
+    { label: 'Edit', icon: 'edit', variant: 'ghost' as const, size: 'sm' as const },
+    { label: 'Delete', icon: 'trash', variant: 'danger' as const, size: 'sm' as const }
+  ];
+
+  cardTitleActions2 = [
+    { label: 'View', icon: 'eye', variant: 'primary' as const, size: 'sm' as const },
+    { label: 'Share', icon: 'share', variant: 'secondary' as const, size: 'sm' as const }
+  ];
+
+  // Modal demo data
+  isModalOpen = false;
+  modalActions = [
+    { label: 'Cancel', variant: 'outline' as const, size: 'md' as const },
+    { label: 'Confirm', variant: 'primary' as const, size: 'md' as const }
+  ];
+
+  // Toast demo data
+  isToastVisible = false;
+  toastData = {
+    title: 'Success!',
+    message: 'Your action was completed successfully.',
+    variant: 'success' as ToastVariant
+  };
+
+
+
+  // Button click handlers
+  onButtonClick(type: string) {
     this.clickCount++;
-    this.lastClicked = variant;
-    console.log(`${variant} button clicked`);
+    this.lastClicked = type;
+    console.log(`${type} button clicked! Count: ${this.clickCount}`);
   }
 
-  onLoadingClick() {
-    if (this.isLoading) return;
-    this.isLoading = true;
+  onLoadingClick(type: string) {
+    const propertyName = `is${type.charAt(0).toUpperCase() + type.slice(1)}` as keyof this;
+    (this as any)[propertyName] = true;
     setTimeout(() => {
-      this.isLoading = false;
-      console.log('Loading completed');
+      (this as any)[propertyName] = false;
     }, 2000);
   }
 
   onSavingClick() {
-    if (this.isSaving) return;
     this.isSaving = true;
     setTimeout(() => {
       this.isSaving = false;
-      console.log('Saving completed');
-    }, 1500);
+    }, 2000);
   }
 
   onDeleteClick() {
-    if (this.isDeleting) return;
     this.isDeleting = true;
     setTimeout(() => {
       this.isDeleting = false;
-      console.log('Deletion completed');
-    }, 2500);
+    }, 2000);
   }
 
   onProcessingClick() {
-    if (this.isProcessing) return;
     this.isProcessing = true;
     setTimeout(() => {
       this.isProcessing = false;
-      console.log('Processing completed');
     }, 3000);
   }
 
   toggleDemoLoading() {
     this.demoLoading = !this.demoLoading;
-    if (this.demoLoading) {
-      setTimeout(() => {
-        this.demoLoading = false;
-      }, 2000);
-    }
   }
 
   resetDemo() {
     this.clickCount = 0;
-    this.lastClicked = 'None';
-    this.isLoading = false;
-    this.isSaving = false;
-    this.isDeleting = false;
-    this.isProcessing = false;
+    this.lastClicked = '';
     this.demoLoading = false;
-    console.log('Demo reset');
   }
 
+  // Input change handler
   onInputChange(field: string, value: string) {
     this.formData[field as keyof typeof this.formData] = value;
-    console.log(`${field} changed to:`, value);
   }
 
+  // Search handlers
   onSearch(query: string) {
+    console.log('Search query:', query);
     this.searchQuery = query;
     this.isSearching = true;
-    console.log('Searching for:', query);
     
-    // Simulate search results
+    // Simulate search
     setTimeout(() => {
-      this.searchResults = [
-        `Result 1 for "${query}"`,
-        `Result 2 for "${query}"`,
-        `Result 3 for "${query}"`,
-        `Result 4 for "${query}"`,
-        `Result 5 for "${query}"`
-      ];
+      this.searchResults = query ? [`Result 1 for "${query}"`, `Result 2 for "${query}"`, `Result 3 for "${query}"`] : [];
       this.isSearching = false;
     }, 1000);
   }
@@ -129,15 +152,74 @@ export class App {
   onSearchClear() {
     this.searchQuery = '';
     this.searchResults = [];
-    console.log('Search cleared');
   }
 
   onSearchInputChange(value: string) {
-    console.log('Search input changed:', value);
+    this.searchQuery = value;
   }
 
+  // Tab handler
   setActiveTab(tab: string) {
     this.activeTab = tab;
   }
+
+  // Card Title handlers
+  onCardTitleClick() {
+    console.log('Card title clicked!');
+  }
+
+  onCardTitleActionClick(event: {action: any, index: number}) {
+    console.log('Card title action clicked:', event.action.label, 'at index:', event.index);
+  }
+
+  // Modal handlers
+  openModal() {
+    this.isModalOpen = true;
+  }
+
+  closeModal() {
+    this.isModalOpen = false;
+  }
+
+  onModalActionClick(event: {action: any, index: number}) {
+    console.log('Modal action clicked:', event.action.label, 'at index:', event.index);
+    if (event.action.label === 'Confirm') {
+      this.closeModal();
+      this.showToast();
+    } else if (event.action.label === 'Cancel') {
+      this.closeModal();
+    }
+  }
+
+  // Toast handlers
+  showToast() {
+    this.isToastVisible = true;
+    setTimeout(() => {
+      this.isToastVisible = false;
+    }, 5000);
+  }
+
+  onToastClose() {
+    this.isToastVisible = false;
+  }
+
+  showErrorToast() {
+    this.toastData = {
+      title: 'Error!',
+      message: 'Something went wrong. Please try again.',
+      variant: 'error'
+    };
+    this.showToast();
+  }
+
+  showWarningToast() {
+    this.toastData = {
+      title: 'Warning!',
+      message: 'Please review your input before proceeding.',
+      variant: 'warning'
+    };
+    this.showToast();
+  }
+
 
 }
