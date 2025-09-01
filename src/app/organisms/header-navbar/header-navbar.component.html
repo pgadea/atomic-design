@@ -1,0 +1,240 @@
+<header [class]="classes" class="header-navbar">
+  <div class="mx-auto max-w-7xl px-4 py-3 relative overflow-visible">
+    <div class="flex items-center justify-between gap-4">
+      
+      <!-- Left: Brand -->
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2">
+          <app-icon [name]="brandIcon" variant="primary" size="lg"></app-icon>
+          <app-label [text]="brand" variant="primary" size="lg" weight="semibold"></app-label>
+        </div>
+      </div>
+
+             <!-- Middle: Menu (desktop) -->
+       <nav class="hidden lg:flex items-center gap-1 relative" style="overflow: visible;">
+                 <div 
+           *ngFor="let item of menu" 
+           class="relative"
+           style="overflow: visible;"
+           (mouseenter)="item.children ? toggleDropdown(item.label) : null"
+           (mouseleave)="item.children ? toggleDropdown(null) : null">
+          
+          <button
+            [class]="'inline-flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 ' + 
+                     (dropdownOpen === item.label ? 'bg-blue-50 text-blue-700' : 'text-gray-700 hover:text-blue-700 hover:bg-gray-50')"
+            [disabled]="item.disabled"
+            (click)="onMenuClick(item)">
+            <app-icon *ngIf="item.icon" [name]="item.icon" size="sm"></app-icon>
+            {{ item.label }}
+            <app-icon *ngIf="item.children" name="expand-more" size="xs"></app-icon>
+            <app-badge *ngIf="item.badge" [label]="item.badge" size="sm" variant="primary"></app-badge>
+          </button>
+
+          <!-- Dropdown Menu -->
+          <div 
+            *ngIf="item.children && dropdownOpen === item.label"
+            class="absolute top-full left-0 mt-1 w-56 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-[9999] min-w-max">
+            <div 
+              *ngFor="let child of item.children"
+              class="px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 hover:text-blue-700 cursor-pointer flex items-center gap-2"
+              (click)="onNav(child.route)">
+              <app-icon *ngIf="child.icon" [name]="child.icon" size="sm"></app-icon>
+              {{ child.label }}
+            </div>
+          </div>
+        </div>
+      </nav>
+
+             <!-- Right: Actions -->
+       <div class="flex items-center gap-3 relative" style="overflow: visible;">
+        
+        <!-- Search -->
+        <div *ngIf="showSearch" class="relative">
+          <div *ngIf="!searchOpen" class="hidden md:block">
+            <app-search-box 
+              placeholder="Search..."
+              size="sm"
+              variant="outline"
+              (search)="onSearch($event)">
+            </app-search-box>
+          </div>
+          
+          <!-- Mobile Search Toggle -->
+          <button 
+            *ngIf="!searchOpen"
+            class="md:hidden p-2 text-gray-600 hover:text-gray-900"
+            (click)="toggleSearch()">
+            <app-icon name="search" size="md"></app-icon>
+          </button>
+
+          <!-- Mobile Search Expanded -->
+          <div 
+            *ngIf="searchOpen"
+            class="absolute top-full left-0 right-0 mt-2 md:hidden z-[100]">
+            <app-search-box 
+              placeholder="Search..."
+              size="md"
+              variant="outline"
+              (search)="onSearch($event)">
+            </app-search-box>
+          </div>
+        </div>
+
+        <!-- Notifications -->
+        <div *ngIf="showNotifications" class="relative">
+          <button 
+            class="relative p-2 text-gray-600 hover:text-gray-900 transition-colors"
+            (click)="toggleNotifications()">
+            <app-icon name="notifications" size="md"></app-icon>
+            <app-badge 
+              *ngIf="unreadNotificationsCount > 0"
+              [label]="unreadNotificationsCount.toString()"
+              size="sm"
+              variant="danger"
+              class="absolute -top-1 -right-1">
+            </app-badge>
+          </button>
+
+          <!-- Notifications Dropdown -->
+          <div 
+            *ngIf="notificationsOpen"
+            class="absolute top-full right-0 mt-2 w-80 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-[9999] min-w-max overflow-visible">
+            <div class="px-4 py-2 border-b border-gray-200">
+              <h3 class="text-sm font-semibold text-gray-900">Notifications</h3>
+            </div>
+            
+            <div class="max-h-64 overflow-y-auto">
+              <div 
+                *ngFor="let notification of notifications"
+                class="px-4 py-3 hover:bg-gray-50 cursor-pointer border-b border-gray-100 last:border-b-0"
+                [class.bg-blue-50]="!notification.read"
+                (click)="onNotificationClick(notification)">
+                <div class="flex items-start gap-3">
+                  <app-icon 
+                    [name]="notification.type === 'success' ? 'check-circle' : 
+                           notification.type === 'warning' ? 'warning' : 
+                           notification.type === 'error' ? 'cancel' : 'info'"
+                    [variant]="notification.type === 'error' ? 'danger' : notification.type"
+                    size="sm">
+                  </app-icon>
+                  <div class="flex-1 min-w-0">
+                    <p class="text-sm font-medium text-gray-900">{{ notification.title }}</p>
+                    <p class="text-xs text-gray-600 mt-1">{{ notification.message }}</p>
+                    <p class="text-xs text-gray-500 mt-1">{{ formatNotificationTime(notification.timestamp) }}</p>
+                  </div>
+                  <div *ngIf="!notification.read" class="w-2 h-2 bg-blue-500 rounded-full"></div>
+                </div>
+              </div>
+              
+              <div *ngIf="notifications.length === 0" class="px-4 py-8 text-center">
+                <app-icon name="notifications-off" size="lg" variant="secondary"></app-icon>
+                <p class="text-sm text-gray-500 mt-2">No notifications</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- User Menu -->
+        <div *ngIf="showUserMenu && user" class="relative">
+          <button 
+            class="flex items-center gap-2 p-2 rounded-lg hover:bg-gray-50 transition-colors"
+            (click)="toggleUserMenu()">
+            <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+              <app-icon name="person" size="sm" variant="primary"></app-icon>
+            </div>
+            <div class="hidden md:block text-left">
+              <p class="text-sm font-medium text-gray-900">{{ user.name }}</p>
+              <p class="text-xs text-gray-500">{{ user.role || user.email }}</p>
+            </div>
+            <app-icon name="expand-more" size="sm"></app-icon>
+          </button>
+
+          <!-- User Dropdown -->
+          <div 
+            *ngIf="userMenuOpen"
+            class="absolute top-full right-0 mt-2 w-56 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-[9999] min-w-max overflow-visible">
+            <div class="px-4 py-3 border-b border-gray-200">
+              <p class="text-sm font-medium text-gray-900">{{ user.name }}</p>
+              <p class="text-xs text-gray-500">{{ user.email }}</p>
+            </div>
+            
+            <div class="py-1">
+              <button 
+                class="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2"
+                (click)="onUserAction('profile')">
+                <app-icon name="person" size="sm"></app-icon>
+                Profile
+              </button>
+              <button 
+                class="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2"
+                (click)="onUserAction('settings')">
+                <app-icon name="settings" size="sm"></app-icon>
+                Settings
+              </button>
+              <button 
+                class="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2"
+                (click)="onUserAction('help')">
+                <app-icon name="help" size="sm"></app-icon>
+                Help
+              </button>
+            </div>
+            
+            <div class="border-t border-gray-200 pt-1">
+              <button 
+                class="w-full px-4 py-2 text-left text-sm text-red-600 hover:bg-red-50 flex items-center gap-2"
+                (click)="onUserAction('logout')">
+                <app-icon name="logout" size="sm"></app-icon>
+                Sign out
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button 
+          class="lg:hidden p-2 text-gray-600 hover:text-gray-900"
+          (click)="toggleMobile()">
+          <app-icon [name]="mobileOpen ? 'close' : 'menu'" size="md"></app-icon>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div 
+      *ngIf="mobileOpen"
+      class="lg:hidden mt-4 pb-4 border-t border-gray-200">
+      <nav class="space-y-1">
+        <div 
+          *ngFor="let item of menu"
+          class="space-y-1">
+          
+          <button
+            [class]="'w-full flex items-center justify-between px-3 py-2 text-left text-sm font-medium rounded-lg ' + 
+                     (dropdownOpen === item.label ? 'bg-blue-50 text-blue-700' : 'text-gray-700 hover:text-blue-700 hover:bg-gray-50')"
+            [disabled]="item.disabled"
+            (click)="onMenuClick(item)">
+            <div class="flex items-center gap-2">
+              <app-icon *ngIf="item.icon" [name]="item.icon" size="sm"></app-icon>
+              {{ item.label }}
+              <app-badge *ngIf="item.badge" [label]="item.badge" size="sm" variant="primary"></app-badge>
+            </div>
+            <app-icon *ngIf="item.children" name="expand-more" size="sm"></app-icon>
+          </button>
+
+          <!-- Mobile Dropdown -->
+          <div 
+            *ngIf="item.children && dropdownOpen === item.label"
+            class="ml-4 space-y-1">
+            <button
+              *ngFor="let child of item.children"
+              class="w-full flex items-center gap-2 px-3 py-2 text-left text-sm text-gray-600 hover:text-blue-700 hover:bg-gray-50 rounded-lg"
+              (click)="onNav(child.route)">
+              <app-icon *ngIf="child.icon" [name]="child.icon" size="sm"></app-icon>
+              {{ child.label }}
+            </button>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </div>
+</header>

@@ -1,3 +1,23 @@
+<!-- Header Navbar -->
+<app-header-navbar
+  [brand]="'Atomic Lab'"
+  [brandIcon]="'bolt'"
+  [menu]="headerMenu"
+  [user]="headerUser"
+  [notifications]="headerNotifications"
+  [showSearch]="true"
+  [showNotifications]="true"
+  [showUserMenu]="true"
+  [variant]="'default'"
+  [sticky]="true"
+  [shadow]="true"
+  (navigate)="onHeaderNavigate($event)"
+  (search)="onHeaderSearch($event)"
+  (notificationClick)="onHeaderNotificationClick($event)"
+  (userAction)="onHeaderUserAction($event)"
+  (menuClick)="onHeaderMenuClick($event)">
+</app-header-navbar>
+
 <div class="min-h-screen bg-gray-50 p-8">
   <div class="max-w-6xl mx-auto">
     <h1 class="text-4xl font-bold text-gray-900 mb-2">Atomic Lab ⚛️</h1>
@@ -7,6 +27,13 @@
     <div class="mb-8">
       <div class="border-b border-gray-200">
         <nav class="-mb-px flex space-x-8">
+          <button
+            (click)="setActiveTab('organisms')"
+            [class]="activeTab === 'organisms' 
+              ? 'border-blue-500 text-blue-600 whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm' 
+              : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm'">
+            Organisms
+          </button>
           <button
             (click)="setActiveTab('molecules')"
             [class]="activeTab === 'molecules' 
@@ -23,6 +50,241 @@
           </button>
         </nav>
       </div>
+    </div>
+
+    <!-- Organisms Tab Content -->
+    <div *ngIf="activeTab === 'organisms'" class="space-y-12">
+      <!-- User Profile Organism Demo Section -->
+      <section class="mb-12">
+        <h2 class="text-2xl font-semibold text-gray-800 mb-6">User Profile Organism Demo</h2>
+        <p class="text-gray-600 mb-8">Organisms are complex UI components composed of molecules and atoms. They represent distinct sections of an interface.</p>
+        
+        <!-- User Profile Demo -->
+        <div class="mb-8">
+          <h3 class="text-lg font-medium text-gray-700 mb-4">User Profile Component</h3>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Editable Profile -->
+            <div>
+              <h4 class="text-sm font-medium text-gray-600 mb-3">Editable Profile</h4>
+              <app-user-profile 
+                [userData]="userProfileData"
+                [editable]="true"
+                [loading]="isUserProfileLoading"
+                (edit)="onUserProfileEdit()"
+                (save)="onUserProfileSave($event)"
+                (cancel)="onUserProfileCancel()">
+              </app-user-profile>
+            </div>
+            
+            <!-- Read-only Profile -->
+            <div>
+              <h4 class="text-sm font-medium text-gray-600 mb-3">Read-only Profile</h4>
+              <app-user-profile 
+                [userData]="userProfileData"
+                [editable]="false"
+                [loading]="false">
+              </app-user-profile>
+            </div>
+          </div>
+        </div>
+
+        <!-- Demo Controls -->
+        <div class="mb-8">
+          <h3 class="text-lg font-medium text-gray-700 mb-4">Demo Controls</h3>
+          <div class="flex space-x-4">
+            <app-button 
+              variant="primary" 
+              size="md"
+              (click)="simulateUserProfileLoading()">
+              <app-icon name="refresh" class="mr-2"></app-icon>
+              Simulate Loading
+            </app-button>
+            <app-button 
+              variant="outline" 
+              size="md"
+              (click)="showToast()">
+              <app-icon name="notifications" class="mr-2"></app-icon>
+              Show Toast
+            </app-button>
+          </div>
+        </div>
+
+        <!-- Organism Features -->
+        <div class="mb-8">
+          <h3 class="text-lg font-medium text-gray-700 mb-4">Organism Features</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <div class="flex items-center mb-3">
+                <app-icon name="layers" variant="primary" class="mr-2"></app-icon>
+                <h4 class="text-sm font-medium text-gray-700">Composition</h4>
+              </div>
+              <p class="text-sm text-gray-600">Combines multiple molecules and atoms to create complex, functional components.</p>
+            </div>
+            
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <div class="flex items-center mb-3">
+                <app-icon name="settings" variant="success" class="mr-2"></app-icon>
+                <h4 class="text-sm font-medium text-gray-700">State Management</h4>
+              </div>
+              <p class="text-sm text-gray-600">Manages complex state and interactions between child components.</p>
+            </div>
+            
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <div class="flex items-center mb-3">
+                <app-icon name="code" variant="warning" class="mr-2"></app-icon>
+                <h4 class="text-sm font-medium text-gray-700">Reusability</h4>
+              </div>
+              <p class="text-sm text-gray-600">Self-contained components that can be reused across different contexts.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Header Navbar Demo Section -->
+      <section class="mb-12">
+        <h2 class="text-2xl font-semibold text-gray-800 mb-6">Header Navbar Organism Demo</h2>
+        <p class="text-gray-600 mb-8">A comprehensive header navigation component that combines multiple molecules and atoms for a complete navigation experience.</p>
+        
+        <!-- Header Navbar Variants -->
+        <div class="mb-8">
+          <h3 class="text-lg font-medium text-gray-700 mb-4">Header Navbar Variants</h3>
+          <div class="space-y-12">
+            
+            <!-- Default Variant -->
+            <div class="space-y-4">
+              <h4 class="text-sm font-medium text-gray-600">Default Variant</h4>
+              <div class="border rounded-lg overflow-hidden">
+                <app-header-navbar
+                  [brand]="'Atomic Lab'"
+                  [brandIcon]="'bolt'"
+                  [menu]="headerMenu"
+                  [user]="headerUser"
+                  [notifications]="headerNotifications"
+                  [showSearch]="true"
+                  [showNotifications]="true"
+                  [showUserMenu]="true"
+                  [variant]="'default'"
+                  [sticky]="false"
+                  [shadow]="false"
+                  (navigate)="onHeaderNavigate($event)"
+                  (search)="onHeaderSearch($event)"
+                  (notificationClick)="onHeaderNotificationClick($event)"
+                  (userAction)="onHeaderUserAction($event)"
+                  (menuClick)="onHeaderMenuClick($event)">
+                </app-header-navbar>
+              </div>
+            </div>
+
+            <!-- Transparent Variant -->
+            <div class="space-y-4">
+              <h4 class="text-sm font-medium text-gray-600">Transparent Variant</h4>
+              <div class="bg-gradient-to-r from-blue-500 to-purple-600 p-4 rounded-lg">
+                <app-header-navbar
+                  [brand]="'Atomic Lab'"
+                  [brandIcon]="'bolt'"
+                  [menu]="headerMenu"
+                  [user]="headerUser"
+                  [notifications]="headerNotifications"
+                  [showSearch]="true"
+                  [showNotifications]="true"
+                  [showUserMenu]="true"
+                  [variant]="'transparent'"
+                  [sticky]="false"
+                  [shadow]="false"
+                  (navigate)="onHeaderNavigate($event)"
+                  (search)="onHeaderSearch($event)"
+                  (notificationClick)="onHeaderNotificationClick($event)"
+                  (userAction)="onHeaderUserAction($event)"
+                  (menuClick)="onHeaderMenuClick($event)">
+                </app-header-navbar>
+              </div>
+            </div>
+
+            <!-- Dark Variant -->
+            <div class="space-y-4">
+              <h4 class="text-sm font-medium text-gray-600">Dark Variant</h4>
+              <div class="border rounded-lg overflow-hidden">
+                <app-header-navbar
+                  [brand]="'Atomic Lab'"
+                  [brandIcon]="'bolt'"
+                  [menu]="headerMenu"
+                  [user]="headerUser"
+                  [notifications]="headerNotifications"
+                  [showSearch]="true"
+                  [showNotifications]="true"
+                  [showUserMenu]="true"
+                  [variant]="'dark'"
+                  [sticky]="false"
+                  [shadow]="false"
+                  (navigate)="onHeaderNavigate($event)"
+                  (search)="onHeaderSearch($event)"
+                  (notificationClick)="onHeaderNotificationClick($event)"
+                  (userAction)="onHeaderUserAction($event)"
+                  (menuClick)="onHeaderMenuClick($event)">
+                </app-header-navbar>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Header Navbar Features -->
+        <div class="mb-8">
+          <h3 class="text-lg font-medium text-gray-700 mb-4">Header Navbar Features</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <div class="flex items-center mb-3">
+                <app-icon name="menu" variant="primary" class="mr-2"></app-icon>
+                <h4 class="text-sm font-medium text-gray-700">Responsive Design</h4>
+              </div>
+              <p class="text-sm text-gray-600">Fully responsive with mobile-first approach, including hamburger menu and mobile-optimized interactions.</p>
+            </div>
+            
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <div class="flex items-center mb-3">
+                <app-icon name="notifications" variant="success" class="mr-2"></app-icon>
+                <h4 class="text-sm font-medium text-gray-700">Smart Notifications</h4>
+              </div>
+              <p class="text-sm text-gray-600">Real-time notification system with unread counts, timestamps, and interactive notification panel.</p>
+            </div>
+            
+            <div class="bg-white p-4 rounded-lg shadow-sm border">
+              <div class="flex items-center mb-3">
+                <app-icon name="person" variant="warning" class="mr-2"></app-icon>
+                <h4 class="text-sm font-medium text-gray-700">User Management</h4>
+              </div>
+              <p class="text-sm text-gray-600">Complete user profile integration with dropdown menu, settings, and account management features.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Demo Controls -->
+        <div class="mb-8">
+          <h3 class="text-lg font-medium text-gray-700 mb-4">Interactive Demo Controls</h3>
+          <div class="flex flex-wrap gap-4">
+            <app-button 
+              variant="primary" 
+              size="md"
+              (pressed)="onHeaderNavigate('/demo')">
+              <app-icon name="navigate-next" class="mr-2"></app-icon>
+              Test Navigation
+            </app-button>
+            <app-button 
+              variant="outline" 
+              size="md"
+              (pressed)="onHeaderSearch('demo search')">
+              <app-icon name="search" class="mr-2"></app-icon>
+              Test Search
+            </app-button>
+            <app-button 
+              variant="outline" 
+              size="md"
+              (pressed)="onHeaderUserAction({action: 'demo-action'})">
+              <app-icon name="person" class="mr-2"></app-icon>
+              Test User Action
+            </app-button>
+          </div>
+        </div>
+      </section>
     </div>
 
     <!-- Molecules Tab Content -->
@@ -1256,6 +1518,497 @@
             <p>Click count: {{ clickCount }}</p>
             <p>Last clicked: {{ lastClicked }}</p>
             <p>Form data: {{ formData | json }}</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card Component Section -->
+      <section class="mb-12">
+        <h2 class="text-2xl font-semibold text-gray-800 mb-6">Card Component</h2>
+        
+        <!-- Card Variants -->
+        <div class="mb-8">
+          <h3 class="text-lg font-medium text-gray-700 mb-4">Card Variants</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="space-y-3">
+              <h4 class="text-sm font-medium text-gray-600">Default</h4>
+              <app-card 
+                title="Default Card"
+                subtitle="This is a default card variant"
+                [clickable]="true"
+                (click)="onCardClick('default')">
+                <p class="text-gray-600">Card content goes here. This is a simple card with basic styling.</p>
+              </app-card>
+            </div>
+            
+            <div class="space-y-3">
+              <h4 class="text-sm font-medium text-gray-600">Elevated</h4>
+              <app-card 
+                title="Elevated Card"
+                subtitle="This card has elevated styling"
+                variant="elevated"
+                [clickable]="true"
+                (click)="onCardClick('elevated')">
+                <p class="text-gray-600">This card has a shadow effect to make it stand out more.</p>
+              </app-card>
+            </div>
+            
+            <div class="space-y-3">
+              <h4 class="text-sm font-medium text-gray-600">Outlined</h4>
+              <app-card 
+                title="Outlined Card"
+                subtitle="This card has an outlined border"
+                variant="outlined"
+                [clickable]="true"
+                (click)="onCardClick('outlined')">
+                <p class="text-gray-600">This card has a prominent border for a clean, defined look.</p>
+              </app-card>
+            </div>
+            
+            <div class="space-y-3">
+              <h4 class="text-sm font-medium text-gray-600">Filled</h4>
+              <app-card 
+                title="Filled Card"
+                subtitle="This card has a filled background"
+                variant="filled"
+                [clickable]="true"
+                (click)="onCardClick('filled')">
+                <p class="text-gray-600">This card has a filled background for a more prominent appearance.</p>
+              </app-card>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Sizes -->
+        <div class="mb-8">
+          <h3 class="text-lg font-medium text-gray-700 mb-4">Card Sizes</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="space-y-3">
+              <h4 class="text-sm font-medium text-gray-600">Small</h4>
+              <app-card 
+                title="Small Card"
+                subtitle="Compact card design"
+                size="sm"
+                [clickable]="true"
+                (click)="onCardClick('small')">
+                <p class="text-gray-600">Smaller padding and spacing for compact layouts.</p>
+              </app-card>
+            </div>
+            
+            <div class="space-y-3">
+              <h4 class="text-sm font-medium text-gray-600">Medium (Default)</h4>
+              <app-card 
+                title="Medium Card"
+                subtitle="Standard card design"
+                size="md"
+                [clickable]="true"
+                (click)="onCardClick('medium')">
+                <p class="text-gray-600">Standard padding and spacing for most use cases.</p>
+              </app-card>
+            </div>
+            
+            <div class="space-y-3">
+              <h4 class="text-sm font-medium text-gray-600">Large</h4>
+              <app-card 
+                title="Large Card"
+                subtitle="Spacious card design"
+                size="lg"
+                [clickable]="true"
+                (click)="onCardClick('large')">
+                <p class="text-gray-600">Larger padding and spacing for prominent content.</p>
+              </app-card>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card with Footer -->
+        <div class="mb-8">
+          <h3 class="text-lg font-medium text-gray-700 mb-4">Card with Footer</h3>
+          <div class="max-w-md">
+            <app-card 
+              title="Card with Footer"
+              subtitle="Demonstrating footer functionality"
+              [showFooter]="true"
+              footerContent="Footer content here"
+              [clickable]="true"
+              (click)="onCardClick('footer')">
+              <p class="text-gray-600">This card includes a footer section with additional content or actions.</p>
+            </app-card>
+          </div>
+        </div>
+      </section>
+
+      <!-- Badge Component Section -->
+      <section class="mb-12">
+        <h2 class="text-2xl font-semibold text-gray-800 mb-6">Badge Component</h2>
+        
+        <!-- Badge Variants -->
+        <div class="mb-8">
+          <h3 class="text-lg font-medium text-gray-700 mb-4">Badge Variants</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="space-y-3">
+              <h4 class="text-sm font-medium text-gray-600">Default</h4>
+              <div class="flex flex-wrap gap-2">
+                <app-badge label="Default" (click)="onBadgeClick('default')"></app-badge>
+                <app-badge label="Primary" variant="primary" (click)="onBadgeClick('primary')"></app-badge>
+                <app-badge label="Secondary" variant="secondary" (click)="onBadgeClick('secondary')"></app-badge>
+              </div>
+            </div>
+            
+            <div class="space-y-3">
+              <h4 class="text-sm font-medium text-gray-600">Status</h4>
+              <div class="flex flex-wrap gap-2">
+                <app-badge label="Success" variant="success" (click)="onBadgeClick('success')"></app-badge>
+                <app-badge label="Warning" variant="warning" (click)="onBadgeClick('warning')"></app-badge>
+                <app-badge label="Danger" variant="danger" (click)="onBadgeClick('danger')"></app-badge>
+                <app-badge label="Info" variant="info" (click)="onBadgeClick('info')"></app-badge>
+              </div>
+            </div>
+            
+            <div class="space-y-3">
+              <h4 class="text-sm font-medium text-gray-600">With Icons</h4>
+              <div class="flex flex-wrap gap-2">
+                <app-badge label="New" icon="star" variant="primary" (click)="onBadgeClick('new')"></app-badge>
+                <app-badge label="Hot" icon="fire" variant="danger" (click)="onBadgeClick('hot')"></app-badge>
+                <app-badge label="Trending" icon="trending-up" variant="success" (click)="onBadgeClick('trending')"></app-badge>
+              </div>
+            </div>
+            
+            <div class="space-y-3">
+              <h4 class="text-sm font-medium text-gray-600">Removable</h4>
+              <div class="flex flex-wrap gap-2">
+                <app-badge 
+                  *ngFor="let badge of removableBadges" 
+                  [label]="badge" 
+                  variant="secondary"
+                  [removable]="true"
+                  [clickable]="true"
+                  (click)="onBadgeClick(badge)"
+                  (remove)="onBadgeRemove(badge)">
+                </app-badge>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Badge Styles -->
+        <div class="mb-8">
+          <h3 class="text-lg font-medium text-gray-700 mb-4">Badge Styles</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="space-y-3">
+              <h4 class="text-sm font-medium text-gray-600">Solid</h4>
+              <div class="flex flex-wrap gap-2">
+                <app-badge label="Solid" style="solid" variant="primary" (click)="onBadgeClick('solid')"></app-badge>
+                <app-badge label="Solid" style="solid" variant="success" (click)="onBadgeClick('solid-success')"></app-badge>
+                <app-badge label="Solid" style="solid" variant="danger" (click)="onBadgeClick('solid-danger')"></app-badge>
+              </div>
+            </div>
+            
+            <div class="space-y-3">
+              <h4 class="text-sm font-medium text-gray-600">Outline</h4>
+              <div class="flex flex-wrap gap-2">
+                <app-badge label="Outline" style="outline" variant="primary" (click)="onBadgeClick('outline')"></app-badge>
+                <app-badge label="Outline" style="outline" variant="success" (click)="onBadgeClick('outline-success')"></app-badge>
+                <app-badge label="Outline" style="outline" variant="danger" (click)="onBadgeClick('outline-danger')"></app-badge>
+              </div>
+            </div>
+            
+            <div class="space-y-3">
+              <h4 class="text-sm font-medium text-gray-600">Soft</h4>
+              <div class="flex flex-wrap gap-2">
+                <app-badge label="Soft" style="soft" variant="primary" (click)="onBadgeClick('soft')"></app-badge>
+                <app-badge label="Soft" style="soft" variant="success" (click)="onBadgeClick('soft-success')"></app-badge>
+                <app-badge label="Soft" style="soft" variant="danger" (click)="onBadgeClick('soft-danger')"></app-badge>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Badge Sizes -->
+        <div class="mb-8">
+          <h3 class="text-lg font-medium text-gray-700 mb-4">Badge Sizes</h3>
+          <div class="flex flex-wrap items-center gap-4">
+            <app-badge label="Small" size="sm" variant="primary" (click)="onBadgeClick('small')"></app-badge>
+            <app-badge label="Medium" size="md" variant="primary" (click)="onBadgeClick('medium')"></app-badge>
+            <app-badge label="Large" size="lg" variant="primary" (click)="onBadgeClick('large')"></app-badge>
+          </div>
+        </div>
+      </section>
+
+      <!-- Radio Component Section -->
+      <section class="mb-12">
+        <h2 class="text-2xl font-semibold text-gray-800 mb-6">Radio Component</h2>
+        
+        <!-- Radio Variants -->
+        <div class="mb-8">
+          <h3 class="text-lg font-medium text-gray-700 mb-4">Radio Variants</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="space-y-4">
+              <h4 class="text-sm font-medium text-gray-600">Default</h4>
+              <div class="space-y-2">
+                <app-radio 
+                  label="Option 1" 
+                  value="option1" 
+                  name="default-group"
+                  (change)="onRadioChange($event)">
+                </app-radio>
+                <app-radio 
+                  label="Option 2" 
+                  value="option2" 
+                  name="default-group"
+                  (change)="onRadioChange($event)">
+                </app-radio>
+                <app-radio 
+                  label="Option 3" 
+                  value="option3" 
+                  name="default-group"
+                  (change)="onRadioChange($event)">
+                </app-radio>
+              </div>
+            </div>
+            
+            <div class="space-y-4">
+              <h4 class="text-sm font-medium text-gray-600">Primary</h4>
+              <div class="space-y-2">
+                <app-radio 
+                  label="Primary 1" 
+                  value="primary1" 
+                  name="primary-group"
+                  variant="primary"
+                  (change)="onRadioChange($event)">
+                </app-radio>
+                <app-radio 
+                  label="Primary 2" 
+                  value="primary2" 
+                  name="primary-group"
+                  variant="primary"
+                  (change)="onRadioChange($event)">
+                </app-radio>
+                <app-radio 
+                  label="Primary 3" 
+                  value="primary3" 
+                  name="primary-group"
+                  variant="primary"
+                  (change)="onRadioChange($event)">
+                </app-radio>
+              </div>
+            </div>
+            
+            <div class="space-y-4">
+              <h4 class="text-sm font-medium text-gray-600">Success</h4>
+              <div class="space-y-2">
+                <app-radio 
+                  label="Success 1" 
+                  value="success1" 
+                  name="success-group"
+                  variant="success"
+                  (change)="onRadioChange($event)">
+                </app-radio>
+                <app-radio 
+                  label="Success 2" 
+                  value="success2" 
+                  name="success-group"
+                  variant="success"
+                  (change)="onRadioChange($event)">
+                </app-radio>
+                <app-radio 
+                  label="Success 3" 
+                  value="success3" 
+                  name="success-group"
+                  variant="success"
+                  (change)="onRadioChange($event)">
+                </app-radio>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Radio Sizes -->
+        <div class="mb-8">
+          <h3 class="text-lg font-medium text-gray-700 mb-4">Radio Sizes</h3>
+          <div class="space-y-4">
+            <div class="space-y-2">
+              <h4 class="text-sm font-medium text-gray-600">Small</h4>
+              <app-radio 
+                label="Small Radio" 
+                value="small" 
+                name="size-group"
+                size="sm"
+                (change)="onRadioChange($event)">
+              </app-radio>
+            </div>
+            <div class="space-y-2">
+              <h4 class="text-sm font-medium text-gray-600">Medium (Default)</h4>
+              <app-radio 
+                label="Medium Radio" 
+                value="medium" 
+                name="size-group"
+                size="md"
+                (change)="onRadioChange($event)">
+              </app-radio>
+            </div>
+            <div class="space-y-2">
+              <h4 class="text-sm font-medium text-gray-600">Large</h4>
+              <app-radio 
+                label="Large Radio" 
+                value="large" 
+                name="size-group"
+                size="lg"
+                (change)="onRadioChange($event)">
+              </app-radio>
+            </div>
+          </div>
+        </div>
+
+        <!-- Radio with Helper Text -->
+        <div class="mb-8">
+          <h3 class="text-lg font-medium text-gray-700 mb-4">Radio with Helper Text</h3>
+          <div class="space-y-4">
+            <app-radio 
+              label="Email Notifications" 
+              value="email" 
+              name="notification-group"
+              helperText="Receive notifications via email"
+              (change)="onRadioChange($event)">
+            </app-radio>
+            <app-radio 
+              label="SMS Notifications" 
+              value="sms" 
+              name="notification-group"
+              helperText="Receive notifications via SMS"
+              (change)="onRadioChange($event)">
+            </app-radio>
+            <app-radio 
+              label="Push Notifications" 
+              value="push" 
+              name="notification-group"
+              helperText="Receive notifications via push"
+              (change)="onRadioChange($event)">
+            </app-radio>
+          </div>
+        </div>
+      </section>
+
+      <!-- Checkbox Component Section -->
+      <section class="mb-12">
+        <h2 class="text-2xl font-semibold text-gray-800 mb-6">Checkbox Component</h2>
+        
+        <!-- Checkbox Variants -->
+        <div class="mb-8">
+          <h3 class="text-lg font-medium text-gray-700 mb-4">Checkbox Variants</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="space-y-4">
+              <h4 class="text-sm font-medium text-gray-600">Default</h4>
+              <div class="space-y-2">
+                <app-checkbox 
+                  label="Default Checkbox" 
+                  (change)="onCheckboxChange('terms', $event)">
+                </app-checkbox>
+                <app-checkbox 
+                  label="Another Default" 
+                  (change)="onCheckboxChange('newsletter', $event)">
+                </app-checkbox>
+              </div>
+            </div>
+            
+            <div class="space-y-4">
+              <h4 class="text-sm font-medium text-gray-600">Primary</h4>
+              <div class="space-y-2">
+                <app-checkbox 
+                  label="Primary Checkbox" 
+                  variant="primary"
+                  (change)="onCheckboxChange('notifications', $event)">
+                </app-checkbox>
+                <app-checkbox 
+                  label="Another Primary" 
+                  variant="primary"
+                  (change)="onCheckboxChange('marketing', $event)">
+                </app-checkbox>
+              </div>
+            </div>
+            
+            <div class="space-y-4">
+              <h4 class="text-sm font-medium text-gray-600">Success</h4>
+              <div class="space-y-2">
+                <app-checkbox 
+                  label="Success Checkbox" 
+                  variant="success"
+                  [disabled]="true">
+                </app-checkbox>
+                <app-checkbox 
+                  label="Warning Checkbox" 
+                  variant="warning"
+                  [disabled]="true">
+                </app-checkbox>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Checkbox Sizes -->
+        <div class="mb-8">
+          <h3 class="text-lg font-medium text-gray-700 mb-4">Checkbox Sizes</h3>
+          <div class="space-y-4">
+            <div class="space-y-2">
+              <h4 class="text-sm font-medium text-gray-600">Small</h4>
+              <app-checkbox 
+                label="Small Checkbox" 
+                size="sm"
+                (change)="onCheckboxChange('small', $event)">
+              </app-checkbox>
+            </div>
+            <div class="space-y-2">
+              <h4 class="text-sm font-medium text-gray-600">Medium (Default)</h4>
+              <app-checkbox 
+                label="Medium Checkbox" 
+                size="md"
+                (change)="onCheckboxChange('medium', $event)">
+              </app-checkbox>
+            </div>
+            <div class="space-y-2">
+              <h4 class="text-sm font-medium text-gray-600">Large</h4>
+              <app-checkbox 
+                label="Large Checkbox" 
+                size="lg"
+                (change)="onCheckboxChange('large', $event)">
+              </app-checkbox>
+            </div>
+          </div>
+        </div>
+
+        <!-- Checkbox with Helper Text -->
+        <div class="mb-8">
+          <h3 class="text-lg font-medium text-gray-700 mb-4">Checkbox with Helper Text</h3>
+          <div class="space-y-4">
+            <app-checkbox 
+              label="I agree to the terms and conditions" 
+              helperText="You must agree to the terms to continue"
+              [required]="true"
+              (change)="onCheckboxChange('terms', $event)">
+            </app-checkbox>
+            <app-checkbox 
+              label="Subscribe to newsletter" 
+              helperText="Receive updates about new features and products"
+              (change)="onCheckboxChange('newsletter', $event)">
+            </app-checkbox>
+            <app-checkbox 
+              label="Enable notifications" 
+              helperText="Get notified about important updates"
+              (change)="onCheckboxChange('notifications', $event)">
+            </app-checkbox>
+          </div>
+        </div>
+
+        <!-- Indeterminate Checkbox -->
+        <div class="mb-8">
+          <h3 class="text-lg font-medium text-gray-700 mb-4">Indeterminate Checkbox</h3>
+          <div class="space-y-4">
+            <app-checkbox 
+              label="Select All" 
+              [indeterminate]="true"
+              helperText="This checkbox is in an indeterminate state"
+              (change)="onCheckboxChange('selectAll', $event)">
+            </app-checkbox>
           </div>
         </div>
       </section>

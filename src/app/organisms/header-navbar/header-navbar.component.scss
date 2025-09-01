@@ -1,0 +1,297 @@
+// Header Navbar Organism Styles
+:host {
+  display: block;
+  position: relative;
+  overflow: visible;
+}
+
+// Ensure dropdowns are visible
+header {
+  position: relative;
+  z-index: 50;
+  overflow: visible;
+}
+
+// Force dropdown visibility
+.header-navbar {
+  overflow: visible !important;
+  
+  * {
+    overflow: visible;
+  }
+}
+
+// Dropdown positioning fixes
+.dropdown-menu {
+  position: absolute;
+  z-index: 100;
+  min-width: max-content;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+// Smooth transitions for all interactive elements
+button {
+  transition: all 0.2s ease-in-out;
+  
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px #3b82f6;
+  }
+}
+
+// Dropdown animations
+.dropdown-enter {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: all 0.2s ease-out;
+}
+
+.dropdown-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.dropdown-exit {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.2s ease-in;
+}
+
+.dropdown-exit-active {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+// Mobile menu animations
+.mobile-menu-enter {
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.3s ease-out;
+}
+
+.mobile-menu-enter-active {
+  opacity: 1;
+  max-height: 500px;
+}
+
+.mobile-menu-exit {
+  opacity: 1;
+  max-height: 500px;
+  overflow: hidden;
+  transition: all 0.3s ease-in;
+}
+
+.mobile-menu-exit-active {
+  opacity: 0;
+  max-height: 0;
+}
+
+// Notification badge pulse animation
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.notification-badge {
+  animation: pulse 2s infinite;
+}
+
+// Hover effects for menu items
+.menu-item {
+  position: relative;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #3b82f6, #1d4ed8);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+  }
+  
+  &:hover::after {
+    width: 100%;
+  }
+}
+
+// Search box focus effects
+.search-container {
+  position: relative;
+  
+  &:focus-within {
+    .search-icon {
+      color: #3b82f6;
+    }
+  }
+}
+
+// User avatar hover effects
+.user-avatar {
+  transition: all 0.2s ease;
+  
+  &:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+  }
+}
+
+// Notification item hover effects
+.notification-item {
+  transition: all 0.2s ease;
+  
+  &:hover {
+    transform: translateX(4px);
+  }
+  
+  &.unread {
+    background: linear-gradient(90deg, #eff6ff, #ffffff);
+    border-left: 3px solid #3b82f6;
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 1024px) {
+  .desktop-menu {
+    display: none;
+  }
+  
+  .mobile-menu-toggle {
+    display: block;
+  }
+}
+
+@media (min-width: 1025px) {
+  .mobile-menu-toggle {
+    display: none;
+  }
+}
+
+// Dark mode support
+@media (prefers-color-scheme: dark) {
+  .dark-mode {
+    background: rgba(17, 24, 39, 0.95);
+    border-color: #374151;
+    
+    .menu-item {
+      color: #d1d5db;
+      
+      &:hover {
+        color: #ffffff;
+        background: rgba(59, 130, 246, 0.1);
+      }
+    }
+    
+    .dropdown {
+      background: #1f2937;
+      border-color: #374151;
+      
+      .dropdown-item {
+        color: #d1d5db;
+        
+        &:hover {
+          background: rgba(59, 130, 246, 0.1);
+          color: #ffffff;
+        }
+      }
+    }
+  }
+}
+
+// Ensure dropdowns work properly in dark variant
+.bg-gray-900 {
+  .absolute {
+    background: #1f2937 !important;
+    border-color: #374151 !important;
+    
+    .text-gray-700 {
+      color: #d1d5db !important;
+      
+      &:hover {
+        background: rgba(59, 130, 246, 0.1) !important;
+        color: #ffffff !important;
+      }
+    }
+    
+    .text-gray-900 {
+      color: #f9fafb !important;
+    }
+    
+    .text-gray-600 {
+      color: #9ca3af !important;
+    }
+    
+    .text-gray-500 {
+      color: #6b7280 !important;
+    }
+    
+    .border-gray-200 {
+      border-color: #374151 !important;
+    }
+    
+    .border-gray-100 {
+      border-color: #4b5563 !important;
+    }
+    
+    .hover\\:bg-gray-50:hover {
+      background: rgba(59, 130, 246, 0.1) !important;
+    }
+  }
+}
+
+// Accessibility improvements
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+// Focus visible styles for better accessibility
+button:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+// High contrast mode support
+@media (prefers-contrast: high) {
+  .menu-item {
+    border: 1px solid transparent;
+    
+    &:hover {
+      border-color: #000000;
+    }
+  }
+  
+  .dropdown {
+    border: 2px solid #000000;
+  }
+}
+
+// Global fixes for dropdown visibility
+:global(body) {
+  overflow-x: hidden;
+}
+
+:global(html) {
+  overflow-x: hidden;
+}
+
+// Ensure all dropdown containers are visible
+.relative {
+  overflow: visible !important;
+}
+
+// Force absolute positioning to work properly
+.absolute {
+  position: absolute !important;
+  z-index: 9999 !important;
+}
