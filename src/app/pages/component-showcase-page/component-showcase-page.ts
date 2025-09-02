@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
 
 // Atoms
 import { AvatarComponent } from '../../atoms/avatar/avatar';
@@ -51,6 +52,7 @@ import { BlogLayoutComponent } from '../../templates/blog-layout/blog-layout.com
   imports: [
     CommonModule,
     FormsModule,
+    RouterModule,
     // Atoms
     AvatarComponent,
     DividerComponent,
@@ -97,6 +99,21 @@ import { BlogLayoutComponent } from '../../templates/blog-layout/blog-layout.com
         <h1>Atomic Design Component Library</h1>
         <p>A comprehensive showcase of all atomic design components</p>
       </header>
+
+      <!-- Navigation Section -->
+      <section class="navigation-section">
+        <h2>Component Library</h2>
+        <div class="navigation-buttons">
+          <a routerLink="/login" class="nav-button login">Login Page</a>
+          <a routerLink="/register" class="nav-button register">Register Page</a>
+          <a routerLink="/showcase" class="nav-button showcase">Component Showcase</a>
+          <a routerLink="/products" class="nav-button products">Product Listing Page</a>
+          <a routerLink="/catalog" class="nav-button catalog">Product Catalog</a>
+          <a routerLink="/blog" class="nav-button blog">Blog Page</a>
+          <a routerLink="/dashboard" class="nav-button dashboard">Dashboard</a>
+          <a routerLink="/" class="nav-button home">Home</a>
+        </div>
+      </section>
 
       <!-- Atoms Section -->
       <section class="showcase-section">
@@ -1185,6 +1202,72 @@ import { BlogLayoutComponent } from '../../templates/blog-layout/blog-layout.com
       max-width: 1200px;
       margin: 0 auto;
       padding: 2rem;
+    }
+
+    .navigation-section {
+      margin-bottom: 3rem;
+      text-align: center;
+    }
+
+    .navigation-section h2 {
+      font-size: 1.5rem;
+      color: #1f2937;
+      margin-bottom: 1.5rem;
+    }
+
+    .navigation-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-button {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .nav-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .nav-button.login {
+      background: #ef4444;
+    }
+
+    .nav-button.register {
+      background: #8b5cf6;
+    }
+
+    .nav-button.showcase {
+      background: #06b6d4;
+    }
+
+    .nav-button.products {
+      background: #3b82f6;
+    }
+
+    .nav-button.catalog {
+      background: #10b981;
+    }
+
+    .nav-button.blog {
+      background: #f59e0b;
+    }
+
+    .nav-button.dashboard {
+      background: #6366f1;
+    }
+
+    .nav-button.home {
+      background: #6b7280;
     }
 
     .showcase-header {

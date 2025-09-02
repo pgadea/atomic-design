@@ -6,6 +6,7 @@ import { BlogPageComponent } from './pages/blog-page/blog-page';
 import { DashboardPageComponent } from './pages/dashboard-page/dashboard-page';
 import { LoginPageComponent } from './pages/login-page/login-page';
 import { RegisterPageComponent } from './pages/register-page/register-page';
+import { ProductCatalogPageComponent } from './pages/product-catalog-page/product-catalog-page';
 
 export const routes: Routes = [
   {
@@ -23,6 +24,10 @@ export const routes: Routes = [
   {
     path: 'products',
     component: ProductListingPageComponent
+  },
+  {
+    path: 'catalog',
+    component: ProductCatalogPageComponent
   },
   {
     path: 'showcase',
