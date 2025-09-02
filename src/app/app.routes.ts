@@ -5,6 +5,7 @@ import { ComponentShowcasePageComponent } from './pages/component-showcase-page/
 import { BlogPageComponent } from './pages/blog-page/blog-page';
 import { DashboardPageComponent } from './pages/dashboard-page/dashboard-page';
 import { LoginPageComponent } from './pages/login-page/login-page';
+import { RegisterPageComponent } from './pages/register-page/register-page';
 
 export const routes: Routes = [
   {
@@ -14,6 +15,10 @@ export const routes: Routes = [
   {
     path: 'login',
     component: LoginPageComponent
+  },
+  {
+    path: 'register',
+    component: RegisterPageComponent
   },
   {
     path: 'products',

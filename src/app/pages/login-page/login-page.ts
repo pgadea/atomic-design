@@ -133,10 +133,10 @@ import { IconComponent } from '../../atoms/icon/icon.component';
               </div>
             </form>
 
-            <!-- Sign Up Link -->
-            <div class="signup-link">
-              <p>Don't have an account? <a href="#" (click)="showSignupModal()">Sign up</a></p>
-            </div>
+                                    <!-- Sign Up Link -->
+                        <div class="signup-link">
+                          <p>Don't have an account? <a href="/register">Sign up</a></p>
+                        </div>
           </div>
 
           <!-- Info Section -->
