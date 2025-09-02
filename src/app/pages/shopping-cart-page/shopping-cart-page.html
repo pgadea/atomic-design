@@ -1,0 +1,344 @@
+<div class="shopping-cart-page">
+  <!-- Page Header -->
+  <div class="page-header">
+    <h1>Shopping Cart & Checkout</h1>
+    <p>Complete your purchase in a few simple steps</p>
+  </div>
+
+  <!-- Progress Steps -->
+  <div class="progress-steps">
+    <div class="step" [class]="getStepStatus('cart')">
+      <div class="step-number">1</div>
+      <div class="step-label">Cart</div>
+    </div>
+    <div class="step-connector"></div>
+    <div class="step" [class]="getStepStatus('shipping')">
+      <div class="step-number">2</div>
+      <div class="step-label">Shipping</div>
+    </div>
+    <div class="step-connector"></div>
+    <div class="step" [class]="getStepStatus('payment')">
+      <div class="step-number">3</div>
+      <div class="step-label">Payment</div>
+    </div>
+    <div class="step-connector"></div>
+    <div class="step" [class]="getStepStatus('review')">
+      <div class="step-number">4</div>
+      <div class="step-label">Review</div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="cart-content">
+    <!-- Left Column - Main Content -->
+    <div class="main-content">
+      <!-- Cart Items Step -->
+      <div *ngIf="currentStep === 'cart'" class="step-content">
+        <div class="step-header">
+          <h2>Shopping Cart</h2>
+          <button class="btn-secondary" (click)="continueShopping()">Continue Shopping</button>
+        </div>
+        
+        <div *ngIf="cartItems.length === 0" class="empty-cart">
+          <div class="empty-cart-icon">🛒</div>
+          <h3>Your cart is empty</h3>
+          <p>Add some products to get started!</p>
+          <button class="btn-primary" (click)="continueShopping()">Browse Products</button>
+        </div>
+        
+        <div *ngIf="cartItems.length > 0" class="cart-items">
+          <div *ngFor="let item of cartItems" class="cart-item">
+            <div class="item-image">
+              <img [src]="item.image" [alt]="item.name">
+            </div>
+            <div class="item-details">
+              <h3>{{ item.name }}</h3>
+              <div class="item-meta">
+                <span *ngIf="item.color" class="item-color">Color: {{ item.color }}</span>
+                <span *ngIf="item.size" class="item-size">Size: {{ item.size }}</span>
+              </div>
+              <div class="item-price">
+                <span class="current-price">${{ item.price.toFixed(2) }}</span>
+                <span *ngIf="item.originalPrice" class="original-price">${{ item.originalPrice.toFixed(2) }}</span>
+              </div>
+            </div>
+            <div class="item-quantity">
+              <button class="qty-btn" (click)="updateQuantity(item, -1)">-</button>
+              <span class="qty-display">{{ item.quantity }}</span>
+              <button class="qty-btn" (click)="updateQuantity(item, 1)">+</button>
+            </div>
+            <div class="item-total">
+              ${{ (item.price * item.quantity).toFixed(2) }}
+            </div>
+            <button class="remove-btn" (click)="removeItem(item)">×</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shipping Address Step -->
+      <div *ngIf="currentStep === 'shipping'" class="step-content">
+        <div class="step-header">
+          <h2>Shipping Address</h2>
+          <p>Where should we deliver your order?</p>
+        </div>
+        
+        <div class="shipping-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name *</label>
+              <input type="text" id="firstName" [(ngModel)]="shippingAddress.firstName" required>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name *</label>
+              <input type="text" id="lastName" [(ngModel)]="shippingAddress.lastName" required>
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email *</label>
+              <input type="email" id="email" [(ngModel)]="shippingAddress.email" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" [(ngModel)]="shippingAddress.phone">
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="address">Street Address *</label>
+            <input type="text" id="address" [(ngModel)]="shippingAddress.address" required>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="city">City *</label>
+              <input type="text" id="city" [(ngModel)]="shippingAddress.city" required>
+            </div>
+            <div class="form-group">
+              <label for="state">State *</label>
+              <input type="text" id="state" [(ngModel)]="shippingAddress.state" required>
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="zipCode">ZIP Code *</label>
+              <input type="text" id="zipCode" [(ngModel)]="shippingAddress.zipCode" required>
+            </div>
+            <div class="form-group">
+              <label for="country">Country</label>
+              <select id="country" [(ngModel)]="shippingAddress.country">
+                <option value="United States">United States</option>
+                <option value="Canada">Canada</option>
+                <option value="United Kingdom">United Kingdom</option>
+                <option value="Germany">Germany</option>
+                <option value="France">France</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Method Step -->
+      <div *ngIf="currentStep === 'payment'" class="step-content">
+        <div class="step-header">
+          <h2>Payment Method</h2>
+          <p>How would you like to pay?</p>
+        </div>
+        
+        <div class="payment-methods">
+          <div class="payment-option" [class.selected]="paymentMethod.type === 'card'">
+            <input type="radio" id="card" name="payment" value="card" [(ngModel)]="paymentMethod.type">
+            <label for="card">Credit/Debit Card</label>
+          </div>
+          
+          <div class="payment-option" [class.selected]="paymentMethod.type === 'paypal'">
+            <input type="radio" id="paypal" name="payment" value="paypal" [(ngModel)]="paymentMethod.type">
+            <label for="paypal">PayPal</label>
+          </div>
+          
+          <div class="payment-option" [class.selected]="paymentMethod.type === 'apple-pay'">
+            <input type="radio" id="apple-pay" name="payment" value="apple-pay" [(ngModel)]="paymentMethod.type">
+            <label for="apple-pay">Apple Pay</label>
+          </div>
+        </div>
+        
+        <div *ngIf="paymentMethod.type === 'card'" class="card-form">
+          <div class="form-group">
+            <label for="cardholderName">Cardholder Name *</label>
+            <input type="text" id="cardholderName" [(ngModel)]="paymentMethod.cardholderName" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="cardNumber">Card Number *</label>
+            <input type="text" id="cardNumber" [(ngModel)]="paymentMethod.cardNumber" placeholder="1234 5678 9012 3456" required>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="expiryDate">Expiry Date *</label>
+              <input type="text" id="expiryDate" [(ngModel)]="paymentMethod.expiryDate" placeholder="MM/YY" required>
+            </div>
+            <div class="form-group">
+              <label for="cvv">CVV *</label>
+              <input type="text" id="cvv" [(ngModel)]="paymentMethod.cvv" placeholder="123" required>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review & Place Order Step -->
+              <div *ngIf="isReviewStep()" class="step-content">
+        <div class="step-header">
+          <h2>Review & Place Order</h2>
+          <p>Please review your order details before placing your order</p>
+        </div>
+        
+        <div class="review-sections">
+          <div class="review-section">
+            <h3>Order Summary</h3>
+            <div class="review-items">
+              <div *ngFor="let item of cartItems" class="review-item">
+                <img [src]="item.image" [alt]="item.name">
+                <div class="review-item-details">
+                  <h4>{{ item.name }}</h4>
+                  <p>Qty: {{ item.quantity }} × ${{ item.price.toFixed(2) }}</p>
+                </div>
+                <div class="review-item-total">${{ (item.price * item.quantity).toFixed(2) }}</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="review-section">
+            <h3>Shipping Address</h3>
+            <div class="review-address">
+              <p>{{ shippingAddress.firstName }} {{ shippingAddress.lastName }}</p>
+              <p>{{ shippingAddress.address }}</p>
+              <p>{{ shippingAddress.city }}, {{ shippingAddress.state }} {{ shippingAddress.zipCode }}</p>
+              <p>{{ shippingAddress.country }}</p>
+              <p>{{ shippingAddress.email }}</p>
+              <p *ngIf="shippingAddress.phone">{{ shippingAddress.phone }}</p>
+            </div>
+          </div>
+          
+          <div class="review-section">
+            <h3>Payment Method</h3>
+            <div class="review-payment">
+              <p *ngIf="paymentMethod.type === 'card'">
+                {{ paymentMethod.type | titlecase }} ending in {{ paymentMethod.cardNumber?.slice(-4) }}
+              </p>
+              <p *ngIf="paymentMethod.type !== 'card'">
+                {{ paymentMethod.type | titlecase }}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column - Order Summary -->
+    <div class="order-summary">
+      <div class="summary-card">
+        <h3>Order Summary</h3>
+        
+        <div *ngIf="currentStep === 'cart'" class="summary-content">
+          <div class="summary-row">
+            <span>Subtotal ({{ cartItems.length }} items)</span>
+            <span>${{ getSubtotal().toFixed(2) }}</span>
+          </div>
+          
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span *ngIf="getShippingCost() > 0">${{ getShippingCost().toFixed(2) }}</span>
+            <span *ngIf="getShippingCost() === 0" class="free">FREE</span>
+          </div>
+          
+          <div class="summary-row">
+            <span>Tax</span>
+            <span>${{ getTax().toFixed(2) }}</span>
+          </div>
+          
+          <div *ngIf="appliedPromoCode" class="summary-row discount">
+            <span>Discount ({{ appliedPromoCode }})</span>
+            <span>-${{ discountAmount.toFixed(2) }}</span>
+          </div>
+          
+          <div *ngIf="getTotalSavings() > 0" class="summary-row savings">
+            <span>Total Savings</span>
+            <span>-${{ getTotalSavings().toFixed(2) }}</span>
+          </div>
+          
+          <div class="summary-total">
+            <span>Total</span>
+            <span>${{ getTotal().toFixed(2) }}</span>
+          </div>
+          
+          <!-- Promo Code Section -->
+          <div class="promo-section">
+            <div *ngIf="!showPromoInput && !appliedPromoCode" class="promo-toggle">
+              <button class="btn-link" (click)="showPromoInput = true">Have a promo code?</button>
+            </div>
+            
+            <div *ngIf="showPromoInput && !appliedPromoCode" class="promo-input">
+              <input type="text" [(ngModel)]="promoCode" placeholder="Enter promo code">
+              <button class="btn-primary" (click)="applyPromoCode()">Apply</button>
+            </div>
+            
+            <div *ngIf="appliedPromoCode" class="promo-applied">
+              <span>{{ appliedPromoCode }} applied</span>
+              <button class="btn-link" (click)="removePromoCode()">Remove</button>
+            </div>
+          </div>
+          
+          <button class="btn-primary btn-full" (click)="nextStep()" [disabled]="cartItems.length === 0">
+            Proceed to Checkout
+          </button>
+        </div>
+        
+        <div *ngIf="isNotCartStep()" class="summary-content">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span>${{ getSubtotal().toFixed(2) }}</span>
+          </div>
+          
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span *ngIf="getShippingCost() > 0">${{ getShippingCost().toFixed(2) }}</span>
+            <span *ngIf="getShippingCost() === 0" class="free">FREE</span>
+          </div>
+          
+          <div class="summary-row">
+            <span>Tax</span>
+            <span>${{ getTax().toFixed(2) }}</span>
+          </div>
+          
+          <div *ngIf="discountAmount > 0" class="summary-row discount">
+            <span>Discount</span>
+            <span>-${{ discountAmount.toFixed(2) }}</span>
+          </div>
+          
+          <div class="summary-total">
+            <span>Total</span>
+            <span>${{ getTotal().toFixed(2) }}</span>
+          </div>
+          
+          <div class="step-actions">
+            <button *ngIf="isNotReviewStep()" class="btn-primary btn-full" (click)="nextStep()">
+              Continue
+            </button>
+            
+            <button *ngIf="isReviewStep()" class="btn-primary btn-full" (click)="placeOrder()" [disabled]="isLoading">
+              <span *ngIf="!isLoading">Place Order</span>
+              <span *ngIf="isLoading">Processing...</span>
+            </button>
+            
+            <button *ngIf="isNotCartStep()" class="btn-secondary btn-full" (click)="previousStep()">
+              Back
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

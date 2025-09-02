@@ -46,6 +46,8 @@ import { DashboardLayoutComponent, SidebarItem } from '../../templates/dashboard
 import { ProductListingTemplateComponent } from '../../templates/product-listing/product-listing';
 import { BlogLayoutComponent } from '../../templates/blog-layout/blog-layout.component';
 
+
+
 @Component({
   selector: 'app-component-showcase-page',
   standalone: true,
@@ -109,6 +111,7 @@ import { BlogLayoutComponent } from '../../templates/blog-layout/blog-layout.com
           <a routerLink="/showcase" class="nav-button showcase">Component Showcase</a>
           <a routerLink="/products" class="nav-button products">Product Listing Page</a>
           <a routerLink="/catalog" class="nav-button catalog">Product Catalog</a>
+          <a routerLink="/cart" class="nav-button cart">Shopping Cart</a>
           <a routerLink="/blog" class="nav-button blog">Blog Page</a>
           <a routerLink="/dashboard" class="nav-button dashboard">Dashboard</a>
           <a routerLink="/profile" class="nav-button profile">Profile & Settings</a>
@@ -937,6 +940,49 @@ import { BlogLayoutComponent } from '../../templates/blog-layout/blog-layout.com
             </div>
           </div>
         </div>
+
+        <div class="showcase-subsection">
+          <h3>Shopping Cart & Checkout</h3>
+          <div class="showcase-item">
+            <p class="mb-4 text-gray-600">A complete e-commerce shopping cart with multi-step checkout process.</p>
+            <div class="cart-preview">
+              <div class="preview-header">
+                <h4>Shopping Cart Features</h4>
+                <p>Navigate to <code>/cart</code> to see the full shopping cart</p>
+              </div>
+              <div class="preview-features">
+                <div class="preview-feature">
+                  <div class="feature-icon">🛒</div>
+                  <div class="feature-info">
+                    <h5>Cart Management</h5>
+                    <p>Add, remove, update quantities</p>
+                  </div>
+                </div>
+                <div class="preview-feature">
+                  <div class="feature-icon">🚚</div>
+                  <div class="feature-info">
+                    <h5>Shipping Address</h5>
+                    <p>Multi-step checkout process</p>
+                  </div>
+                </div>
+                <div class="preview-feature">
+                  <div class="feature-icon">💳</div>
+                  <div class="feature-info">
+                    <h5>Payment Methods</h5>
+                    <p>Credit card, PayPal, Apple Pay</p>
+                  </div>
+                </div>
+                <div class="preview-feature">
+                  <div class="feature-icon">🎫</div>
+                  <div class="feature-info">
+                    <h5>Promo Codes</h5>
+                    <p>Discount and savings tracking</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- Comprehensive Component Showcase -->
@@ -1259,6 +1305,10 @@ import { BlogLayoutComponent } from '../../templates/blog-layout/blog-layout.com
       background: #10b981;
     }
 
+    .nav-button.cart {
+      background: #ef4444;
+    }
+
     .nav-button.blog {
       background: #f59e0b;
     }
@@ -1476,6 +1526,60 @@ import { BlogLayoutComponent } from '../../templates/blog-layout/blog-layout.com
      }
 
      .stat-info p {
+       margin: 0;
+       color: #6b7280;
+       font-size: 0.875rem;
+     }
+
+     /* Cart Preview Styles */
+     .cart-preview {
+       background: #f8fafc;
+       border-radius: 0.5rem;
+       padding: 1.5rem;
+       border: 1px solid #e5e7eb;
+     }
+
+     .preview-features {
+       display: grid;
+       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+       gap: 1rem;
+     }
+
+     .preview-feature {
+       display: flex;
+       align-items: center;
+       gap: 1rem;
+       padding: 1rem;
+       background: white;
+       border-radius: 0.5rem;
+       border: 1px solid #e5e7eb;
+       transition: transform 0.2s ease, box-shadow 0.2s ease;
+     }
+
+     .preview-feature:hover {
+       transform: translateY(-2px);
+       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+     }
+
+     .feature-icon {
+       font-size: 2rem;
+       width: 60px;
+       height: 60px;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       background: #f3f4f6;
+       border-radius: 0.5rem;
+     }
+
+     .feature-info h5 {
+       margin: 0 0 0.25rem 0;
+       color: #1f2937;
+       font-size: 1rem;
+       font-weight: 600;
+     }
+
+     .feature-info p {
        margin: 0;
        color: #6b7280;
        font-size: 0.875rem;

@@ -8,6 +8,7 @@ import { LoginPageComponent } from './pages/login-page/login-page';
 import { RegisterPageComponent } from './pages/register-page/register-page';
 import { ProductCatalogPageComponent } from './pages/product-catalog-page/product-catalog-page';
 import { UserProfileSettingsPageComponent } from './pages/user-profile-settings-page/user-profile-settings-page';
+import { ShoppingCartPageComponent } from './pages/shopping-cart-page/shopping-cart-page';
 
 export const routes: Routes = [
   {
@@ -45,6 +46,10 @@ export const routes: Routes = [
   {
     path: 'profile',
     component: UserProfileSettingsPageComponent
+  },
+  {
+    path: 'cart',
+    component: ShoppingCartPageComponent
   },
   {
     path: '**',
