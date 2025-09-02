@@ -7,6 +7,7 @@ import { DashboardPageComponent } from './pages/dashboard-page/dashboard-page';
 import { LoginPageComponent } from './pages/login-page/login-page';
 import { RegisterPageComponent } from './pages/register-page/register-page';
 import { ProductCatalogPageComponent } from './pages/product-catalog-page/product-catalog-page';
+import { UserProfileSettingsPageComponent } from './pages/user-profile-settings-page/user-profile-settings-page';
 
 export const routes: Routes = [
   {
@@ -40,6 +41,10 @@ export const routes: Routes = [
   {
     path: 'dashboard',
     component: DashboardPageComponent
+  },
+  {
+    path: 'profile',
+    component: UserProfileSettingsPageComponent
   },
   {
     path: '**',

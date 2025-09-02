@@ -1,0 +1,379 @@
+<div class="profile-settings-page">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <h1>Profile & Settings</h1>
+      <p>Manage your account information, preferences, and security settings</p>
+    </div>
+    <div class="header-actions">
+      <button 
+        *ngIf="!isEditing" 
+        class="btn btn-primary" 
+        (click)="startEditing()">
+        ✏️ Edit Profile
+      </button>
+      <div *ngIf="isEditing" class="edit-actions">
+        <button 
+          class="btn btn-secondary" 
+          (click)="cancelEditing()"
+          [disabled]="isSubmitting">
+          ❌ Cancel
+        </button>
+        <button 
+          class="btn btn-primary" 
+          (click)="saveProfile()"
+          [disabled]="isSubmitting">
+          <span *ngIf="!isSubmitting">💾 Save Changes</span>
+          <span *ngIf="isSubmitting">⏳ Saving...</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="profile-content">
+    <!-- Profile Information Section -->
+    <section class="profile-section">
+      <div class="section-header">
+        <h2>Profile Information</h2>
+        <p>Update your personal information and profile details</p>
+      </div>
+
+      <div class="profile-grid">
+        <!-- Avatar Section -->
+        <div class="avatar-section">
+          <div class="avatar-container" (click)="onAvatarClick()">
+            <div *ngIf="!tempProfile.avatarUrl && !previewUrl" class="avatar-placeholder">
+              {{ getInitials() }}
+            </div>
+            <img 
+              *ngIf="tempProfile.avatarUrl && !previewUrl" 
+              [src]="tempProfile.avatarUrl" 
+              [alt]="getFullName()" 
+              class="avatar-image">
+            <img 
+              *ngIf="previewUrl" 
+              [src]="previewUrl" 
+              [alt]="getFullName()" 
+              class="avatar-image">
+            
+            <div *ngIf="isEditing" class="avatar-overlay">
+              <span class="avatar-edit-icon">📷</span>
+            </div>
+          </div>
+
+          <!-- Avatar Upload -->
+          <div *ngIf="showAvatarUpload && isEditing" class="avatar-upload">
+            <input 
+              type="file" 
+              accept="image/*" 
+              (change)="onFileSelected($event)"
+              class="file-input"
+              id="avatar-upload">
+            <label for="avatar-upload" class="file-label">
+              📁 Choose Image
+            </label>
+            <button 
+              *ngIf="tempProfile.avatarUrl || previewUrl"
+              class="btn btn-danger btn-sm" 
+              (click)="removeAvatar()">
+              🗑️ Remove
+            </button>
+          </div>
+        </div>
+
+        <!-- Profile Form -->
+        <div class="profile-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name *</label>
+              <input 
+                type="text" 
+                id="firstName"
+                [(ngModel)]="tempProfile.firstName"
+                [disabled]="!isEditing"
+                [class.error]="formErrors['firstName']"
+                class="form-input">
+              <span *ngIf="formErrors['firstName']" class="error-message">
+                {{ formErrors['firstName'] }}
+              </span>
+            </div>
+
+            <div class="form-group">
+              <label for="lastName">Last Name *</label>
+              <input 
+                type="text" 
+                id="lastName"
+                [(ngModel)]="tempProfile.lastName"
+                [disabled]="!isEditing"
+                [class.error]="formErrors['lastName']"
+                class="form-input">
+              <span *ngIf="formErrors['lastName']" class="error-message">
+                {{ formErrors['lastName'] }}
+              </span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input 
+                type="email" 
+                id="email"
+                [(ngModel)]="tempProfile.email"
+                [disabled]="!isEditing"
+                [class.error]="formErrors['email']"
+                class="form-input">
+              <span *ngIf="formErrors['email']" class="error-message">
+                {{ formErrors['email'] }}
+              </span>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input 
+                type="tel" 
+                id="phone"
+                [(ngModel)]="tempProfile.phone"
+                [disabled]="!isEditing"
+                class="form-input">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="bio">Bio</label>
+            <textarea 
+              id="bio"
+              [(ngModel)]="tempProfile.bio"
+              [disabled]="!isEditing"
+              rows="4"
+              class="form-textarea"
+              placeholder="Tell us about yourself..."></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="location">Location</label>
+              <input 
+                type="text" 
+                id="location"
+                [(ngModel)]="tempProfile.location"
+                [disabled]="!isEditing"
+                class="form-input"
+                placeholder="City, State/Country">
+            </div>
+
+            <div class="form-group">
+              <label for="website">Website</label>
+              <input 
+                type="url" 
+                id="website"
+                [(ngModel)]="tempProfile.website"
+                [disabled]="!isEditing"
+                [class.error]="formErrors['website']"
+                class="form-input"
+                placeholder="https://example.com">
+              <span *ngIf="formErrors['website']" class="error-message">
+                {{ formErrors['website'] }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social Links Section -->
+    <section class="profile-section">
+      <div class="section-header">
+        <h2>Social Links</h2>
+        <p>Connect your social media profiles</p>
+      </div>
+
+      <div class="social-links-grid">
+        <div class="social-link-item">
+          <label for="twitter">Twitter</label>
+          <div class="social-input-group">
+            <span class="social-icon">🐦</span>
+            <input 
+              type="text" 
+              id="twitter"
+              [(ngModel)]="tempProfile.socialLinks.twitter"
+              [disabled]="!isEditing"
+              class="form-input"
+              placeholder="@username">
+          </div>
+        </div>
+
+        <div class="social-link-item">
+          <label for="linkedin">LinkedIn</label>
+          <div class="social-input-group">
+            <span class="social-icon">💼</span>
+            <input 
+              type="text" 
+              id="linkedin"
+              [(ngModel)]="tempProfile.socialLinks.linkedin"
+              [disabled]="!isEditing"
+              class="form-input"
+              placeholder="linkedin.com/in/username">
+          </div>
+        </div>
+
+        <div class="social-link-item">
+          <label for="github">GitHub</label>
+          <div class="social-input-group">
+            <span class="social-icon">🐙</span>
+            <input 
+              type="text" 
+              id="github"
+              [(ngModel)]="tempProfile.socialLinks.github"
+              [disabled]="!isEditing"
+              class="form-input"
+              placeholder="github.com/username">
+          </div>
+        </div>
+
+        <div class="social-link-item">
+          <label for="instagram">Instagram</label>
+          <div class="social-input-group">
+            <span class="social-icon">📸</span>
+            <input 
+              type="text" 
+              id="instagram"
+              [(ngModel)]="tempProfile.socialLinks.instagram"
+              [disabled]="!isEditing"
+              class="form-input"
+              placeholder="@username">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preferences Section -->
+    <section class="profile-section">
+      <div class="section-header">
+        <h2>Preferences</h2>
+        <p>Customize your experience and notifications</p>
+      </div>
+
+      <div class="preferences-grid">
+        <div class="preference-item">
+          <label for="theme">Theme</label>
+          <select 
+            id="theme"
+            [(ngModel)]="tempProfile.preferences.theme"
+            [disabled]="!isEditing"
+            class="form-select">
+            <option value="light">☀️ Light</option>
+            <option value="dark">🌙 Dark</option>
+            <option value="auto">🔄 Auto</option>
+          </select>
+        </div>
+
+        <div class="preference-item">
+          <label for="language">Language</label>
+          <select 
+            id="language"
+            [(ngModel)]="tempProfile.preferences.language"
+            [disabled]="!isEditing"
+            class="form-select">
+            <option value="en">🇺🇸 English</option>
+            <option value="es">🇪🇸 Spanish</option>
+            <option value="fr">🇫🇷 French</option>
+            <option value="de">🇩🇪 German</option>
+            <option value="ja">🇯🇵 Japanese</option>
+            <option value="zh">🇨🇳 Chinese</option>
+          </select>
+        </div>
+
+        <div class="preference-item">
+          <label for="timezone">Timezone</label>
+          <select 
+            id="timezone"
+            [(ngModel)]="tempProfile.preferences.timezone"
+            [disabled]="!isEditing"
+            class="form-select">
+            <option value="America/Los_Angeles">🇺🇸 Pacific Time (PT)</option>
+            <option value="America/New_York">🇺🇸 Eastern Time (ET)</option>
+            <option value="Europe/London">🇬🇧 Greenwich Mean Time (GMT)</option>
+            <option value="Europe/Paris">🇫🇷 Central European Time (CET)</option>
+            <option value="Asia/Tokyo">🇯🇵 Japan Standard Time (JST)</option>
+          </select>
+        </div>
+
+        <div class="preference-item">
+          <label class="checkbox-label">
+            <input 
+              type="checkbox" 
+              [(ngModel)]="tempProfile.preferences.notifications"
+              [disabled]="!isEditing"
+              class="form-checkbox">
+            <span class="checkmark"></span>
+            Enable Notifications
+          </label>
+        </div>
+
+        <div class="preference-item">
+          <label class="checkbox-label">
+            <input 
+              type="checkbox" 
+              [(ngModel)]="tempProfile.preferences.newsletter"
+              [disabled]="!isEditing"
+              class="form-checkbox">
+            <span class="checkmark"></span>
+            Subscribe to Newsletter
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Security Section -->
+    <section class="profile-section">
+      <div class="section-header">
+        <h2>Security</h2>
+        <p>Manage your account security settings</p>
+      </div>
+
+      <div class="security-grid">
+        <div class="security-item">
+          <div class="security-info">
+            <h3>Two-Factor Authentication</h3>
+            <p>Add an extra layer of security to your account</p>
+          </div>
+          <div class="security-action">
+            <label class="toggle-switch">
+              <input 
+                type="checkbox" 
+                [(ngModel)]="tempProfile.security.twoFactorEnabled"
+                [disabled]="!isEditing"
+                class="toggle-input">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="security-item">
+          <div class="security-info">
+            <h3>Last Login</h3>
+            <p>{{ tempProfile.security.lastLogin | date:'medium' }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Login History -->
+      <div class="login-history">
+        <h3>Recent Login Activity</h3>
+        <div class="history-list">
+          <div *ngFor="let login of tempProfile.security.loginHistory" class="history-item">
+            <div class="history-icon">💻</div>
+            <div class="history-details">
+              <div class="history-device">{{ login.device }}</div>
+              <div class="history-meta">
+                {{ login.date | date:'short' }} • {{ login.location }} • {{ login.ip }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

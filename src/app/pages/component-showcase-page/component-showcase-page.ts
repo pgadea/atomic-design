@@ -111,6 +111,7 @@ import { BlogLayoutComponent } from '../../templates/blog-layout/blog-layout.com
           <a routerLink="/catalog" class="nav-button catalog">Product Catalog</a>
           <a routerLink="/blog" class="nav-button blog">Blog Page</a>
           <a routerLink="/dashboard" class="nav-button dashboard">Dashboard</a>
+          <a routerLink="/profile" class="nav-button profile">Profile & Settings</a>
           <a routerLink="/" class="nav-button home">Home</a>
         </div>
       </section>
@@ -1264,6 +1265,10 @@ import { BlogLayoutComponent } from '../../templates/blog-layout/blog-layout.com
 
     .nav-button.dashboard {
       background: #6366f1;
+    }
+
+    .nav-button.profile {
+      background: #06b6d4;
     }
 
     .nav-button.home {
