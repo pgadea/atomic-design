@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit, OnChanges, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -9,9 +9,19 @@ import { CommonModule } from '@angular/common';
     <div 
       class="avatar"
       [class]="'avatar--' + size + ' avatar--' + variant"
-      [style.background-image]="imageUrl ? 'url(' + imageUrl + ')' : 'none'"
+      [class.avatar--has-image]="hasValidImage"
     >
-      <span *ngIf="!imageUrl" class="avatar__initials">
+      <!-- Image avatar -->
+      <img 
+        *ngIf="hasValidImage" 
+        [src]="imageUrl" 
+        [alt]="name + ' avatar'"
+        class="avatar__image"
+        (error)="onImageError()"
+        (load)="onImageLoad()">
+      
+      <!-- Fallback initials -->
+      <span *ngIf="!hasValidImage" class="avatar__initials">
         {{ getInitials() }}
       </span>
     </div>
@@ -25,9 +35,19 @@ import { CommonModule } from '@angular/common';
       background-color: #e5e7eb;
       color: #374151;
       font-weight: 500;
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .avatar--has-image {
+      background-color: transparent;
+    }
+
+    .avatar__image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
     }
 
     .avatar--sm {
@@ -84,11 +104,38 @@ import { CommonModule } from '@angular/common';
     }
   `]
 })
-export class AvatarComponent {
+export class AvatarComponent implements OnInit, OnChanges {
   @Input() name: string = '';
   @Input() imageUrl: string = '';
   @Input() size: 'sm' | 'md' | 'lg' | 'xl' = 'md';
   @Input() variant: 'default' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger' = 'default';
+
+  hasValidImage = false;
+
+  ngOnInit() {
+    this.checkImageValidity();
+  }
+
+  ngOnChanges(changes: SimpleChanges) {
+    if (changes['imageUrl']) {
+      this.checkImageValidity();
+    }
+  }
+
+  private checkImageValidity() {
+    this.hasValidImage = !!(this.imageUrl && this.imageUrl.trim() !== '');
+    console.log('Avatar image validation:', { imageUrl: this.imageUrl, hasValidImage: this.hasValidImage });
+  }
+
+  onImageError() {
+    console.warn('Avatar image failed to load:', this.imageUrl);
+    this.hasValidImage = false;
+  }
+
+  onImageLoad() {
+    console.log('Avatar image loaded successfully:', this.imageUrl);
+    this.hasValidImage = true;
+  }
 
   getInitials(): string {
     if (!this.name) return '?';

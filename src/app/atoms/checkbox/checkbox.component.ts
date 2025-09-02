@@ -36,6 +36,11 @@ export class CheckboxComponent implements ControlValueAccessor {
 
   value = false;
   isFocused = false;
+  private uniqueId = '';
+
+  constructor() {
+    this.uniqueId = 'checkbox-' + Math.random().toString(36).substr(2, 9);
+  }
 
   // ControlValueAccessor implementation
   private onChange = (value: boolean) => {};
@@ -48,6 +53,14 @@ export class CheckboxComponent implements ControlValueAccessor {
       this.onTouched();
       this.change.emit(this.value);
     }
+  }
+
+  onInputChange(event: Event) {
+    const target = event.target as HTMLInputElement;
+    this.value = target.checked;
+    this.onChange(this.value);
+    this.onTouched();
+    this.change.emit(this.value);
   }
 
   onFocus() {
@@ -80,6 +93,10 @@ export class CheckboxComponent implements ControlValueAccessor {
 
   setDisabledState(isDisabled: boolean): void {
     this.disabled = isDisabled;
+  }
+
+  getCheckboxId(): string {
+    return this.id || this.uniqueId;
   }
 
   get classes() {
@@ -124,12 +141,15 @@ export class CheckboxComponent implements ControlValueAccessor {
     const variantClasses = this.getCheckboxVariantClasses();
     const stateClasses = this.getCheckboxStateClasses();
 
-    return [
+    const allClasses = [
       ...baseClasses,
       ...sizeClasses,
       ...variantClasses,
       ...stateClasses
-    ].filter(Boolean).join(' ');
+    ].filter(Boolean);
+
+    console.log('Checkbox classes:', allClasses, 'Value:', this.value);
+    return allClasses.join(' ');
   }
 
   get labelClasses() {
@@ -247,11 +267,13 @@ export class CheckboxComponent implements ControlValueAccessor {
     const classes = [];
     
     if (this.value || this.indeterminate) {
-      classes.push('bg-blue-600', 'border-blue-600');
+      classes.push('checkbox-checked');
+    } else {
+      classes.push('checkbox-unchecked');
     }
     
     if (this.disabled) {
-      classes.push('opacity-50', 'cursor-not-allowed');
+      classes.push('checkbox-disabled');
     }
     
     if (this.errorText) {

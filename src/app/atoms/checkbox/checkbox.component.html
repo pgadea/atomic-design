@@ -5,6 +5,18 @@
     [attr.aria-invalid]="!!errorText"
     [attr.aria-required]="required">
     
+    <!-- Hidden input for form binding -->
+    <input 
+      type="checkbox"
+      [id]="getCheckboxId()"
+      [name]="name"
+      [checked]="value"
+      [disabled]="disabled"
+      [required]="required"
+      [indeterminate]="indeterminate"
+      (change)="onInputChange($event)"
+      class="sr-only">
+    
     <div 
       [class]="checkboxClasses"
       [attr.aria-checked]="indeterminate ? 'mixed' : value"

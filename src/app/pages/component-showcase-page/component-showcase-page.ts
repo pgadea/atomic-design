@@ -111,7 +111,7 @@ import { BlogLayoutComponent } from '../../templates/blog-layout/blog-layout.com
             </div>
             <div class="showcase-item">
               <h4>With Image</h4>
-              <app-avatar name="Jane Smith" imageUrl="https://via.placeholder.com/100" size="lg"></app-avatar>
+              <app-avatar name="Jane Smith" imageUrl="https://picsum.photos/100/100?random=1" size="lg"></app-avatar>
             </div>
             <div class="showcase-item">
               <h4>Different Sizes</h4>
@@ -129,6 +129,14 @@ import { BlogLayoutComponent } from '../../templates/blog-layout/blog-layout.com
                 <app-avatar name="Success" variant="success"></app-avatar>
                 <app-avatar name="Warning" variant="warning"></app-avatar>
                 <app-avatar name="Danger" variant="danger"></app-avatar>
+              </div>
+            </div>
+            <div class="showcase-item">
+              <h4>Multiple Images</h4>
+              <div class="showcase-flex">
+                <app-avatar name="Alex Johnson" imageUrl="https://picsum.photos/80/80?random=2" size="md"></app-avatar>
+                <app-avatar name="Sarah Wilson" imageUrl="https://picsum.photos/80/80?random=3" size="md"></app-avatar>
+                <app-avatar name="Mike Brown" imageUrl="https://picsum.photos/80/80?random=4" size="md"></app-avatar>
               </div>
             </div>
           </div>
