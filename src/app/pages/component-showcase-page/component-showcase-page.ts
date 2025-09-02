@@ -206,7 +206,7 @@ import { BlogLayoutComponent } from '../../templates/blog-layout/blog-layout.com
               <h4>Card with Image</h4>
               <app-card>
                 <div slot="image">
-                  <img src="https://via.placeholder.com/300x200" alt="Card image" style="width: 100%; height: 200px; object-fit: cover;">
+                  <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" alt="Card image" style="width: 100%; height: 200px; object-fit: cover;">
                 </div>
                 <div slot="content">
                   <h4>Card with Image</h4>
@@ -671,6 +671,21 @@ import { BlogLayoutComponent } from '../../templates/blog-layout/blog-layout.com
                 (addToCart)="onAddToCart($event)"
               ></app-product-card>
             </div>
+            <div class="showcase-item">
+              <h4>Different Product Types</h4>
+              <div class="grid grid-cols-2 gap-4">
+                <app-product-card 
+                  [product]="sampleProducts[1]"
+                  [variant]="{size: 'sm', layout: 'vertical', style: 'compact'}"
+                  (addToCart)="onAddToCart($event)"
+                ></app-product-card>
+                <app-product-card 
+                  [product]="sampleProducts[2]"
+                  [variant]="{size: 'sm', layout: 'vertical', style: 'compact'}"
+                  (addToCart)="onAddToCart($event)"
+                ></app-product-card>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -786,6 +801,7 @@ import { BlogLayoutComponent } from '../../templates/blog-layout/blog-layout.com
         <div class="showcase-subsection">
           <h3>Product Listing Template</h3>
           <div class="showcase-item">
+            <p class="mb-4 text-gray-600">This template demonstrates a complete product listing page with filtering, sorting, and grid layout.</p>
             <app-product-listing-template 
               [products]="sampleProducts"
               (filterChange)="onFilterChange($event)"
@@ -964,7 +980,7 @@ export class ComponentShowcasePageComponent {
     price: 99.99,
     originalPrice: 129.99,
     currency: 'USD',
-    image: 'https://via.placeholder.com/300x200',
+    image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500',
     rating: 4.5,
     reviewCount: 128,
     category: 'Electronics',
@@ -978,8 +994,61 @@ export class ComponentShowcasePageComponent {
 
   sampleProducts: ProductData[] = [
     this.sampleProduct,
-    { ...this.sampleProduct, id: '2', name: 'Product 2' },
-    { ...this.sampleProduct, id: '3', name: 'Product 3' }
+    { 
+      ...this.sampleProduct, 
+      id: '2', 
+      name: 'Wireless Headphones',
+      description: 'Premium wireless headphones with noise cancellation.',
+      price: 199.99,
+      originalPrice: 249.99,
+      image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500',
+      category: 'Audio',
+      tags: ['Wireless', 'Premium']
+    },
+    { 
+      ...this.sampleProduct, 
+      id: '3', 
+      name: 'Smart Watch',
+      description: 'Feature-rich smartwatch with health monitoring.',
+      price: 299.99,
+      originalPrice: 349.99,
+      image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500',
+      category: 'Wearables',
+      tags: ['Smart', 'Health']
+    },
+    { 
+      ...this.sampleProduct, 
+      id: '4', 
+      name: 'Laptop',
+      description: 'High-performance laptop for work and gaming.',
+      price: 1299.99,
+      originalPrice: 1499.99,
+      image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500',
+      category: 'Computers',
+      tags: ['High-Performance', 'Gaming']
+    },
+    { 
+      ...this.sampleProduct, 
+      id: '5', 
+      name: 'Camera',
+      description: 'Professional DSLR camera for photography enthusiasts.',
+      price: 899.99,
+      originalPrice: 1099.99,
+      image: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500',
+      category: 'Photography',
+      tags: ['Professional', 'DSLR']
+    },
+    { 
+      ...this.sampleProduct, 
+      id: '6', 
+      name: 'Gaming Console',
+      description: 'Next-generation gaming console for immersive gameplay.',
+      price: 499.99,
+      originalPrice: 599.99,
+      image: 'https://images.unsplash.com/photo-1486401899868-0e435ed85128?w=500',
+      category: 'Gaming',
+      tags: ['Next-Gen', 'Immersive']
+    }
   ];
 
   sampleBlogPosts = [
