@@ -14,6 +14,10 @@ import { IconComponent } from '../../atoms/icon/icon.component';
 import { InputComponent } from '../../atoms/input/input.component';
 import { LabelComponent } from '../../atoms/label/label.component';
 import { RadioComponent } from '../../atoms/radio/radio.component';
+import { BlogCardComponent } from '../../atoms/blog-card/blog-card.component';
+import { TagComponent } from '../../atoms/tag/tag.component';
+import { SwitchComponent } from '../../atoms/switch/switch.component';
+import { TextareaComponent } from '../../atoms/textarea/textarea.component';
 
 // Molecules
 import { AlertComponent } from '../../molecules/alert/alert';
@@ -24,6 +28,7 @@ import { ModalComponent } from '../../molecules/modal/modal';
 import { FormFieldComponent } from '../../molecules/form-field/form-field';
 import { CardTitleComponent } from '../../molecules/card-title/card-title';
 import { SearchBoxComponent } from '../../molecules/search-box/search-box';
+import { BlogFilterComponent } from '../../molecules/blog-filter/blog-filter.component';
 
 // Organisms
 import { FooterComponent, FooterLink, FooterSection } from '../../organisms/footer/footer';
@@ -31,10 +36,12 @@ import { DataTableComponent, TableColumn, TableRow } from '../../organisms/data-
 import { ProductCard, ProductData } from '../../organisms/product-card/product-card';
 import { HeaderNavbarComponent } from '../../organisms/header-navbar/header-navbar';
 import { UserProfileComponent } from '../../organisms/user-profile/user-profile.component';
+import { BlogListComponent } from '../../organisms/blog-list/blog-list.component';
 
 // Templates
 import { DashboardLayoutComponent, SidebarItem } from '../../templates/dashboard-layout/dashboard-layout';
 import { ProductListingTemplateComponent } from '../../templates/product-listing/product-listing';
+import { BlogLayoutComponent } from '../../templates/blog-layout/blog-layout.component';
 
 @Component({
   selector: 'app-component-showcase-page',
@@ -54,6 +61,10 @@ import { ProductListingTemplateComponent } from '../../templates/product-listing
     InputComponent,
     LabelComponent,
     RadioComponent,
+    BlogCardComponent,
+    TagComponent,
+    SwitchComponent,
+    TextareaComponent,
     // Molecules
     AlertComponent,
     BreadcrumbComponent,
@@ -63,15 +74,18 @@ import { ProductListingTemplateComponent } from '../../templates/product-listing
     FormFieldComponent,
     CardTitleComponent,
     SearchBoxComponent,
+    BlogFilterComponent,
     // Organisms
     FooterComponent,
     DataTableComponent,
     ProductCard,
     HeaderNavbarComponent,
     UserProfileComponent,
+    BlogListComponent,
     // Templates
     DashboardLayoutComponent,
-    ProductListingTemplateComponent
+    ProductListingTemplateComponent,
+    BlogLayoutComponent
   ],
   template: `
     <div class="showcase-page">
@@ -333,6 +347,134 @@ import { ProductListingTemplateComponent } from '../../templates/product-listing
             </div>
           </div>
         </div>
+
+        <div class="showcase-subsection">
+          <h3>Blog Card</h3>
+          <div class="showcase-grid">
+            <div class="showcase-item">
+              <h4>Default Blog Card</h4>
+              <app-blog-card
+                title="Getting Started with Angular 20: A Complete Guide"
+                excerpt="Learn the fundamentals of Angular 20 and build your first application with modern development practices."
+                imageUrl="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=500"
+                category="Development"
+                author="John Doe"
+                [date]="sampleBlogDate1"
+              ></app-blog-card>
+            </div>
+            <div class="showcase-item">
+              <h4>Blog Card with Placeholder</h4>
+              <app-blog-card
+                title="Designing Beautiful User Interfaces with Tailwind CSS"
+                excerpt="Master the art of creating stunning UIs using Tailwind CSS utility classes and design principles."
+                category="Design"
+                author="Jane Smith"
+                [date]="sampleBlogDate2"
+              ></app-blog-card>
+            </div>
+          </div>
+        </div>
+
+        <div class="showcase-subsection">
+          <h3>Tag</h3>
+          <div class="showcase-grid">
+            <div class="showcase-item">
+              <h4>Tag Variants</h4>
+              <div class="showcase-flex">
+                <app-tag text="Primary" variant="primary"></app-tag>
+                <app-tag text="Secondary" variant="secondary"></app-tag>
+                <app-tag text="Success" variant="success"></app-tag>
+                <app-tag text="Warning" variant="warning"></app-tag>
+                <app-tag text="Danger" variant="danger"></app-tag>
+                <app-tag text="Info" variant="info"></app-tag>
+              </div>
+            </div>
+            <div class="showcase-item">
+              <h4>Removable Tags</h4>
+              <div class="showcase-flex">
+                <app-tag text="Angular" variant="primary" [removable]="true"></app-tag>
+                <app-tag text="TypeScript" variant="success" [removable]="true"></app-tag>
+                <app-tag text="Tailwind" variant="info" [removable]="true"></app-tag>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="showcase-subsection">
+          <h3>Switch</h3>
+          <div class="showcase-grid">
+            <div class="showcase-item">
+              <h4>Switch Variants</h4>
+              <div class="showcase-flex" style="flex-direction: column; gap: 1rem;">
+                <app-switch label="Primary Switch" [checked]="true" (toggle)="onSwitchToggle($event)"></app-switch>
+                <app-switch label="Success Switch" variant="success" (toggle)="onSwitchToggle($event)"></app-switch>
+                <app-switch label="Warning Switch" variant="warning" (toggle)="onSwitchToggle($event)"></app-switch>
+                <app-switch label="Danger Switch" variant="danger" (toggle)="onSwitchToggle($event)"></app-switch>
+              </div>
+            </div>
+            <div class="showcase-item">
+              <h4>Switch States</h4>
+              <div class="showcase-flex" style="flex-direction: column; gap: 1rem;">
+                <app-switch label="Unchecked Switch" [checked]="false" (toggle)="onSwitchToggle($event)"></app-switch>
+                <app-switch label="Disabled Switch" [checked]="true" [disabled]="true"></app-switch>
+                <app-switch label="Disabled Unchecked" [checked]="false" [disabled]="true"></app-switch>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="showcase-subsection">
+          <h3>Textarea</h3>
+          <div class="showcase-grid">
+            <div class="showcase-item">
+              <h4>Textarea Variants</h4>
+              <div class="showcase-flex" style="flex-direction: column; gap: 1rem;">
+                <app-textarea 
+                  label="Default Textarea" 
+                  placeholder="Enter your message here..."
+                  [rows]="4"
+                ></app-textarea>
+                <app-textarea 
+                  label="Outline Textarea" 
+                  variant="outline"
+                  placeholder="Outline style textarea..."
+                  [rows]="3"
+                ></app-textarea>
+                <app-textarea 
+                  label="Filled Textarea" 
+                  variant="filled"
+                  placeholder="Filled style textarea..."
+                  [rows]="5"
+                ></app-textarea>
+              </div>
+            </div>
+            <div class="showcase-item">
+              <h4>Textarea States</h4>
+              <div class="showcase-flex" style="flex-direction: column; gap: 1rem;">
+                <app-textarea 
+                  label="Required Textarea" 
+                  [required]="true"
+                  placeholder="This field is required..."
+                ></app-textarea>
+                <app-textarea 
+                  label="Disabled Textarea" 
+                  [disabled]="true"
+                  placeholder="This textarea is disabled..."
+                ></app-textarea>
+                <app-textarea 
+                  label="Error Textarea" 
+                  errorText="This field has an error"
+                  placeholder="Textarea with error..."
+                ></app-textarea>
+                <app-textarea 
+                  label="With Helper Text" 
+                  helperText="This is helpful information about the field"
+                  placeholder="Textarea with helper text..."
+                ></app-textarea>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- Molecules Section -->
@@ -492,6 +634,18 @@ import { ProductListingTemplateComponent } from '../../templates/product-listing
             </div>
           </div>
         </div>
+
+        <div class="showcase-subsection">
+          <h3>Blog Filter</h3>
+          <div class="showcase-grid">
+            <div class="showcase-item">
+              <h4>Blog Filter Component</h4>
+              <app-blog-filter
+                (filterChange)="onBlogFilterChange($event)"
+              ></app-blog-filter>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- Organisms Section -->
@@ -567,6 +721,20 @@ import { ProductListingTemplateComponent } from '../../templates/product-listing
             ></app-footer>
           </div>
         </div>
+
+        <div class="showcase-subsection">
+          <h3>Blog List</h3>
+          <div class="showcase-item">
+            <app-blog-list
+              [blogPosts]="sampleBlogPosts"
+              [hasMorePosts]="true"
+              [viewMode]="'grid'"
+              (postClick)="onBlogPostClick($event)"
+              (viewModeChange)="onBlogViewModeChange($event)"
+              (loadMore)="onBlogLoadMore()"
+            ></app-blog-list>
+          </div>
+        </div>
       </section>
 
       <!-- Templates Section -->
@@ -623,6 +791,21 @@ import { ProductListingTemplateComponent } from '../../templates/product-listing
               (filterChange)="onFilterChange($event)"
               (sortChange)="onSortChange($event)"
             ></app-product-listing-template>
+          </div>
+        </div>
+
+        <div class="showcase-subsection">
+          <h3>Blog Layout Template</h3>
+          <div class="showcase-item">
+            <app-blog-layout
+              [blogPosts]="sampleBlogPosts"
+              [featuredPosts]="sampleBlogPosts.slice(0, 1)"
+              [hasMorePosts]="true"
+              (postClick)="onBlogPostClick($event)"
+              (filterChange)="onBlogFilterChange($event)"
+              (subscribe)="onBlogSubscribe()"
+              (tagClick)="onBlogTagClick($event)"
+            ></app-blog-layout>
           </div>
         </div>
       </section>
@@ -770,6 +953,8 @@ export class ComponentShowcasePageComponent {
   checkboxChecked = true;
   checkboxCheckedDisabled = true;
   radioValue = '2';
+  sampleBlogDate1 = new Date('2024-01-15');
+  sampleBlogDate2 = new Date('2024-01-12');
 
   // Sample data for components
   sampleProduct: ProductData = {
@@ -795,6 +980,33 @@ export class ComponentShowcasePageComponent {
     this.sampleProduct,
     { ...this.sampleProduct, id: '2', name: 'Product 2' },
     { ...this.sampleProduct, id: '3', name: 'Product 3' }
+  ];
+
+  sampleBlogPosts = [
+    {
+      id: 1,
+      title: 'Getting Started with Angular 20: A Complete Guide',
+      excerpt: 'Learn the fundamentals of Angular 20 and build your first application with modern development practices.',
+      content: 'Full content here...',
+      imageUrl: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=500',
+      category: 'Development',
+      author: 'John Doe',
+      date: new Date('2024-01-15'),
+      tags: ['Angular', 'TypeScript', 'Web Development'],
+      readTime: 8
+    },
+    {
+      id: 2,
+      title: 'Designing Beautiful User Interfaces with Tailwind CSS',
+      excerpt: 'Master the art of creating stunning UIs using Tailwind CSS utility classes and design principles.',
+      content: 'Full content here...',
+      imageUrl: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=500',
+      category: 'Design',
+      author: 'Jane Smith',
+      date: new Date('2024-01-12'),
+      tags: ['CSS', 'Design', 'UI/UX'],
+      readTime: 6
+    }
   ];
 
   sampleUser = {
@@ -961,6 +1173,34 @@ export class ComponentShowcasePageComponent {
 
   onFilterChange(filters: any): void {
     console.log('Filters changed:', filters);
+  }
+
+  onBlogFilterChange(filters: any): void {
+    console.log('Blog filters changed:', filters);
+  }
+
+  onBlogPostClick(post: any): void {
+    console.log('Blog post clicked:', post);
+  }
+
+  onBlogViewModeChange(mode: any): void {
+    console.log('Blog view mode changed:', mode);
+  }
+
+  onBlogLoadMore(): void {
+    console.log('Blog load more clicked');
+  }
+
+  onBlogSubscribe(): void {
+    console.log('Blog subscribe clicked');
+  }
+
+  onBlogTagClick(tag: string): void {
+    console.log('Blog tag clicked:', tag);
+  }
+
+  onSwitchToggle(checked: boolean): void {
+    console.log('Switch toggled:', checked);
   }
 
   onSortChange(sort: any): void {
