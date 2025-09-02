@@ -37,6 +37,8 @@ import { ProductCard, ProductData } from '../../organisms/product-card/product-c
 import { HeaderNavbarComponent } from '../../organisms/header-navbar/header-navbar';
 import { UserProfileComponent } from '../../organisms/user-profile/user-profile.component';
 import { BlogListComponent } from '../../organisms/blog-list/blog-list.component';
+import { StatsCardComponent } from '../../organisms/stats-card/stats-card';
+import { SettingsPanelComponent } from '../../molecules/settings-panel/settings-panel';
 
 // Templates
 import { DashboardLayoutComponent, SidebarItem } from '../../templates/dashboard-layout/dashboard-layout';
@@ -75,6 +77,7 @@ import { BlogLayoutComponent } from '../../templates/blog-layout/blog-layout.com
     CardTitleComponent,
     SearchBoxComponent,
     BlogFilterComponent,
+    SettingsPanelComponent,
     // Organisms
     FooterComponent,
     DataTableComponent,
@@ -82,6 +85,7 @@ import { BlogLayoutComponent } from '../../templates/blog-layout/blog-layout.com
     HeaderNavbarComponent,
     UserProfileComponent,
     BlogListComponent,
+    StatsCardComponent,
     // Templates
     DashboardLayoutComponent,
     ProductListingTemplateComponent,
@@ -635,18 +639,34 @@ import { BlogLayoutComponent } from '../../templates/blog-layout/blog-layout.com
           </div>
         </div>
 
-        <div class="showcase-subsection">
-          <h3>Blog Filter</h3>
-          <div class="showcase-grid">
-            <div class="showcase-item">
-              <h4>Blog Filter Component</h4>
-              <app-blog-filter
-                (filterChange)="onBlogFilterChange($event)"
-              ></app-blog-filter>
-            </div>
-          </div>
-        </div>
-      </section>
+                 <div class="showcase-subsection">
+           <h3>Blog Filter</h3>
+           <div class="showcase-grid">
+             <div class="showcase-item">
+               <h4>Blog Filter Component</h4>
+               <app-blog-filter
+                 (filterChange)="onBlogFilterChange($event)"
+               ></app-blog-filter>
+             </div>
+           </div>
+         </div>
+
+         <div class="showcase-subsection">
+           <h3>Settings Panel</h3>
+           <div class="showcase-grid">
+             <div class="showcase-item">
+               <h4>Settings Panel Component</h4>
+               <app-settings-panel
+                 [categories]="settingsCategories"
+                 [activeCategory]="'General'"
+                 (settingChange)="onSettingChange($event)"
+                 (save)="onSettingsSave()"
+                 (reset)="onSettingsReset()"
+               ></app-settings-panel>
+             </div>
+           </div>
+         </div>
+       </section>
 
       <!-- Organisms Section -->
       <section class="showcase-section">
@@ -737,20 +757,44 @@ import { BlogLayoutComponent } from '../../templates/blog-layout/blog-layout.com
           </div>
         </div>
 
-        <div class="showcase-subsection">
-          <h3>Blog List</h3>
-          <div class="showcase-item">
-            <app-blog-list
-              [blogPosts]="sampleBlogPosts"
-              [hasMorePosts]="true"
-              [viewMode]="'grid'"
-              (postClick)="onBlogPostClick($event)"
-              (viewModeChange)="onBlogViewModeChange($event)"
-              (loadMore)="onBlogLoadMore()"
-            ></app-blog-list>
-          </div>
-        </div>
-      </section>
+                 <div class="showcase-subsection">
+           <h3>Blog List</h3>
+           <div class="showcase-item">
+             <app-blog-list
+               [blogPosts]="sampleBlogPosts"
+               [hasMorePosts]="true"
+               [viewMode]="'grid'"
+               (postClick)="onBlogPostClick($event)"
+               (viewModeChange)="onBlogViewModeChange($event)"
+               (loadMore)="onBlogLoadMore()"
+             ></app-blog-list>
+           </div>
+         </div>
+
+         <div class="showcase-subsection">
+           <h3>Stats Card</h3>
+           <div class="showcase-grid">
+             <div class="showcase-item">
+               <h4>Revenue Stats</h4>
+               <app-stats-card
+                 [data]="revenueStats"
+               ></app-stats-card>
+             </div>
+             <div class="showcase-item">
+               <h4>User Growth</h4>
+               <app-stats-card
+                 [data]="userStats"
+               ></app-stats-card>
+             </div>
+             <div class="showcase-item">
+               <h4>System Status</h4>
+               <app-stats-card
+                 [data]="systemStats"
+               ></app-stats-card>
+             </div>
+           </div>
+         </div>
+       </section>
 
       <!-- Templates Section -->
       <section class="showcase-section">
@@ -822,6 +866,49 @@ import { BlogLayoutComponent } from '../../templates/blog-layout/blog-layout.com
               (subscribe)="onBlogSubscribe()"
               (tagClick)="onBlogTagClick($event)"
             ></app-blog-layout>
+          </div>
+        </div>
+
+        <div class="showcase-subsection">
+          <h3>Dashboard Page</h3>
+          <div class="showcase-item">
+            <p class="mb-4 text-gray-600">This is a comprehensive dashboard page with various widgets, charts, and dashboard elements.</p>
+            <div class="dashboard-preview">
+              <div class="preview-header">
+                <h4>Dashboard Overview</h4>
+                <p>Navigate to <code>/dashboard</code> to see the full dashboard</p>
+              </div>
+              <div class="preview-stats">
+                <div class="preview-stat">
+                  <div class="stat-icon">📊</div>
+                  <div class="stat-info">
+                    <h5>Stats Cards</h5>
+                    <p>Revenue, Users, Orders, Uptime</p>
+                  </div>
+                </div>
+                <div class="preview-stat">
+                  <div class="stat-icon">👥</div>
+                  <div class="stat-info">
+                    <h5>Recent Activity</h5>
+                    <p>Team member activities</p>
+                  </div>
+                </div>
+                <div class="preview-stat">
+                  <div class="stat-icon">⚡</div>
+                  <div class="stat-info">
+                    <h5>Quick Actions</h5>
+                    <p>Common tasks and shortcuts</p>
+                  </div>
+                </div>
+                <div class="preview-stat">
+                  <div class="stat-icon">📋</div>
+                  <div class="stat-info">
+                    <h5>Projects Table</h5>
+                    <p>Project status and progress</p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -956,11 +1043,90 @@ import { BlogLayoutComponent } from '../../templates/blog-layout/blog-layout.com
         gap: 0.5rem;
       }
 
-      .showcase-item {
-        padding: 1rem;
-      }
-    }
-  `]
+             .showcase-item {
+         padding: 1rem;
+       }
+     }
+
+     /* Dashboard Preview Styles */
+     .dashboard-preview {
+       background: #f8fafc;
+       border-radius: 0.5rem;
+       padding: 1.5rem;
+       border: 1px solid #e5e7eb;
+     }
+
+     .preview-header {
+       text-align: center;
+       margin-bottom: 1.5rem;
+     }
+
+     .preview-header h4 {
+       margin: 0 0 0.5rem 0;
+       color: #1f2937;
+       font-size: 1.25rem;
+     }
+
+     .preview-header p {
+       margin: 0;
+       color: #6b7280;
+       font-size: 0.875rem;
+     }
+
+     .preview-header code {
+       background: #e5e7eb;
+       padding: 0.25rem 0.5rem;
+       border-radius: 0.25rem;
+       font-family: monospace;
+       color: #374151;
+     }
+
+     .preview-stats {
+       display: grid;
+       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+       gap: 1rem;
+     }
+
+     .preview-stat {
+       display: flex;
+       align-items: center;
+       gap: 1rem;
+       padding: 1rem;
+       background: white;
+       border-radius: 0.5rem;
+       border: 1px solid #e5e7eb;
+       transition: transform 0.2s ease, box-shadow 0.2s ease;
+     }
+
+     .preview-stat:hover {
+       transform: translateY(-2px);
+       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+     }
+
+     .stat-icon {
+       font-size: 2rem;
+       width: 60px;
+       height: 60px;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       background: #f3f4f6;
+       border-radius: 0.5rem;
+     }
+
+     .stat-info h5 {
+       margin: 0 0 0.25rem 0;
+       color: #1f2937;
+       font-size: 1rem;
+       font-weight: 600;
+     }
+
+     .stat-info p {
+       margin: 0;
+       color: #6b7280;
+       font-size: 0.875rem;
+     }
+   `]
 })
 export class ComponentShowcasePageComponent {
   currentPage = 1;
@@ -1274,5 +1440,127 @@ export class ComponentShowcasePageComponent {
 
   onSortChange(sort: any): void {
     console.log('Sort changed:', sort);
+  }
+
+  // Settings Panel data
+  settingsCategories = [
+    {
+      name: 'General',
+      icon: 'settings',
+      settings: [
+        {
+          id: 'notifications',
+          type: 'toggle' as const,
+          label: 'Enable Notifications',
+          description: 'Receive push notifications for important updates',
+          value: true,
+          placeholder: '',
+          required: false,
+          disabled: false
+        },
+        {
+          id: 'theme',
+          type: 'select' as const,
+          label: 'Theme',
+          description: 'Choose your preferred color scheme',
+          value: 'light',
+          options: [
+            { label: 'Light', value: 'light' },
+            { label: 'Dark', value: 'dark' },
+            { label: 'Auto', value: 'auto' }
+          ],
+          placeholder: '',
+          required: false,
+          disabled: false
+        },
+        {
+          id: 'language',
+          type: 'radio' as const,
+          label: 'Language',
+          description: 'Select your preferred language',
+          value: 'en',
+          options: [
+            { label: 'English', value: 'en' },
+            { label: 'Spanish', value: 'es' },
+            { label: 'French', value: 'fr' }
+          ],
+          placeholder: '',
+          required: false,
+          disabled: false
+        }
+      ]
+    },
+    {
+      name: 'Privacy',
+      icon: 'shield',
+      settings: [
+        {
+          id: 'dataCollection',
+          type: 'toggle' as const,
+          label: 'Data Collection',
+          description: 'Allow us to collect usage data for improvements',
+          value: false,
+          placeholder: '',
+          required: false,
+          disabled: false
+        },
+        {
+          id: 'analytics',
+          type: 'checkbox' as const,
+          label: 'Analytics',
+          description: 'Select which analytics to enable',
+          value: ['performance', 'errors'],
+          options: [
+            { label: 'Performance', value: 'performance' },
+            { label: 'Errors', value: 'errors' },
+            { label: 'User Behavior', value: 'behavior' }
+          ],
+          placeholder: '',
+          required: false,
+          disabled: false
+        }
+      ]
+    }
+  ];
+
+  // Stats Card data
+  revenueStats = {
+    title: 'Total Revenue',
+    value: '$24,780',
+    change: { value: 12.5, isPositive: true, period: 'vs last month' },
+    icon: 'dollar-sign',
+    color: 'success' as const,
+    trend: 'up' as const
+  };
+
+  userStats = {
+    title: 'Active Users',
+    value: '1,847',
+    change: { value: 8.2, isPositive: true, period: 'vs last month' },
+    icon: 'users',
+    color: 'primary' as const,
+    trend: 'up' as const
+  };
+
+  systemStats = {
+    title: 'System Uptime',
+    value: '98.2%',
+    change: { value: 0.3, isPositive: true, period: 'vs last month' },
+    icon: 'activity',
+    color: 'info' as const,
+    trend: 'stable' as const
+  };
+
+  // Settings Panel event handlers
+  onSettingChange(event: { id: string; value: any }): void {
+    console.log('Setting changed:', event);
+  }
+
+  onSettingsSave(): void {
+    console.log('Settings saved');
+  }
+
+  onSettingsReset(): void {
+    console.log('Settings reset to defaults');
   }
 }
