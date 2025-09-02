@@ -912,6 +912,264 @@ import { BlogLayoutComponent } from '../../templates/blog-layout/blog-layout.com
           </div>
         </div>
       </section>
+
+      <!-- Comprehensive Component Showcase -->
+      <section class="showcase-section">
+        <h2>Complete Component Library</h2>
+        <p>Explore all available components in our atomic design system</p>
+        
+        <!-- Login Form Components -->
+        <div class="showcase-subsection">
+          <h3>Login Form Components</h3>
+          <p>Components commonly used in authentication forms</p>
+          
+          <div class="showcase-grid">
+            <div class="showcase-item">
+              <h4>Form Fields</h4>
+              <div class="showcase-flex">
+                <app-form-field>
+                  <app-label text="Email Address" [required]="true"></app-label>
+                  <app-input placeholder="Enter your email" type="email"></app-input>
+                </app-form-field>
+              </div>
+            </div>
+            
+            <div class="showcase-item">
+              <h4>Password Field</h4>
+              <div class="showcase-flex">
+                <app-form-field>
+                  <app-label text="Password" [required]="true"></app-label>
+                  <app-input placeholder="Enter password" type="password"></app-input>
+                </app-form-field>
+              </div>
+            </div>
+            
+            <div class="showcase-item">
+              <h4>Remember Me</h4>
+              <div class="showcase-flex">
+                <app-checkbox label="Remember me"></app-checkbox>
+              </div>
+            </div>
+            
+            <div class="showcase-item">
+              <h4>Login Button</h4>
+              <div class="showcase-flex">
+                <app-button label="Sign In" variant="primary" size="lg"></app-button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Components -->
+        <div class="showcase-subsection">
+          <h3>Interactive Components</h3>
+          <p>Components with user interactions and state management</p>
+          
+          <div class="showcase-grid">
+            <div class="showcase-item">
+              <h4>Switches & Toggles</h4>
+              <div class="showcase-flex">
+                <app-switch label="Notifications"></app-switch>
+                <app-switch label="Dark Mode"></app-switch>
+              </div>
+            </div>
+            
+            <div class="showcase-item">
+              <h4>Radio Buttons</h4>
+              <div class="showcase-flex">
+                <app-radio label="Option 1"></app-radio>
+                <app-radio label="Option 2"></app-radio>
+                <app-radio label="Option 3"></app-radio>
+              </div>
+            </div>
+            
+            <div class="showcase-item">
+              <h4>Textarea</h4>
+              <div class="showcase-flex">
+                <app-textarea placeholder="Enter your message"></app-textarea>
+              </div>
+            </div>
+            
+            <div class="showcase-item">
+              <h4>Search Box</h4>
+              <div class="showcase-flex">
+                <app-search-box placeholder="Search components..."></app-search-box>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Layout Components -->
+        <div class="showcase-subsection">
+          <h3>Layout Components</h3>
+          <p>Components for structuring and organizing content</p>
+          
+          <div class="showcase-grid">
+            <div class="showcase-item">
+              <h4>Dividers</h4>
+              <div class="showcase-flex">
+                <app-divider></app-divider>
+                <app-divider variant="primary"></app-divider>
+                <app-divider variant="success"></app-divider>
+              </div>
+            </div>
+            
+            <div class="showcase-item">
+              <h4>Progress Bars</h4>
+              <div class="showcase-flex">
+                <app-progress-bar [progress]="25" [showLabel]="true"></app-progress-bar>
+                <app-progress-bar [progress]="50" [showLabel]="true"></app-progress-bar>
+                <app-progress-bar [progress]="75" [showLabel]="true"></app-progress-bar>
+              </div>
+            </div>
+            
+            <div class="showcase-item">
+              <h4>Cards</h4>
+              <div class="showcase-flex">
+                <app-card>
+                  <app-card-title title="Sample Card" subtitle="This is a sample card"></app-card-title>
+                  <p>Card content goes here</p>
+                </app-card>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Components -->
+        <div class="showcase-subsection">
+          <h3>Navigation Components</h3>
+          <p>Components for site navigation and user guidance</p>
+          
+          <div class="showcase-grid">
+            <div class="showcase-item">
+              <h4>Breadcrumbs</h4>
+              <div class="showcase-flex">
+                <app-breadcrumb [items]="breadcrumbItems"></app-breadcrumb>
+              </div>
+            </div>
+            
+            <div class="showcase-item">
+              <h4>Pagination</h4>
+              <div class="showcase-flex">
+                <app-pagination [currentPage]="1" [totalPages]="10"></app-pagination>
+              </div>
+            </div>
+            
+            <div class="showcase-item">
+              <h4>Tags</h4>
+              <div class="showcase-flex">
+                <app-tag text="Design" variant="primary"></app-tag>
+                <app-tag text="Development" variant="success"></app-tag>
+                <app-tag text="UI/UX" variant="warning"></app-tag>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feedback Components -->
+        <div class="showcase-subsection">
+          <h3>Feedback Components</h3>
+          <p>Components for user feedback and system status</p>
+          
+          <div class="showcase-grid">
+            <div class="showcase-item">
+              <h4>Alerts</h4>
+              <div class="showcase-flex">
+                <app-alert message="This is an info message" type="info"></app-alert>
+                <app-alert message="Operation completed successfully" type="success"></app-alert>
+                <app-alert message="Please check your input" type="warning"></app-alert>
+                <app-alert message="An error occurred" type="error"></app-alert>
+              </div>
+            </div>
+            
+            <div class="showcase-item">
+              <h4>Toast Notifications</h4>
+              <div class="showcase-flex">
+                <app-toast message="Success message" type="success" [isVisible]="true"></app-toast>
+              </div>
+            </div>
+            
+            <div class="showcase-item">
+              <h4>Modal</h4>
+              <div class="showcase-flex">
+                <app-button label="Open Modal" variant="secondary" (pressed)="openSampleModal()"></app-button>
+                <app-modal [isOpen]="showSampleModal" (close)="closeSampleModal()" title="Sample Modal">
+                  <p>This is a sample modal content. You can put any content here.</p>
+                  <div class="modal-actions">
+                    <app-button label="Cancel" variant="secondary" (pressed)="closeSampleModal()"></app-button>
+                    <app-button label="Confirm" variant="primary" (pressed)="closeSampleModal()"></app-button>
+                  </div>
+                </app-modal>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Component Overview -->
+        <div class="showcase-subsection">
+          <h3>Component Overview</h3>
+          <p>Our atomic design system includes the following categories:</p>
+          
+          <div class="showcase-grid">
+            <div class="showcase-item">
+              <h4>Atoms</h4>
+              <ul>
+                <li>Buttons - Various variants and sizes</li>
+                <li>Inputs - Text, email, password types</li>
+                <li>Labels - With required indicators</li>
+                <li>Icons - Multiple sizes and names</li>
+                <li>Checkboxes - Toggle states</li>
+                <li>Switches - On/off toggles</li>
+                <li>Radio buttons - Single selection</li>
+                <li>Textarea - Multi-line input</li>
+                <li>Badges - Status indicators</li>
+                <li>Avatars - User profile images</li>
+                <li>Cards - Content containers</li>
+                <li>Dividers - Visual separators</li>
+                <li>Progress bars - Status indicators</li>
+              </ul>
+            </div>
+            
+            <div class="showcase-item">
+              <h4>Molecules</h4>
+              <ul>
+                <li>Form fields - Label + input combinations</li>
+                <li>Search boxes - Search functionality</li>
+                <li>Alerts - User notifications</li>
+                <li>Toast - Temporary messages</li>
+                <li>Modal - Overlay dialogs</li>
+                <li>Breadcrumbs - Navigation paths</li>
+                <li>Pagination - Page navigation</li>
+                <li>Card titles - Card headers</li>
+                <li>Settings panels - Configuration UI</li>
+              </ul>
+            </div>
+            
+            <div class="showcase-item">
+              <h4>Organisms</h4>
+              <ul>
+                <li>Product cards - Product displays</li>
+                <li>User profiles - User information</li>
+                <li>Header navigation - Site navigation</li>
+                <li>Footer - Site footer</li>
+                <li>Data tables - Tabular data</li>
+                <li>Stats cards - Metric displays</li>
+                <li>Blog lists - Blog post collections</li>
+              </ul>
+            </div>
+            
+            <div class="showcase-item">
+              <h4>Templates</h4>
+              <ul>
+                <li>Dashboard layout - Admin interface</li>
+                <li>Product listing - Product pages</li>
+                <li>Blog layout - Blog pages</li>
+                <li>User dashboard - User interface</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   `,
   styles: [`
@@ -1562,5 +1820,34 @@ export class ComponentShowcasePageComponent {
 
   onSettingsReset(): void {
     console.log('Settings reset to defaults');
+  }
+
+  // Additional properties for comprehensive showcase
+  showSampleModal = false;
+  sampleTableColumns = [
+    { key: 'name', label: 'Name' },
+    { key: 'email', label: 'Email' },
+    { key: 'role', label: 'Role' }
+  ];
+  sampleTableRows = [
+    { name: 'John Doe', email: 'john@example.com', role: 'Admin' },
+    { name: 'Jane Smith', email: 'jane@example.com', role: 'User' }
+  ];
+  sampleBlogPost = {
+    id: 1,
+    title: 'Sample Blog Post',
+    excerpt: 'This is a sample blog post for demonstration',
+    author: 'John Doe',
+    date: '2024-01-15',
+    tags: ['Design', 'Development']
+  };
+
+  // Additional methods for comprehensive showcase
+  openSampleModal(): void {
+    this.showSampleModal = true;
+  }
+
+  closeSampleModal(): void {
+    this.showSampleModal = false;
   }
 }

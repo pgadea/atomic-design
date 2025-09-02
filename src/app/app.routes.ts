@@ -4,11 +4,16 @@ import { HomePageComponent } from './pages/home-page/home-page';
 import { ComponentShowcasePageComponent } from './pages/component-showcase-page/component-showcase-page';
 import { BlogPageComponent } from './pages/blog-page/blog-page';
 import { DashboardPageComponent } from './pages/dashboard-page/dashboard-page';
+import { LoginPageComponent } from './pages/login-page/login-page';
 
 export const routes: Routes = [
   {
     path: '',
     component: HomePageComponent
+  },
+  {
+    path: 'login',
+    component: LoginPageComponent
   },
   {
     path: 'products',
