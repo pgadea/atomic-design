@@ -1,0 +1,15 @@
+{
+  "extends": "../tsconfig.app.json",
+  "include": [
+    "../src/**/*.ts",
+    "../src/**/*.tsx",
+    "../src/**/*.mdx",
+    "../src/**/*.stories.ts",
+    "../src/**/*.stories.tsx",
+    "../src/**/*.stories.mdx"
+  ],
+  "exclude": [
+    "../src/test.ts",
+    "../src/**/*.spec.ts"
+  ]
+}
