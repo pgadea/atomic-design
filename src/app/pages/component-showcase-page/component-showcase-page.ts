@@ -39,7 +39,7 @@ import { HeaderNavbarComponent } from '../../organisms/header-navbar/header-navb
 import { UserProfileComponent } from '../../organisms/user-profile/user-profile.component';
 import { BlogListComponent } from '../../organisms/blog-list/blog-list.component';
 import { StatsCardComponent } from '../../organisms/stats-card/stats-card';
-import { SettingsPanelComponent } from '../../molecules/settings-panel/settings-panel';
+import { SettingsPanelComponent } from '../../molecules/settings-panel/settings-panel.component';
 
 // Templates
 import { DashboardLayoutComponent, SidebarItem } from '../../templates/dashboard-layout/dashboard-layout';

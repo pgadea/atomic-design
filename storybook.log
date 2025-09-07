@@ -1,0 +1,27 @@
+npm error code ERESOLVE
+npm error ERESOLVE could not resolve
+npm error
+npm error While resolving: @storybook/angular@8.6.14
+npm error Found: @angular-devkit/build-angular@20.2.2
+npm error node_modules/@angular-devkit/build-angular
+npm error   dev @angular-devkit/build-angular@"^20.2.2" from the root project
+npm error
+npm error Could not resolve dependency:
+npm error peer @angular-devkit/build-angular@">=15.0.0 < 20.0.0" from @storybook/angular@8.6.14
+npm error node_modules/@storybook/angular
+npm error   dev @storybook/angular@"^8.6.14" from the root project
+npm error
+npm error Conflicting peer dependency: @angular-devkit/build-angular@19.2.15
+npm error node_modules/@angular-devkit/build-angular
+npm error   peer @angular-devkit/build-angular@">=15.0.0 < 20.0.0" from @storybook/angular@8.6.14
+npm error   node_modules/@storybook/angular
+npm error     dev @storybook/angular@"^8.6.14" from the root project
+npm error
+npm error Fix the upstream dependency conflict, or retry
+npm error this command with --force or --legacy-peer-deps
+npm error to accept an incorrect (and potentially broken) dependency resolution.
+npm error
+npm error
+npm error For a full report see:
+npm error C:\Users\Epl\AppData\Local\npm-cache\_logs\2025-09-07T09_47_33_476Z-eresolve-report.txt
+npm error A complete log of this run can be found in: C:\Users\Epl\AppData\Local\npm-cache\_logs\2025-09-07T09_47_33_476Z-debug-0.log

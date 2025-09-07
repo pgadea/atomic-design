@@ -1,0 +1,88 @@
+🔎 checking possible migrations..
+
+🔎 found a 'visual-tests-addon' migration:
+╭ Automigration detected ────────────────────────────────────────────────────────────────╮
+│                                                                                        │
+│   New to Storybook 8: Storybook's Visual Tests addon helps you catch unintentional     │
+│   changes/bugs in your stories. The addon is powered by Chromatic, a cloud-based       │
+│   testing tool developed by Storybook's core team.                                     │
+│                                                                                        │
+│   Learn more: https://storybook.js.org/docs/writing-tests/visual-testing               │
+│                                                                                        │
+│   Install Visual Tests addon in your project?                                          │
+│                                                                                        │
+╰────────────────────────────────────────────────────────────────────────────────────────╯
+? Do you want to run the 'visual-tests-addon' migration on your project? » (Y/n)√ Do you want to run the 'visual-tests-addon' migration on your project? ... yes
+
+An error occurred while installing dependencies:
+NPM error ERESOLVE - Dependency resolution error.
+
+Please check the logfile generated at ./storybook.log for troubleshooting and try again.
+❌ error when running visual-tests-addon migration
+HandledError: Error: NPM error ERESOLVE - Dependency resolution error.
+
+Please check the logfile generated at ./storybook.log for troubleshooting and try again.
+    at er.addDependencies (C:\Users\Epl\AppData\Local\npm-cache\_npx\b5263ddf27476ba2\node_modules\@storybook\core\dist\common\index.cjs:19090:72)
+    at async Object.run (C:\Users\Epl\AppData\Local\npm-cache\_npx\b5263ddf27476ba2\node_modules\@storybook\cli\dist\bin\index.cjs:543:141)
+    ... 3 lines matching cause stack trace ...
+    at async Command.<anonymous> (C:\Users\Epl\AppData\Local\npm-cache\_npx\b5263ddf27476ba2\node_modules\@storybook\cli\dist\bin\index.cjs:665:2892) {
+  handled: true,
+  cause: Error: NPM error ERESOLVE - Dependency resolution error.
+  
+  Please check the logfile generated at ./storybook.log for troubleshooting and try again.
+      at er.runAddDeps (C:\Users\Epl\AppData\Local\npm-cache\_npx\b5263ddf27476ba2\node_modules\@storybook\core\dist\common\index.cjs:19621:24)
+      at async er.addDependencies (C:\Users\Epl\AppData\Local\npm-cache\_npx\b5263ddf27476ba2\node_modules\@storybook\core\dist\common\index.cjs:19087:9)
+      at async Object.run (C:\Users\Epl\AppData\Local\npm-cache\_npx\b5263ddf27476ba2\node_modules\@storybook\cli\dist\bin\index.cjs:543:141)
+      at async runFixes (C:\Users\Epl\AppData\Local\npm-cache\_npx\b5263ddf27476ba2\node_modules\@storybook\cli\dist\bin\index.cjs:597:1801)
+      at async automigrate (C:\Users\Epl\AppData\Local\npm-cache\_npx\b5263ddf27476ba2\node_modules\@storybook\cli\dist\bin\index.cjs:595:1807)
+      at async doAutomigrate (C:\Users\Epl\AppData\Local\npm-cache\_npx\b5263ddf27476ba2\node_modules\@storybook\cli\dist\bin\index.cjs:595:453)
+      at async Command.<anonymous> (C:\Users\Epl\AppData\Local\npm-cache\_npx\b5263ddf27476ba2\node_modules\@storybook\cli\dist\bin\index.cjs:665:2892)
+}
+
+
+🔎 found a 'autodocs-tags' migration:
+╭ Automigration detected ────────────────────────────────────────────────────────────────╮
+│                                                                                        │
+│   The docs.autodocs setting in .storybook\main.ts is deprecated.                       │
+│                                                                                        │
+│   Learn more: https://github.com/storybookjs/storybook/blob/next/MIGRATION.md#mainjs   │
+│   -docsautodocs-is-deprecated                                                          │
+│                                                                                        │
+│   Remove docs.autodocs?                                                                │
+│                                                                                        │
+╰────────────────────────────────────────────────────────────────────────────────────────╯
+? Do you want to run the 'autodocs-tags' migration on your project? » (Y/n)√ Do you want to run the 'autodocs-tags' migration on your project? ... yes
+✅ Removing "docs.autodocs" from .storybook\main.ts
+✅ ran autodocs-tags migration
+
+╭ Migration check ran with failures ─────────────────────────────────────────────────────╮
+│                                                                                        │
+│   Successful migrations:                                                               │
+│                                                                                        │
+│   autodocs-tags                                                                        │
+│                                                                                        │
+│   Failed migrations:                                                                   │
+│                                                                                        │
+│   visual-tests-addon:                                                                  │
+│   Error: NPM error ERESOLVE - Dependency resolution error.                             │
+│                                                                                        │
+│   Please check the logfile generated at ./storybook.log for troubleshooting and try    │
+│   again.                                                                               │
+│                                                                                        │
+│   You can find the full logs in                                                        │
+│   C:\Users\Epl\Desktop\atomic\atomic-lap\migration-storybook.log                       │
+│                                                                                        │
+│   ─────────────────────────────────────────────────                                    │
+│                                                                                        │
+│   If you'd like to run the migrations again, you can do so by running 'npx storybook   │
+│   automigrate'                                                                         │
+│                                                                                        │
+│   The automigrations try to migrate common patterns in your project, but might not     │
+│   contain everything needed to migrate to the latest version of Storybook.             │
+│                                                                                        │
+│   Please check the changelog and migration guide for manual migrations and more        │
+│   information: https://storybook.js.org/docs/migration-guide                           │
+│   And reach out on Discord if you need help: https://discord.gg/storybook              │
+│                                                                                        │
+╰────────────────────────────────────────────────────────────────────────────────────────╯
+

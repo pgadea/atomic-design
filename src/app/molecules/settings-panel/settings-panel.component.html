@@ -1,0 +1,145 @@
+<div class="settings-panel">
+  <div class="settings-header">
+    <h2 class="settings-title">
+      <app-icon name="settings" size="md"></app-icon>
+      Settings
+    </h2>
+    <p class="settings-subtitle">Configure your application preferences</p>
+  </div>
+
+  <div class="settings-content">
+    <div class="settings-categories">
+      <div 
+        class="category-item" 
+        *ngFor="let category of categories; trackBy: trackByCategory"
+        [class.active]="activeCategory === category.name"
+        (click)="setActiveCategory(category.name)"
+      >
+        <app-icon [name]="category.icon" size="sm"></app-icon>
+        <span>{{ category.name }}</span>
+      </div>
+    </div>
+
+    <div class="settings-form">
+      <div 
+        class="category-section" 
+        *ngFor="let category of categories; trackBy: trackByCategory"
+        [class.active]="activeCategory === category.name"
+      >
+        <h3 class="category-title">
+          <app-icon [name]="category.icon" size="md"></app-icon>
+          {{ category.name }}
+        </h3>
+        
+        <div class="settings-list">
+          <div 
+            class="setting-item" 
+            *ngFor="let setting of category.settings; trackBy: trackBySetting"
+          >
+            <div class="setting-info">
+              <app-label 
+                [text]="setting.label" 
+                [required]="setting.required || false">
+              </app-label>
+              <p class="setting-description" *ngIf="setting.description">
+                {{ setting.description }}
+              </p>
+            </div>
+
+            <div class="setting-control">
+              <!-- Toggle Switch -->
+              <app-switch 
+                *ngIf="setting.type === 'toggle'"
+                [label]="setting.label"
+                [checked]="setting.value"
+                [disabled]="setting.disabled || false"
+                (toggle)="onSettingChange(setting.id, $event)">
+              </app-switch>
+
+              <!-- Text Input -->
+              <app-input 
+                *ngIf="setting.type === 'input'"
+                [placeholder]="setting.placeholder"
+                [value]="setting.value"
+                [disabled]="setting.disabled || false"
+                (valueChange)="onSettingChange(setting.id, $event)">
+              </app-input>
+
+              <!-- Select Dropdown -->
+              <select 
+                *ngIf="setting.type === 'select'"
+                [value]="setting.value"
+                [disabled]="setting.disabled || false"
+                (change)="onSelectChange($event, setting.id)"
+                class="setting-select"
+              >
+                <option 
+                  *ngFor="let option of setting.options" 
+                  [value]="option.value"
+                >
+                  {{ option.label }}
+                </option>
+              </select>
+
+              <!-- Radio Buttons -->
+              <div 
+                *ngIf="setting.type === 'radio'"
+                class="radio-group"
+              >
+                <label 
+                  *ngFor="let option of setting.options"
+                  class="radio-option"
+                >
+                  <input 
+                    type="radio" 
+                    [name]="setting.id"
+                    [value]="option.value"
+                    [checked]="setting.value === option.value"
+                    [disabled]="setting.disabled"
+                    (change)="onSettingChange(setting.id, option.value)"
+                  >
+                  <span>{{ option.label }}</span>
+                </label>
+              </div>
+
+              <!-- Checkbox -->
+              <div 
+                *ngIf="setting.type === 'checkbox'"
+                class="checkbox-group"
+              >
+                <label 
+                  *ngFor="let option of setting.options"
+                  class="checkbox-option"
+                >
+                  <input 
+                    type="checkbox" 
+                    [value]="option.value"
+                    [checked]="setting.value.includes(option.value)"
+                    [disabled]="setting.disabled"
+                    (change)="onCheckboxChange(setting.id, option.value, $event)"
+                  >
+                  <span>{{ option.label }}</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="settings-actions">
+    <app-button 
+      label="Reset to Defaults" 
+      variant="secondary" 
+      size="sm"
+      (pressed)="onReset()">
+    </app-button>
+    <app-button 
+      label="Save Changes" 
+      variant="primary" 
+      size="sm"
+      (pressed)="onSave()">
+    </app-button>
+  </div>
+</div>
