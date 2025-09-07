@@ -15,13 +15,12 @@ import { FormsModule } from '@angular/forms';
       <textarea
         [placeholder]="placeholder"
         [rows]="rows"
-        [disabled]="disabled"
         [(ngModel)]="value"
         (ngModelChange)="onValueChange($event)"
         (blur)="onBlur()"
         (focus)="onFocus()"
-        class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 disabled:bg-gray-50 disabled:text-gray-500 disabled:cursor-not-allowed"
         [class]="getTextareaClasses()"
+        [attr.disabled]="disabled ? '' : null"
       ></textarea>
       <p *ngIf="errorText" class="mt-1 text-sm text-red-600">{{ errorText }}</p>
       <p *ngIf="helperText" class="mt-1 text-sm text-gray-500">{{ helperText }}</p>
