@@ -220,3 +220,4 @@ describe('DividerComponent', () => {
     expect(textElement).toBeFalsy();
   });
 });
+

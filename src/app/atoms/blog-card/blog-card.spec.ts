@@ -246,3 +246,4 @@ describe('BlogCardComponent', () => {
     expect(dateElement.nativeElement.className).toContain('ml-auto');
   });
 });
+

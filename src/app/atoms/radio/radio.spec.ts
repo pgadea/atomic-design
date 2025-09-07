@@ -393,3 +393,4 @@ describe('RadioComponent', () => {
     expect(iconElement.nativeElement.getAttribute('viewBox')).toBe('0 0 20 20');
   });
 });
+
