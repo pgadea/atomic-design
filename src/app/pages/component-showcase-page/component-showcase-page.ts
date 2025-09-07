@@ -112,6 +112,7 @@ import { BlogLayoutComponent } from '../../templates/blog-layout/blog-layout.com
           <a routerLink="/products" class="nav-button products">Product Listing Page</a>
           <a routerLink="/catalog" class="nav-button catalog">Product Catalog</a>
           <a routerLink="/cart" class="nav-button cart">Shopping Cart</a>
+          <a routerLink="/analytics" class="nav-button analytics">Analytics Dashboard</a>
           <a routerLink="/blog" class="nav-button blog">Blog Page</a>
           <a routerLink="/dashboard" class="nav-button dashboard">Dashboard</a>
           <a routerLink="/profile" class="nav-button profile">Profile & Settings</a>
@@ -941,48 +942,91 @@ import { BlogLayoutComponent } from '../../templates/blog-layout/blog-layout.com
           </div>
         </div>
 
-        <div class="showcase-subsection">
-          <h3>Shopping Cart & Checkout</h3>
-          <div class="showcase-item">
-            <p class="mb-4 text-gray-600">A complete e-commerce shopping cart with multi-step checkout process.</p>
-            <div class="cart-preview">
-              <div class="preview-header">
-                <h4>Shopping Cart Features</h4>
-                <p>Navigate to <code>/cart</code> to see the full shopping cart</p>
-              </div>
-              <div class="preview-features">
-                <div class="preview-feature">
-                  <div class="feature-icon">🛒</div>
-                  <div class="feature-info">
-                    <h5>Cart Management</h5>
-                    <p>Add, remove, update quantities</p>
-                  </div>
-                </div>
-                <div class="preview-feature">
-                  <div class="feature-icon">🚚</div>
-                  <div class="feature-info">
-                    <h5>Shipping Address</h5>
-                    <p>Multi-step checkout process</p>
-                  </div>
-                </div>
-                <div class="preview-feature">
-                  <div class="feature-icon">💳</div>
-                  <div class="feature-info">
-                    <h5>Payment Methods</h5>
-                    <p>Credit card, PayPal, Apple Pay</p>
-                  </div>
-                </div>
-                <div class="preview-feature">
-                  <div class="feature-icon">🎫</div>
-                  <div class="feature-info">
-                    <h5>Promo Codes</h5>
-                    <p>Discount and savings tracking</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+                 <div class="showcase-subsection">
+           <h3>Shopping Cart & Checkout</h3>
+           <div class="showcase-item">
+             <p class="mb-4 text-gray-600">A complete e-commerce shopping cart with multi-step checkout process.</p>
+             <div class="cart-preview">
+               <div class="preview-header">
+                 <h4>Shopping Cart Features</h4>
+                 <p>Navigate to <code>/cart</code> to see the full shopping cart</p>
+               </div>
+               <div class="preview-features">
+                 <div class="preview-feature">
+                   <div class="feature-icon">🛒</div>
+                   <div class="feature-info">
+                     <h5>Cart Management</h5>
+                     <p>Add, remove, update quantities</p>
+                   </div>
+                 </div>
+                 <div class="preview-feature">
+                   <div class="feature-icon">🚚</div>
+                   <div class="feature-info">
+                     <h5>Shipping Address</h5>
+                     <p>Multi-step checkout process</p>
+                   </div>
+                 </div>
+                 <div class="preview-feature">
+                   <div class="feature-icon">💳</div>
+                   <div class="feature-info">
+                     <h5>Payment Methods</h5>
+                     <p>Credit card, PayPal, Apple Pay</p>
+                   </div>
+                 </div>
+                 <div class="preview-feature">
+                   <div class="feature-icon">🎫</div>
+                   <div class="feature-info">
+                     <h5>Promo Codes</h5>
+                     <p>Discount and savings tracking</p>
+                   </div>
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+
+         <div class="showcase-subsection">
+           <h3>Analytics & Reports Dashboard</h3>
+           <div class="showcase-item">
+             <p class="mb-4 text-gray-600">A comprehensive analytics dashboard with interactive charts, KPIs, and data visualization.</p>
+             <div class="analytics-preview">
+               <div class="preview-header">
+                 <h4>Analytics Dashboard Features</h4>
+                 <p>Navigate to <code>/analytics</code> to see the full analytics dashboard</p>
+               </div>
+               <div class="preview-features">
+                 <div class="preview-feature">
+                   <div class="feature-icon">📊</div>
+                   <div class="feature-info">
+                     <h5>Interactive Charts</h5>
+                     <p>Revenue trends, user growth, performance metrics</p>
+                   </div>
+                 </div>
+                 <div class="preview-feature">
+                   <div class="feature-icon">🎯</div>
+                   <div class="feature-info">
+                     <h5>KPI Cards</h5>
+                     <p>Key performance indicators with trend analysis</p>
+                   </div>
+                 </div>
+                 <div class="preview-feature">
+                   <div class="feature-icon">📈</div>
+                   <div class="feature-info">
+                     <h5>Data Tables</h5>
+                     <p>Product performance, geographic data, traffic sources</p>
+                   </div>
+                 </div>
+                 <div class="preview-feature">
+                   <div class="feature-icon">🔍</div>
+                   <div class="feature-info">
+                     <h5>Advanced Filters</h5>
+                     <p>Date ranges, metrics, grouping options</p>
+                   </div>
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
       </section>
 
       <!-- Comprehensive Component Showcase -->
@@ -1309,6 +1353,10 @@ import { BlogLayoutComponent } from '../../templates/blog-layout/blog-layout.com
       background: #ef4444;
     }
 
+    .nav-button.analytics {
+      background: #8b5cf6;
+    }
+
     .nav-button.blog {
       background: #f59e0b;
     }
@@ -1583,6 +1631,14 @@ import { BlogLayoutComponent } from '../../templates/blog-layout/blog-layout.com
        margin: 0;
        color: #6b7280;
        font-size: 0.875rem;
+     }
+
+     /* Analytics Preview Styles */
+     .analytics-preview {
+       background: #f8fafc;
+       border-radius: 0.5rem;
+       padding: 1.5rem;
+       border: 1px solid #e5e7eb;
      }
    `]
 })

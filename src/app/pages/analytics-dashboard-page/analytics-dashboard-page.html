@@ -1,0 +1,350 @@
+<div class="analytics-dashboard-page">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <div class="header-left">
+        <h1>Analytics & Reports Dashboard</h1>
+        <p>Comprehensive insights into your business performance</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-secondary" (click)="exportData('csv')">
+          📊 Export CSV
+        </button>
+        <button class="btn-secondary" (click)="exportData('pdf')">
+          📄 Export PDF
+        </button>
+                 <button class="btn-primary" (click)="exportData('excel')">
+           📈 Export Excel
+         </button>
+         <button class="btn-secondary" (click)="toggleLoading()" style="background: #ef4444;">
+           🔧 Debug Loading
+         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filters Section -->
+  <div class="filters-section">
+    <div class="filter-group">
+      <label>Date Range:</label>
+      <div class="date-range-buttons">
+        <button 
+          *ngFor="let range of ['today', 'week', 'month', 'quarter', 'year']"
+          [class]="'filter-btn ' + (selectedDateRange === range ? 'active' : '')"
+          (click)="onDateRangeChange(range)"
+        >
+          {{ range | titlecase }}
+        </button>
+        <button 
+          class="filter-btn custom"
+          [class.active]="showDatePicker"
+          (click)="showDatePicker = !showDatePicker"
+        >
+          Custom
+        </button>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <label>Metrics:</label>
+      <div class="metric-toggles">
+        <label class="metric-toggle">
+          <input 
+            type="checkbox" 
+            [checked]="filters.metrics.includes('revenue')"
+            (change)="onMetricToggle('revenue')"
+          >
+          Revenue
+        </label>
+        <label class="metric-toggle">
+          <input 
+            type="checkbox" 
+            [checked]="filters.metrics.includes('users')"
+            (change)="onMetricToggle('users')"
+          >
+          Users
+        </label>
+        <label class="metric-toggle">
+          <input 
+            type="checkbox" 
+            [checked]="filters.metrics.includes('orders')"
+            (change)="onMetricToggle('orders')"
+          >
+          Orders
+        </label>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <label>Group By:</label>
+                   <select
+               #groupBySelect
+               class="group-by-select"
+               [value]="filters.groupBy"
+               (change)="onGroupByChange(groupBySelect.value)"
+             >
+        <option value="day">Day</option>
+        <option value="week">Week</option>
+        <option value="month">Month</option>
+        <option value="quarter">Quarter</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- KPI Cards Section -->
+  <section class="kpi-section">
+    <h2>Key Performance Indicators</h2>
+    <div class="kpi-grid">
+      <div 
+        *ngFor="let kpi of kpiCards" 
+        class="kpi-card"
+        [class]="'kpi-' + kpi.color"
+      >
+        <div class="kpi-header">
+          <div class="kpi-icon">{{ kpi.icon }}</div>
+          <div class="kpi-trend" [class]="'trend-' + kpi.trend">
+            {{ kpi.trend === 'up' ? '↗️' : kpi.trend === 'down' ? '↘️' : '→' }}
+          </div>
+        </div>
+        <div class="kpi-content">
+          <h3 class="kpi-title">{{ kpi.title }}</h3>
+          <div class="kpi-value">{{ kpi.value }}</div>
+          <div class="kpi-change" [class]="kpi.change.isPositive ? 'positive' : 'negative'">
+            {{ kpi.change.isPositive ? '+' : '' }}{{ kpi.change.value }}% {{ kpi.change.period }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Charts Section -->
+  <section class="charts-section">
+    <h2>Performance Charts</h2>
+    <div class="charts-grid">
+      <!-- Revenue Chart -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3>Revenue Trend</h3>
+          <div class="chart-actions">
+            <button class="chart-btn" (click)="onChartClick('revenue')">📊</button>
+          </div>
+        </div>
+        <div class="chart-container">
+          <div class="chart-placeholder">
+            <div class="chart-bars">
+              <div 
+                *ngFor="let value of revenueChartData.datasets[0].data; let i = index"
+                class="chart-bar"
+                [style.height]="(value / 70000 * 200) + 'px'"
+                [style.background]="revenueChartData.datasets[0].backgroundColor"
+              >
+                <span class="bar-value">{{ formatCurrency(value) }}</span>
+              </div>
+            </div>
+            <div class="chart-labels">
+              <span *ngFor="let label of revenueChartData.labels">{{ label }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- User Growth Chart -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3>User Growth</h3>
+          <div class="chart-actions">
+            <button class="chart-btn" (click)="onChartClick('users')">📊</button>
+          </div>
+        </div>
+        <div class="chart-container">
+          <div class="chart-placeholder">
+            <div class="chart-lines">
+              <div 
+                *ngFor="let dataset of userGrowthChartData.datasets; let datasetIndex = index"
+                class="chart-line"
+                [style.border-color]="dataset.borderColor"
+              >
+                <div 
+                  *ngFor="let value of dataset.data; let i = index"
+                  class="line-point"
+                  [style.left]="(i / (dataset.data.length - 1) * 100) + '%'"
+                  [style.bottom]="(value / 1600 * 200) + 'px'"
+                  [style.background]="dataset.borderColor"
+                ></div>
+              </div>
+            </div>
+            <div class="chart-labels">
+              <span *ngFor="let label of userGrowthChartData.labels">{{ label }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Data Tables Section -->
+  <section class="data-section">
+    <div class="data-tabs">
+      <button 
+        *ngFor="let tab of ['overview', 'products', 'geography', 'traffic']"
+        [class]="'tab-btn ' + (activeTab === tab ? 'active' : '')"
+        (click)="setActiveTab(tab)"
+      >
+        {{ tab | titlecase }}
+      </button>
+    </div>
+
+    <!-- Overview Tab -->
+    <div *ngIf="activeTab === 'overview'" class="tab-content">
+      <div class="data-grid">
+        <!-- Top Products -->
+        <div class="data-card">
+          <h3>Top Performing Products</h3>
+          <div class="data-table">
+            <div class="table-header">
+              <span>Product</span>
+              <span>Sales</span>
+              <span>Revenue</span>
+              <span>Growth</span>
+            </div>
+            <div 
+              *ngFor="let product of topProducts" 
+              class="table-row"
+            >
+              <span class="product-name">{{ product.name }}</span>
+              <span class="sales-count">{{ formatNumber(product.sales) }}</span>
+              <span class="revenue">{{ formatCurrency(product.revenue) }}</span>
+              <span class="growth" [class]="getGrowthColor(product.growth)">
+                {{ getGrowthIcon(product.growth) }} {{ product.growth }}%
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="data-card">
+          <h3>Recent Activity</h3>
+          <div class="activity-list">
+            <div 
+              *ngFor="let activity of recentActivity" 
+              class="activity-item"
+            >
+              <div class="activity-icon" [class]="getActivityColor(activity.type)">
+                {{ getActivityIcon(activity.type) }}
+              </div>
+              <div class="activity-content">
+                <div class="activity-message">{{ activity.message }}</div>
+                <div class="activity-meta">
+                  <span class="activity-time">{{ activity.time }}</span>
+                  <span class="activity-user">{{ activity.user }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Products Tab -->
+    <div *ngIf="activeTab === 'products'" class="tab-content">
+      <div class="data-card full-width">
+        <h3>Product Performance Analysis</h3>
+        <div class="data-table">
+          <div class="table-header">
+            <span>Product</span>
+            <span>Sales</span>
+            <span>Revenue</span>
+            <span>Growth</span>
+            <span>Market Share</span>
+          </div>
+          <div 
+            *ngFor="let product of topProducts" 
+            class="table-row"
+          >
+            <span class="product-name">{{ product.name }}</span>
+            <span class="sales-count">{{ formatNumber(product.sales) }}</span>
+            <span class="revenue">{{ formatCurrency(product.revenue) }}</span>
+            <span class="growth" [class]="getGrowthColor(product.growth)">
+              {{ getGrowthIcon(product.growth) }} {{ product.growth }}%
+            </span>
+            <span class="market-share">{{ (product.revenue / 447000 * 100).toFixed(1) }}%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Geography Tab -->
+    <div *ngIf="activeTab === 'geography'" class="tab-content">
+      <div class="data-card full-width">
+        <h3>Geographic Performance</h3>
+        <div class="data-table">
+          <div class="table-header">
+            <span>Country</span>
+            <span>Users</span>
+            <span>Revenue</span>
+            <span>Percentage</span>
+          </div>
+          <div 
+            *ngFor="let geo of geographicData" 
+            class="table-row"
+          >
+            <span class="country-name">{{ geo.country }}</span>
+            <span class="user-count">{{ formatNumber(geo.users) }}</span>
+            <span class="revenue">{{ formatCurrency(geo.revenue) }}</span>
+            <span class="percentage">{{ geo.percentage }}%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Traffic Tab -->
+    <div *ngIf="activeTab === 'traffic'" class="tab-content">
+      <div class="data-grid">
+        <!-- Device Analytics -->
+        <div class="data-card">
+          <h3>Device Analytics</h3>
+          <div class="pie-chart-placeholder">
+            <div 
+              *ngFor="let device of deviceData" 
+              class="pie-segment"
+              [style.background]="getDeviceColor(device.device)"
+              [style.transform]="'rotate(' + getDeviceRotation(device.percentage) + 'deg)'"
+            >
+              <span class="segment-label">{{ device.device }} ({{ device.percentage }}%)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Traffic Sources -->
+        <div class="data-card">
+          <h3>Traffic Sources</h3>
+          <div class="traffic-sources">
+            <div 
+              *ngFor="let source of trafficSources" 
+              class="traffic-source"
+            >
+              <div class="source-info">
+                <span class="source-name">{{ source.source }}</span>
+                <span class="source-users">{{ formatNumber(source.users) }}</span>
+              </div>
+              <div class="source-bar">
+                <div 
+                  class="source-progress" 
+                  [style.width]="source.percentage + '%'"
+                  [style.background]="getTrafficColor(source.source)"
+                ></div>
+              </div>
+              <span class="source-percentage">{{ source.percentage }}%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Loading Overlay -->
+  <div *ngIf="isLoading" class="loading-overlay">
+    <div class="loading-spinner"></div>
+    <p>Loading analytics data...</p>
+  </div>
+</div>
